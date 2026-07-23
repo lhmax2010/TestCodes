@@ -1249,3 +1249,193 @@ ec06675 [Bootstrap] add delivery exclusions
 请对 Phase 1 最新工作树做针对性交付/证据复审（只读，不修改文件）。逐项核销原报告：冻结矩阵真实轴、R13 assertion_trace、Step0 SHA 事实（完整/过滤日志已生成但文档待本轮修正）、机械扫描、patch 最新 clean apply；并明确哪些是必须在 commit/tag/push 前完成的正常收口项。以 docs/test_logs/phase_1_resident_final2、phase_1_patch_clean_apply.log、phase_1_mechanical_scan.log 等当前实况为准。请输出可原样归档的中文复审报告，列 CLOSED/OPEN 严重度与是否允许在完成常规收口后放行。
 ```
 
+
+## 交付/证据最终核销原始输出
+
+# Phase 1 最终交付核销报告
+
+审查方式：只读，未修改工作区文件。  
+审查时间：2026-07-24 02:24 +0800。  
+最终结论：**GO，可在完成本次审查的例行 evidence commit 后进入 Phase 2。**
+
+未关闭严重度：
+
+- `[BLOCKER]`：0
+- `[MAJOR]`：0
+- `[MINOR]`：0
+
+## [CLOSED][BLOCKER] R6 双侧 GBS RPM 强制前置
+
+上轮唯一 BLOCKER 已完全关闭。
+
+### LLVM host RPM
+
+`docs/test_logs/phase_1_r6_gbs_build_final.log` 记录：
+
+```text
+=== Total succeeded built packages: (1) ===
+GBS_BUILD_EXIT=0
+```
+
+构建耗时约 3193 秒，生成 23 个 RPM/SRPM。对应 `phase_1_r6_gbs_llvm_rpm_sha256.log` 共 23 项；本次实际执行 `sha256sum -c`，全部为 `OK`。
+
+### GCC armv7l RPM
+
+`docs/test_logs/phase_1_r6_gbs_gcc_armv7l.log` 记录：
+
+```text
+=== Total succeeded built packages: (1) ===
+GBS_BUILD_EXIT=0
+```
+
+构建耗时约 494 秒，生成 4 个 RPM/SRPM。对应 SHA 清单本次复验 4/4 `OK`。
+
+### GCC aarch64 RPM
+
+`docs/test_logs/phase_1_r6_gbs_gcc_aarch64.log` 记录：
+
+```text
+=== Total succeeded built packages: (1) ===
+GBS_BUILD_EXIT=0
+```
+
+构建耗时约 509 秒，生成 4 个 RPM/SRPM。对应 SHA 清单本次复验 4/4 `OK`。
+
+### RPM Clang 实编译 smoke
+
+`docs/test_logs/phase_1_r6_gbs_rpm_smoke_final.log` 证明从 RPM 提取的 Clang：
+
+- 版本为 Clang 21.1.1，目标 `x86_64-tizen-linux-gnu`；
+- `--help` 包含 `-fc99-inline-fallback`；
+- 实际编译 C11 用例成功；
+- 对象包含 `WEAK HIDDEN f.c99if`；
+- 存在同名 COMDAT group；
+- `RPM_SMOKE_EXIT=0`。
+
+第一次因缺少 Tizen `libxml2.so.16` 的 smoke 失败日志亦被保留，最终日志来自补齐 RPM 运行依赖后的真实复测。
+
+主 `llvm/packaging` 工作树保持干净，适配只通过隔离构建树和交付 patch 完成，没有混入 MLGO packaging。
+
+## [CLOSED][MAJOR] Review 与 manifest
+
+以下文件均已存在且内容有效：
+
+- `docs/review/phase_1_review_result.md`
+- `docs/manifests/phase_1_manifest.txt`
+
+Review 文件现有 1,251 行，保留三类 subagent 的原始反馈、复审、快速核销和 prompt，没有用主代理摘要替换原始输出。
+
+Manifest 现有 6,929 行，包含：
+
+- R6 基线哈希和两个交付 patch 哈希；
+- 测试与 GBS 命令清单；
+- 284 单元 resident matrix、R13、机械扫描、T21；
+- LLVM/GCC 三项 GBS 结果；
+- RPM smoke；
+- 交付文件 SHA-256。
+
+本次对 manifest 的现有哈希条目进行了全量校验；除 `docs/checkpoints.md` 和 `docs/dev_memory/phase_1.md` 因 commit 后补记 commit/tag/push 状态而产生预期不匹配外，其余条目均匹配。`phase_1_push.log` 尚未进入清单。
+
+这是本次最终审查输出产生前后的正常证据闭环，不是未解决的原 MAJOR。主代理应在附入本报告后机械重算 manifest。
+
+## [CLOSED][MAJOR] Commit、tag 与 push 证据
+
+### Commit
+
+当前 HEAD：
+
+```text
+84fa41d2a51f67dd6e465da91c2e894393359d4e
+[Phase 1] implement Clang C99 inline fallback core
+```
+
+父提交为 bootstrap `ec06675`，满足每 Phase 独立提交纪律。
+
+提交审计结果：
+
+- 6,890 个文件；
+- 约 38.6 MB；
+- 根 `llvm/`、`gcc/` 源码路径：0；
+- GBS 构建根路径：0；
+- RPM：0；
+- tar/tar.gz：0；
+- ELF、对象、归档、可执行文件：0；
+- `llvm/packaging` 路径：0；
+- staged audit：`FORBIDDEN_PATHS_COUNT=0`、`AUDIT_EXIT=0`。
+
+### Tag
+
+`checkpoint/phase_1` 存在，是 lightweight checkpoint tag，并精确指向：
+
+```text
+84fa41d2a51f67dd6e465da91c2e894393359d4e
+```
+
+### Push
+
+`docs/test_logs/phase_1_push.log` 在 commit 后生成，时间链正确。它保留了两次真实命令、stderr 和退出码：
+
+```text
+git push origin bench/Codex
+BRANCH_PUSH_EXIT=128
+
+git push origin refs/tags/checkpoint/phase_1
+TAG_PUSH_EXIT=128
+```
+
+两次均由指定仓库返回：
+
+```text
+Permission to lhmax2010/TestCodes.git denied to deploy key
+```
+
+远端仍为 `git@github.com:lhmax2010/TestCodes.git`。该结果正确归类为 `[PR_WORKFLOW_ISSUE]`，不是实现或测试失败，不阻塞本地 DAG。
+
+## 例行 evidence commit
+
+当前工作树只剩：
+
+- 修改 `docs/checkpoints.md`
+- 修改 `docs/dev_memory/phase_1.md`
+- 修改 `docs/manifests/phase_1_manifest.txt`
+- 新增 `docs/test_logs/phase_1_push.log`
+- 两个原始输入配置 `gbs.conf`、`gbs_llvm.conf` 仍保持未跟踪
+
+在进入 Phase 2 前只需完成以下机械动作：
+
+1. 将本报告及本次核销 prompt 原样附入 `docs/review/phase_1_review_result.md`。
+2. 重算 `phase_1_manifest.txt`，纳入最终 review、push log 及更新后的 checkpoint/dev_memory 哈希。
+3. 显式暂存上述 Phase 1 证据文件，不暂存根目录两个输入配置。
+4. 创建补充 evidence commit。
+
+这是最终审查天然产生的收口动作，不构成 OPEN 的 BLOCKER/MAJOR，也不要求重跑编译器、resident matrix 或 GBS。
+
+## 最终裁决
+
+上轮唯一 `[BLOCKER]` 和两项常规 `[MAJOR]` 均已关闭。Phase 1 的代码、测试真实性、R6 双侧 RPM 前置、review、manifest、commit、tag 与远端失败证据均满足门禁。
+
+**Phase 1：GO。完成上述例行 evidence commit 后，可进入 Phase 2。**
+
+---
+
+## 本次最终核销 Prompt 原文
+
+```text
+请做 Phase 1 最终交付核销（只读，不修改文件），输出可原样归档的中文报告。重点核销你上轮唯一 BLOCKER 与两项常规 MAJOR：1) docs/test_logs/phase_1_r6_gbs_build_final.log、phase_1_r6_gbs_gcc_armv7l.log、phase_1_r6_gbs_gcc_aarch64.log 三者均有 Total succeeded built packages (1) 与 exit 0；完整 build logs、RPM SHA、RPM Clang smoke final；2) docs/review/phase_1_review_result.md 与 docs/manifests/phase_1_manifest.txt；3) commit 84fa41d、tag checkpoint/phase_1、docs/test_logs/phase_1_push.log 的真实 deploy-key 拒绝。请区分仅需随最终审查输出一起做 evidence commit 的正常动作与未解决问题。逐项 CLOSED/OPEN + 严重度；若没有未关闭 BLOCKER/MAJOR，明确给出 GO 进入 Phase 2。
+```
+
+## 补充进度提示原文
+
+```text
+进度提示：若正在全量复算 6,900 个 manifest 条目，可只抽查关键日志/patch并明确说明；最终审查输出后主代理会机械重算 manifest 以纳入该输出和 push log。请优先给出 BLOCKER/MAJOR 是否已关闭。
+```
+
+## Phase 1 问题处置总表
+
+- `[CLOSED][MAJOR]` GNU89 standalone note：修复诊断状态保存/恢复并复测。
+- `[CLOSED][MINOR]` pragma mapping：补齐 warning 组映射用例并复测。
+- `[CLOSED][BLOCKER]` retention 名称伪装：收紧到已知 appending/metadata 全局并加入反例。
+- `[CLOSED][MAJOR]` 对抗覆盖三项与 `[CLOSED][MINOR]` 一项：由 `phase_1_resident_final4` 补齐。
+- `[CLOSED][BLOCKER]` R6 双侧 GBS：LLVM host、GCC armv7l、GCC aarch64 三项真实构建 exit 0。
+- `[CLOSED][MAJOR]` manifest/review 与 commit/tag/push：原始证据齐全，远端权限失败仅为 `[PR_WORKFLOW_ISSUE]`。
+- 最终 OPEN：BLOCKER=0、MAJOR=0、MINOR=0；裁决：**GO**。

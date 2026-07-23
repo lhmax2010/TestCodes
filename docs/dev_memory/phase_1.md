@@ -1,6 +1,8 @@
 # Phase 1 开发记忆：codegen 核心
 
-状态：实现、本地回归与 R6 双侧 GBS RPM 前置完成，正在做交付收口。
+状态：完成。实现、本地回归、R6 双侧 GBS RPM、独立审查、
+commit/tag/push 尝试均已闭环；最终审查结论为 GO，未留
+BLOCKER、MAJOR 或 MINOR。
 
 ## 启动理解
 
@@ -102,6 +104,29 @@ LLVM spec 固定只开 6 个编译任务。为利用其余 CPU，同时又避免
 第一次 RPM smoke 因只提取 clang/libllvm、缺 Tizen
 `libxml2.so.16` 而失败；补提取包内离线依赖后重跑通过。两个日志均保留，
 不把依赖装配失败伪装成编译器失败，也不删除弯路。
+
+## Git 交付
+
+- 源码/证据 commit：`84fa41d`，
+  `[Phase 1] implement Clang C99 inline fallback core`。
+- 本地 tag：`checkpoint/phase_1`。
+- commit 后分别 push 分支与 tag；两次均由指定 GitHub 仓库返回
+  `Permission ... denied to deploy key`，exit 128。原文位于
+  `docs/test_logs/phase_1_push.log`，归类为 `[PR_WORKFLOW_ISSUE]`，
+  不影响本地 DAG，但最终交付需由有权限身份重推。
+
+## 最终独立审查
+
+三路审查发现的问题均经修复、补测和复审关闭：
+
+- spec/code 审查的 GNU89 note MAJOR 与 pragma mapping MINOR 已关闭；
+- 对抗审查的伪造 retention 名称 BLOCKER、三项覆盖 MAJOR 与一项覆盖
+  MINOR 已由 `phase_1_resident_final4` 关闭；
+- 交付审查的 R6 双侧 GBS BLOCKER 以及 manifest/Git 两项 MAJOR 已由
+  三次成功 GBS、RPM smoke、commit/tag/push 原始证据关闭。
+
+最终交付核销结论为 **GO**，OPEN 严重度计数：
+BLOCKER=0、MAJOR=0、MINOR=0。
 
 ## Review subagent 启动策略
 
