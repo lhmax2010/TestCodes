@@ -1,0 +1,4 @@
+R7b contains no Clang source change.
+
+patches/clang-c99-inline-fallback-r7b-full.patch is byte-identical to the
+validated R7 Clang full patch. No empty Clang incremental patch is emitted.

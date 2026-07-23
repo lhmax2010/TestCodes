@@ -1,0 +1,20 @@
+info: generate repositories ...
+warning: No local package repository for arch x86_64
+info: build conf has been downloaded at:
+      /var/tmp/toolchain-gbs/tizen_unified_standard.conf
+info: start building packages from: /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-R6-ADAPTED/worktrees/llvm-r6-gbs-package (git)
+2026-07-24 01:13 +0800
+gbs 2.0.6
+info: prepare sources...
+info: start export source from: /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-R6-ADAPTED/worktrees/llvm-r6-gbs-package ...
+info: the following uncommitted changes would be included:
+   packaging/clang-c99-inline-fallback-r6-full.patch
+   packaging/llvm.spec
+info: Creating (native) source archive llvm-21.1.1.tar.gz from 'ecaf67a878c5eb32aa91215ba0634158dc595eb4'
+info: package files have been exported to:
+     /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-R6-ADAPTED/buildroots/llvm/local/sources/tizen_unified_standard/llvm-21.1.1-1
+info: retrieving repo metadata...
+
+GBS_BUILD_EXIT=124
+sudo: a password is required
+SUDO_NONINTERACTIVE_EXIT=1

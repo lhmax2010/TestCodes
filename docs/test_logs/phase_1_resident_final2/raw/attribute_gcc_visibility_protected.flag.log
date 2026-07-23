@@ -1,0 +1,3 @@
+docs/test_logs/phase_1_resident_final2/cases/attr_visibility_protected.c:1:53: warning: not emitting C99 inline fallback for 'f' (excluded: visibility) [-Wc99-inline-fallback]
+    1 | __attribute__((visibility("protected"))) inline int f(void) { return 7; }
+      |                                                     ^

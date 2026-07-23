@@ -1,0 +1,11 @@
+docs/test_logs/phase_1_resident_final4/cases/reason_used.c:3:3: warning: non-constant static local variable in inline function may be different in different files [-Wstatic-local-in-inline]
+    3 |   static int local_state;
+      |   ^
+docs/test_logs/phase_1_resident_final4/cases/reason_used.c:1:1: note: use 'static' to give inline function 'f' internal linkage
+    1 | __attribute__((used))
+      | ^
+      | static 
+docs/test_logs/phase_1_resident_final4/cases/reason_used.c:2:12: warning: not emitting C99 inline fallback for 'f' (excluded: used) [-Wc99-inline-fallback]
+    2 | inline int f(int x) {
+      |            ^
+2 warnings generated.

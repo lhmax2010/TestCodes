@@ -5,6 +5,8 @@
 # GBS and local compiler build products.
 /GBS-ROOT*/
 /GBS-R6-MANUAL/
+/GBS-R6-ADAPTED/
+/GBS-R6-GCC/
 /build*/
 /*-build*/
 /out/
@@ -25,8 +27,15 @@
 *.profraw
 *.gcda
 *.gcno
+*.exe
 *.tmp
 *.log.tmp
+
+# Frozen verification keeps scripts/reports in Git; historical bulk artifacts
+# and packaged raw logs are represented by their frozen reports/checksums.
+/docs/llvm_optimize_docs/verification/**/artifacts/
+/docs/llvm_optimize_docs/verification/**/logs/
+/docs/llvm_optimize_docs/verification/**/builds/
 
 # Editor and platform noise.
 .DS_Store

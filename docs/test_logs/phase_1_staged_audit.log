@@ -1,0 +1,66 @@
+STAGED_PATHS=6890
+STAGED_ACTUAL_BYTES=38562953
+FORBIDDEN_PATHS_COUNT=0
+LARGEST_FILES
+3637254	docs/test_logs/phase_1_r6_gbs_gcc_aarch64.log
+3634254	docs/test_logs/phase_1_r6_gbs_gcc_aarch64_build.log
+3619218	docs/test_logs/phase_1_r6_gbs_gcc_armv7l.log
+3616277	docs/test_logs/phase_1_r6_gbs_gcc_armv7l_build.log
+2016551	docs/test_logs/phase_1_resident_final4/assertion_trace.log
+1991278	docs/test_logs/phase_1_resident_final3/assertion_trace.log
+1819565	docs/test_logs/phase_1_r6_gbs_build_final.log
+1817061	docs/test_logs/phase_1_r6_gbs_llvm_build.log
+1515584	docs/test_logs/phase_1_resident_final2/assertion_trace.log
+1460227	docs/test_logs/phase_1_resident_reviewfix2/assertion_trace.log
+1405632	docs/test_logs/phase_1_resident_final/assertion_trace.log
+1368801	docs/test_logs/phase_1_resident_reviewfix/assertion_trace.log
+1222445	docs/SHA256SUMS.txt
+987136	docs/manifests/phase_1_manifest.txt
+881221	docs/FILELIST.txt
+752931	docs/test_logs/baseline_bundle_sha256_full.log
+752884	docs/test_logs/baseline_bundle_sha256_filtered.log
+661407	docs/test_logs/phase_1_build.log
+606164	docs/test_logs/phase_1_gcc_build_r6_retry.log
+304317	docs/test_logs/phase_1_rebuild_after_matrix.log
+285870	docs/test_logs/phase_1_gcc_build_r6.log
+168007	docs/test_logs/phase_1_resident_final4/commands.log
+166001	docs/test_logs/phase_1_resident_final3/commands.log
+163932	docs/test_logs/phase_1_t21_host_platform_scan/scanned-files.txt
+157699	docs/test_logs/phase_1_resident_final2/commands.log
+153554	docs/test_logs/phase_1_resident_reviewfix2/commands.log
+147104	docs/test_logs/phase_1_resident_final/commands.log
+142715	docs/test_logs/phase_1_resident_reviewfix/commands.log
+136459	docs/test_logs/phase_1_resident/commands.log
+67871	tests/resident/run_phase_matrix.sh
+FILE_TYPE_SUMMARY
+   3469 ASCII text
+   2899 empty
+    195 C source, ASCII text
+    112 CSV ASCII text
+     58 assembler source, ASCII text
+     50 Bourne-Again shell script, ASCII text executable
+     14 Unicode text, UTF-8 text
+     13 ASCII text, with CRLF, LF line terminators
+      7 unified diff output text, 1st line "diff --git a/gcc/c-family/c.opt b/gcc/c-family/c.opt", 2nd line "index b310b40d857..1165db947af 100644", 3rd line "--- a/gcc/c-family/c.opt", ASCII text
+      6 unified diff output text, 1st line "diff --git a/clang/include/clang/Basic/DiagnosticGroups.td b/clang/include/clang/Basic/DiagnosticGroups.td", 2nd line "index c28a919e35d0..138c7a1a5df8 100644", 3rd line "--- a/clang/include/clang/Basic/DiagnosticGroups.td", ASCII text
+      3 ASCII text, with very long lines (450)
+      2 unified diff output text, 1st line "diff -u b/gcc/c/c-typeck.cc b/gcc/c/c-typeck.cc", 2nd line "--- b/gcc/c/c-typeck.cc", 3rd line "+++ b/gcc/c/c-typeck.cc", ASCII text
+      2 unified diff output text, 1st line "diff -u b/clang/lib/CodeGen/CodeGenModule.cpp b/clang/lib/CodeGen/CodeGenModule.cpp", 2nd line "--- b/clang/lib/CodeGen/CodeGenModule.cpp", 3rd line "+++ b/clang/lib/CodeGen/CodeGenModule.cpp", ASCII text
+      2 unified diff output text, 1st line "diff --git a/gcc/c/c-decl.cc b/gcc/c/c-decl.cc", 2nd line "index 4313a817325..db1712bb29b 100644", 3rd line "--- a/gcc/c/c-decl.cc", ASCII text
+      2 Unicode text, UTF-8 text, with very long lines (782)
+      2 ASCII text, with very long lines (977)
+      2 ASCII text, with very long lines (958)
+      2 ASCII text, with very long lines (526)
+      2 ASCII text, with very long lines (451)
+      2 ASCII text, with very long lines (445)
+      2 ASCII text, with very long lines (440)
+      2 ASCII text, with very long lines (438)
+      2 ASCII text, with very long lines (431)
+      2 ASCII text, with very long lines (422)
+      2 ASCII text, with very long lines (395)
+      2 ASCII text, with very long lines (3783)
+      2 ASCII text, with very long lines (358), with CRLF, LF line terminators
+      1 unified diff output text, 1st line "diff --git a/packaging/llvm.spec b/packaging/llvm.spec", 2nd line "index eae0e8f5f5b8..eb0ac4d713e7 100644", 3rd line "--- a/packaging/llvm.spec", ASCII text
+      1 unified diff output text, 1st line "diff --git a/packaging/gcc-aarch64.spec b/packaging/gcc-aarch64.spec", 2nd line "index a5a63701033..1b3ceb40e94 100755", 3rd line "--- a/packaging/gcc-aarch64.spec", ASCII text
+      1 unified diff output text, 1st line "diff --git a/packaging/clang-c99-inline-fallback-r6-full.patch b/packaging/clang-c99-inline-fallback-r6-full.patch", 2nd line "new file mode 100644", 3rd line "index 000000000000..32a5b7045e57", ASCII text
+AUDIT_EXIT=0

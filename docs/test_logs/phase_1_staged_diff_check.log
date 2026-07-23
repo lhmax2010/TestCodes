@@ -1,0 +1,5 @@
+FULL_STAGED_DIFF_CHECK_EXIT=2
+FULL_STAGED_DIFF_CHECK_NOTE=冻结输入 patch 与原始日志含既有尾随空白；保留原字节，不机械改写证据。
+SCOPED_AUTHORED_DIFF_CHECK_COMMAND=git diff --cached --check -- .gitignore docs/dev_memory docs/design_changes/conflict_log.md docs/manifests tests/resident
+SCOPED_AUTHORED_DIFF_CHECK_EXIT=0
+COMPILER_TREES_DIFF_CHECK_EXIT=0

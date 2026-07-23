@@ -1,0 +1,3 @@
+79a4904acef18cde5d115aaf0e036d28b8d68b524329a4312318b90fd50260f8  patches/clang-c99-inline-fallback-r7b-full.patch
+d043ee70c09e6ae83fc3db4e886bc622e3676f85a2ade2c776784dad96c73d21  patches/gcc-c99-inline-fallback-r7-to-r7b.patch
+fa852ebdd1512d6e52f40d8e71db5988df5b4eb5f9e1ce36d9f1bf95873b6fc4  patches/gcc-c99-inline-fallback-r7b-full.patch

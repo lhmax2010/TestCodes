@@ -1,0 +1,17 @@
+compiler,case,expected,status,c99if_defs,original_und,audit,excluded,reason,detail
+gcc,sizeof_address,rewrite,pass,1,0,1,0,none,ok
+gcc,typeof_expr,rewrite,pass,1,0,1,0,none,ok
+gcc,generic_selected_call,rewrite,pass,1,0,1,0,none,ok
+gcc,generic_unselected_address,rewrite,pass,1,0,1,0,none,ok
+gcc,generic_default_first_unselected,rewrite,pass,1,0,1,0,none,ok
+gcc,constant_false_address,rewrite,pass,1,0,1,0,none,ok
+gcc,generic_selected_address,exit,pass,0,1,0,1,address-taken,ok
+gcc,runtime_address,exit,pass,0,1,0,1,address-taken,ok
+clang,sizeof_address,rewrite,pass,1,0,1,0,none,ok
+clang,typeof_expr,rewrite,pass,1,0,1,0,none,ok
+clang,generic_selected_call,rewrite,pass,1,0,1,0,none,ok
+clang,generic_unselected_address,rewrite,pass,1,0,1,0,none,ok
+clang,generic_default_first_unselected,rewrite,pass,1,0,1,0,none,ok
+clang,constant_false_address,rewrite,pass,1,0,1,0,none,ok
+clang,generic_selected_address,exit,pass,0,1,0,1,address-taken,ok
+clang,runtime_address,exit,pass,0,1,0,1,address-taken,ok

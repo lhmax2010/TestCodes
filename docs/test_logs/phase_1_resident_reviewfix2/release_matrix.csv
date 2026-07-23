@@ -1,0 +1,13 @@
+id,status,detail
+self/O0,pass,fallback-defs-1
+self/O2,pass,fallback-defs-1
+mutual/O0,pass,fallback-defs-1
+mutual/O2,pass,fallback-defs-1
+late_call/O0,pass,fallback-defs-2
+late_call/O2,pass,fallback-defs-2
+late_address/O0,pass,external-defs-0
+late_address/O2,pass,external-defs-0
+annotate/O0,pass,fallback-defs-1
+annotate/O2,pass,fallback-defs-1
+coverage/O0,pass,fallback-defs-1
+coverage/O2,pass,fallback-defs-1

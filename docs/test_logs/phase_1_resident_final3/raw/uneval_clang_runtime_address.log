@@ -1,0 +1,4 @@
+docs/test_logs/phase_1_resident_final3/cases/uneval_runtime_address.c:1:12: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken) [-Wc99-inline-fallback]
+    1 | inline int f(int x) { return x + 1; }
+      |            ^
+1 warning generated.

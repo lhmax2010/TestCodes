@@ -1,0 +1,2 @@
+/usr/bin/ld: docs/test_logs/phase_1_resident_reviewfix2/raw/address_c_gcc_bfd.2.o:(.data.rel+0x0): undefined reference to `f'
+collect2: error: ld returned 1 exit status

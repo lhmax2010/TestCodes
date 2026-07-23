@@ -1,0 +1,4 @@
+docs/test_logs/phase_1_resident_final4/cases/warning_pure_call_referenced.c:2:12: warning: C99 inline function 'f' is referenced in this translation unit and may need a fallback external definition [-Wc99-inline-fallback]
+    2 | inline int f(void) { return 7; }
+      |            ^
+1 warning generated.

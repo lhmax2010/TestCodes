@@ -1,0 +1,10 @@
+address_matrix rows=44 failed=0
+vla_matrix rows=48 failed=0
+warning_matrix rows=76 failed=0
+release_matrix rows=12 failed=0
+record_cells rows=4 failed=0
+extra_contracts rows=25 failed=0
+dual_compiler_contracts rows=4 failed=0
+parity_matrix rows=6 failed=0
+gnu_inline_matrix rows=6 failed=0
+attribute_matrix rows=22 failed=0

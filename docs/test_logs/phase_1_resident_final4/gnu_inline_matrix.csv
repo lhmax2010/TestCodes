@@ -1,0 +1,7 @@
+id,status,detail
+gcc/plain,pass,gnu-inline-carveout
+gcc/extern,pass,gnu-inline-carveout
+gcc/fortify,pass,gnu-inline-carveout
+clang/plain,pass,gnu-inline-carveout
+clang/extern,pass,gnu-inline-carveout
+clang/fortify,pass,gnu-inline-carveout

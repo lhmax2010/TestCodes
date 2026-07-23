@@ -1,0 +1,8 @@
+area,subject,status,metric,expected,actual,detail
+warning_equivalence,gcc,pass,sha256_equal,44605323e729694ec54bb053698a87d9f4b2066cac7937107a9a08eb716144ee,44605323e729694ec54bb053698a87d9f4b2066cac7937107a9a08eb716144ee,pure_W_object_vs_baseline
+warning_equivalence,clang,pass,sha256_equal,037bfd487cae7d65276d8a962080965606819b494ff4f75ce30aa9da08ae445d,037bfd487cae7d65276d8a962080965606819b494ff4f75ce30aa9da08ae445d,pure_W_object_vs_baseline
+pch_build_log,gbs-gcc-r4-final.log,pass,pch_invocations,0,0,compiler_commands=3519
+pch_build_log,gbs-llvm-r4-final.log,pass,pch_invocations,0,0,compiler_commands=22
+pch_build_log,gbs-gcc-r5-final.log,pass,pch_invocations,0,0,compiler_commands=0
+pch_build_log,gbs-llvm-r5-final.log,pass,pch_invocations,0,0,compiler_commands=0
+pch_packaging,gcc+llvm,pass,pch_references,0,0,packaging_files=6

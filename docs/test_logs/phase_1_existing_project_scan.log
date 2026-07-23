@@ -1,0 +1,344 @@
+Script started on 2026-07-23 23:56:40+08:00 [COMMAND="git -C llvm status --short; git -C gcc status --short; rg -n 'C99InlineFallback|c99_inline_fallback|fspike-inline-fallback' llvm/clang gcc/gcc | head -240; rg -n 'PCH|Precompiled|isCompilingModule|isPrecompiled' llvm/clang/lib/CodeGen llvm/clang/include/clang/Basic llvm/clang/include/clang/Frontend | head -160; rg -n 'StaticInInline|StaticLocalInInline|static.*inline' llvm/clang/lib/Sema llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td | head -180; rg -n 'GNUInline.*note|gnu89.*note|warn.*GNU.*inline' llvm/clang/lib llvm/clang/include/clang/Basic | head -120; find llvm/packaging -maxdepth 2 -type f -printf '%p\n' | sort; git -C llvm status --short packaging" <not executed on terminal>]
+ M clang/include/clang/Basic/DiagnosticGroups.td
+ M clang/include/clang/Basic/DiagnosticSemaKinds.td
+ M clang/include/clang/Basic/LangOptions.def
+ M clang/include/clang/Driver/Options.td
+ M clang/lib/CodeGen/CodeGenModule.cpp
+ M clang/lib/Driver/ToolChains/Clang.cpp
+ M gcc/c-family/c.opt
+ M gcc/c/c-decl.cc
+ M gcc/c/c-parser.cc
+ M gcc/c/c-tree.h
+ M gcc/c/c-typeck.cc
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:956:static void finalizeC99InlineFallbacks(CodeGenModule &CGM);
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:1565:  finalizeC99InlineFallbacks(*this);
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2330:static bool hasC99InlineFallbackAttr(const FunctionDecl *FD) {
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2337:static bool hasExplicitC99InlineFallbackVisibility(const FunctionDecl *FD) {
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2345:static bool isC99InlineFallbackCandidate(CodeGenModule &CGM,
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2349:      hasC99InlineFallbackAttr<GNUInlineAttr>(FD))
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2365:static void getC99InlineFallbackAttributeExclusions(
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2367:  if (hasC99InlineFallbackAttr<WeakAttr>(FD))
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2369:  if (hasExplicitC99InlineFallbackVisibility(FD))
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2371:  if (hasC99InlineFallbackAttr<AliasAttr>(FD))
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2373:  if (hasC99InlineFallbackAttr<IFuncAttr>(FD))
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2375:  if (hasC99InlineFallbackAttr<UsedAttr>(FD))
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2377:  if (hasC99InlineFallbackAttr<ConstructorAttr>(FD))
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2379:  if (hasC99InlineFallbackAttr<SectionAttr>(FD))
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2383:static bool shouldUseC99InlineFallback(CodeGenModule &CGM,
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2385:  if (!CGM.getContext().getLangOpts().C99InlineFallback ||
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2386:      !isC99InlineFallbackCandidate(CGM, FD))
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2390:  getC99InlineFallbackAttributeExclusions(FD, Reasons);
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2394:static void applyC99InlineFallbackAttributes(CodeGenModule &CGM,
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2401:static bool isC99InlineFallbackRetentionUse(
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2405:static bool hasOnlyC99InlineFallbackDirectCalls(llvm::GlobalValue *GV) {
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2418:    if (!isC99InlineFallbackRetentionUse(User, Visited))
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2424:static bool isC99InlineFallbackRetentionUse(
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2439:    if (!isC99InlineFallbackRetentionUse(Next, Visited))
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2444:static bool hasC99InlineFallbackRuntimeNonCallUse(llvm::GlobalValue *GV) {
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2454:    if (!isC99InlineFallbackRetentionUse(User, Visited))
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2461:formatC99InlineFallbackExclusions(ArrayRef<StringRef> Reasons) {
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2467:static void finalizeC99InlineFallbacks(CodeGenModule &CGM) {
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2470:  bool EnableFallback = LangOpts.C99InlineFallback;
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2471:  bool Warn = !Diags.isIgnored(diag::warn_c99_inline_fallback_inventory,
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2488:        !isC99InlineFallbackCandidate(CGM, Def))
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2495:    getC99InlineFallbackAttributeExclusions(Def, Reasons);
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2497:        hasC99InlineFallbackRuntimeNonCallUse(OriginalGV);
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2499:        hasOnlyC99InlineFallbackDirectCalls(OriginalGV);
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2512:      applyC99InlineFallbackAttributes(CGM, Fn);
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2515:                     diag::warn_c99_inline_fallback_emitted)
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2523:    std::string ReasonText = formatC99InlineFallbackExclusions(Reasons);
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2527:                     diag::warn_c99_inline_fallback_excluded)
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:2531:                   diag::warn_c99_inline_fallback_inventory)
+llvm/clang/lib/CodeGen/CodeGenModule.cpp:4506:  if (shouldUseC99InlineFallback(*this, F))
+gcc/gcc/c-family/c.opt:453:C ObjC Var(warn_c99_inline_fallback) Warning
+gcc/gcc/c-family/c.opt:457:C ObjC Var(flag_c99_inline_fallback)
+gcc/gcc/c-family/c.opt:460:fspike-inline-fallback
+gcc/gcc/c/c-typeck.cc:2971:static hash_map<tree, unsigned> *c99_inline_fallback_references;
+gcc/gcc/c/c-typeck.cc:2972:static hash_map<tree, unsigned> *c99_inline_fallback_direct_calls;
+gcc/gcc/c/c-typeck.cc:2973:int c99_inline_fallback_in_generic_association;
+gcc/gcc/c/c-typeck.cc:2976:c99_inline_fallback_increment (hash_map<tree, unsigned> *&counts, tree decl)
+gcc/gcc/c/c-typeck.cc:2988:c99_inline_fallback_record_reference (tree decl)
+gcc/gcc/c/c-typeck.cc:2990:  c99_inline_fallback_increment (c99_inline_fallback_references, decl);
+gcc/gcc/c/c-typeck.cc:2994:c99_inline_fallback_record_direct_call (tree decl)
+gcc/gcc/c/c-typeck.cc:2996:  c99_inline_fallback_increment (c99_inline_fallback_direct_calls, decl);
+gcc/gcc/c/c-typeck.cc:3002:struct c99_inline_fallback_maybe_use
+gcc/gcc/c/c-typeck.cc:3007:  struct c99_inline_fallback_maybe_use *next;
+gcc/gcc/c/c-typeck.cc:3010:static struct c99_inline_fallback_maybe_use
+gcc/gcc/c/c-typeck.cc:3011:  *c99_inline_fallback_maybe_uses;
+gcc/gcc/c/c-typeck.cc:3014:c99_inline_fallback_record_maybe_use (tree decl, bool direct_call)
+gcc/gcc/c/c-typeck.cc:3016:  struct c99_inline_fallback_maybe_use *use
+gcc/gcc/c/c-typeck.cc:3017:    = XOBNEW (&parser_obstack, struct c99_inline_fallback_maybe_use);
+gcc/gcc/c/c-typeck.cc:3021:  use->next = c99_inline_fallback_maybe_uses;
+gcc/gcc/c/c-typeck.cc:3022:  c99_inline_fallback_maybe_uses = use;
+gcc/gcc/c/c-typeck.cc:3026:c99_inline_fallback_record_use (tree decl, bool direct_call)
+gcc/gcc/c/c-typeck.cc:3029:    c99_inline_fallback_record_maybe_use (decl, direct_call);
+gcc/gcc/c/c-typeck.cc:3033:	c99_inline_fallback_record_direct_call (decl);
+gcc/gcc/c/c-typeck.cc:3035:	c99_inline_fallback_record_reference (decl);
+gcc/gcc/c/c-typeck.cc:3040:c99_inline_fallback_record_tree_use (tree *tp, int *walk_subtrees,
+gcc/gcc/c/c-typeck.cc:3051:	c99_inline_fallback_record_use (callee, true);
+gcc/gcc/c/c-typeck.cc:3055:      c99_inline_fallback_record_use (expr, false);
+gcc/gcc/c/c-typeck.cc:3062:c99_inline_fallback_record_generic_selection (tree expr)
+gcc/gcc/c/c-typeck.cc:3064:  if (!(flag_c99_inline_fallback || warn_c99_inline_fallback)
+gcc/gcc/c/c-typeck.cc:3068:  walk_tree_without_duplicates (&expr, c99_inline_fallback_record_tree_use,
+gcc/gcc/c/c-typeck.cc:3073:c99_inline_fallback_has_noncall_reference_p (tree decl)
+gcc/gcc/c/c-typeck.cc:3075:  unsigned *references = (c99_inline_fallback_references
+gcc/gcc/c/c-typeck.cc:3076:			  ? c99_inline_fallback_references->get (decl) : NULL);
+gcc/gcc/c/c-typeck.cc:3077:  unsigned *direct_calls = (c99_inline_fallback_direct_calls
+gcc/gcc/c/c-typeck.cc:3078:			   ? c99_inline_fallback_direct_calls->get (decl) : NULL);
+gcc/gcc/c/c-typeck.cc:3149:      if ((flag_c99_inline_fallback || warn_c99_inline_fallback)
+gcc/gcc/c/c-typeck.cc:3151:	  && !c99_inline_fallback_in_generic_association)
+gcc/gcc/c/c-typeck.cc:3152:	c99_inline_fallback_record_use (ref, false);
+gcc/gcc/c/c-typeck.cc:3212:c99_inline_fallback_pop_maybe_uses (bool used)
+gcc/gcc/c/c-typeck.cc:3214:  struct c99_inline_fallback_maybe_use *p
+gcc/gcc/c/c-typeck.cc:3215:    = c99_inline_fallback_maybe_uses;
+gcc/gcc/c/c-typeck.cc:3224:		c99_inline_fallback_record_direct_call (p->decl);
+gcc/gcc/c/c-typeck.cc:3226:		c99_inline_fallback_record_reference (p->decl);
+gcc/gcc/c/c-typeck.cc:3234:    c99_inline_fallback_maybe_uses = p;
+gcc/gcc/c/c-typeck.cc:3260:  c99_inline_fallback_pop_maybe_uses (used);
+gcc/gcc/c/c-typeck.cc:3443:      && (flag_c99_inline_fallback || warn_c99_inline_fallback)
+gcc/gcc/c/c-typeck.cc:3445:      && !c99_inline_fallback_in_generic_association)
+gcc/gcc/c/c-typeck.cc:3446:    c99_inline_fallback_record_use (fundecl, true);
+gcc/gcc/c/c-tree.h:790:extern int c99_inline_fallback_in_generic_association;
+gcc/gcc/c/c-tree.h:791:extern void c99_inline_fallback_record_generic_selection (tree);
+gcc/gcc/c/c-tree.h:792:extern bool c99_inline_fallback_has_noncall_reference_p (tree);
+gcc/gcc/c/c-parser.cc:10362:      c99_inline_fallback_in_generic_association++;
+gcc/gcc/c/c-parser.cc:10364:      c99_inline_fallback_in_generic_association--;
+gcc/gcc/c/c-parser.cc:10448:  c99_inline_fallback_record_generic_selection (matched_assoc.expression.value);
+gcc/gcc/c/c-decl.cc:10685:  bool spike_c99_inline_fallback_candidate
+gcc/gcc/c/c-decl.cc:10686:    = (flag_c99_inline_fallback || warn_c99_inline_fallback)
+gcc/gcc/c/c-decl.cc:10723:  if (spike_c99_inline_fallback_candidate
+gcc/gcc/c/c-decl.cc:13373:c99_inline_fallback_add_reason (std::string &reasons, const char *reason)
+gcc/gcc/c/c-decl.cc:13381:c99_inline_fallback_blocking_reasons (tree decl, bool has_noncall_reference)
+gcc/gcc/c/c-decl.cc:13385:    c99_inline_fallback_add_reason (reasons, "weak");
+gcc/gcc/c/c-decl.cc:13389:    c99_inline_fallback_add_reason (reasons, "visibility");
+gcc/gcc/c/c-decl.cc:13391:    c99_inline_fallback_add_reason (reasons, "alias");
+gcc/gcc/c/c-decl.cc:13393:    c99_inline_fallback_add_reason (reasons, "ifunc");
+gcc/gcc/c/c-decl.cc:13395:    c99_inline_fallback_add_reason (reasons, "used");
+gcc/gcc/c/c-decl.cc:13397:    c99_inline_fallback_add_reason (reasons, "constructor");
+gcc/gcc/c/c-decl.cc:13399:    c99_inline_fallback_add_reason (reasons, "section");
+gcc/gcc/c/c-decl.cc:13401:    c99_inline_fallback_add_reason (reasons, "address-taken");
+gcc/gcc/c/c-decl.cc:13406:c99_inline_fallback_candidate_p (tree decl)
+gcc/gcc/c/c-decl.cc:13417:c99_inline_fallback_assembler_name (tree decl)
+gcc/gcc/c/c-decl.cc:13427:maybe_warn_c99_inline_fallback_inventory (tree decl)
+gcc/gcc/c/c-decl.cc:13429:  if (!warn_c99_inline_fallback
+gcc/gcc/c/c-decl.cc:13430:      || flag_c99_inline_fallback
+gcc/gcc/c/c-decl.cc:13431:      || !c99_inline_fallback_candidate_p (decl)
+gcc/gcc/c/c-decl.cc:13436:    = c99_inline_fallback_has_noncall_reference_p (decl);
+gcc/gcc/c/c-decl.cc:13438:    = c99_inline_fallback_blocking_reasons (decl, has_noncall_reference);
+gcc/gcc/c/c-decl.cc:13441:    warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wc99_inline_fallback,
+gcc/gcc/c/c-decl.cc:13446:    warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wc99_inline_fallback,
+gcc/gcc/c/c-decl.cc:13452:maybe_apply_c99_inline_fallback (tree decl)
+gcc/gcc/c/c-decl.cc:13454:  if (!flag_c99_inline_fallback
+gcc/gcc/c/c-decl.cc:13455:      || !c99_inline_fallback_candidate_p (decl))
+gcc/gcc/c/c-decl.cc:13459:    = c99_inline_fallback_has_noncall_reference_p (decl);
+gcc/gcc/c/c-decl.cc:13463:    = c99_inline_fallback_blocking_reasons (decl, has_noncall_reference);
+gcc/gcc/c/c-decl.cc:13467:      if (warn_c99_inline_fallback && C_DECL_USED (decl))
+gcc/gcc/c/c-decl.cc:13468:	warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wc99_inline_fallback,
+gcc/gcc/c/c-decl.cc:13474:  if (warn_c99_inline_fallback && C_DECL_USED (decl))
+gcc/gcc/c/c-decl.cc:13475:    warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wc99_inline_fallback,
+gcc/gcc/c/c-decl.cc:13479:  tree fallback_name = c99_inline_fallback_assembler_name (decl);
+gcc/gcc/c/c-decl.cc:13524:      maybe_warn_c99_inline_fallback_inventory (decl);
+gcc/gcc/c/c-decl.cc:13525:      maybe_apply_c99_inline_fallback (decl);
+llvm/clang/lib/Driver/ToolChains/Clang.cpp:7258:  Args.addOptInFlag(CmdArgs, options::OPT_fc99_inline_fallback,
+llvm/clang/lib/Driver/ToolChains/Clang.cpp:7259:                    options::OPT_fno_c99_inline_fallback);
+llvm/clang/include/clang/Driver/Options.td:2870:defm c99_inline_fallback : BoolFOption<"c99-inline-fallback",
+llvm/clang/include/clang/Driver/Options.td:2871:  LangOpts<"C99InlineFallback">, DefaultFalse,
+llvm/clang/include/clang/Basic/LangOptions.def:189:LANGOPT(C99InlineFallback            , 1, 0, Compatible, "C99 inline fallback emission")
+llvm/clang/include/clang/Basic/DiagnosticGroups.td:807:def C99InlineFallback : DiagGroup<"c99-inline-fallback">;
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6272:def warn_c99_inline_fallback_inventory : Warning<
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6275:  InGroup<C99InlineFallback>, DefaultIgnore;
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6276:def warn_c99_inline_fallback_excluded : Warning<
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6278:  InGroup<C99InlineFallback>, DefaultIgnore;
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6279:def warn_c99_inline_fallback_emitted : Warning<
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6281:  InGroup<C99InlineFallback>, DefaultIgnore;
+llvm/clang/include/clang/Frontend/ASTUnit.h:30:#include "clang/Frontend/PrecompiledPreamble.h"
+llvm/clang/include/clang/Frontend/ASTUnit.h:74:class PCHContainerOperations;
+llvm/clang/include/clang/Frontend/ASTUnit.h:75:class PCHContainerReader;
+llvm/clang/include/clang/Frontend/ASTUnit.h:182:  // of a PCH file when using the Index library on an ASTUnit loaded from
+llvm/clang/include/clang/Frontend/ASTUnit.h:206:  /// to failure to load the PCH.
+llvm/clang/include/clang/Frontend/ASTUnit.h:239:  std::optional<PrecompiledPreamble> Preamble;
+llvm/clang/include/clang/Frontend/ASTUnit.h:385:  bool Parse(std::shared_ptr<PCHContainerOperations> PCHContainerOps,
+llvm/clang/include/clang/Frontend/ASTUnit.h:389:  std::unique_ptr<llvm::MemoryBuffer> getMainBufferWithPrecompiledPreamble(
+llvm/clang/include/clang/Frontend/ASTUnit.h:390:      std::shared_ptr<PCHContainerOperations> PCHContainerOps,
+llvm/clang/include/clang/Frontend/ASTUnit.h:659:  /// Get the PCH file if one was included.
+llvm/clang/include/clang/Frontend/ASTUnit.h:660:  OptionalFileEntryRef getPCHFile();
+llvm/clang/include/clang/Frontend/ASTUnit.h:701:  /// \param PCHContainerRdr - The PCHContainerOperations to use for loading and
+llvm/clang/include/clang/Frontend/ASTUnit.h:708:      StringRef Filename, const PCHContainerReader &PCHContainerRdr,
+llvm/clang/include/clang/Frontend/ASTUnit.h:736:      std::shared_ptr<PCHContainerOperations> PCHContainerOps,
+llvm/clang/include/clang/Frontend/ASTUnit.h:747:  /// \param PCHContainerOps - The PCHContainerOperations to use for loading and
+llvm/clang/include/clang/Frontend/ASTUnit.h:764:  /// (e.g. because the PCH could not be loaded), this accepts the ASTUnit
+llvm/clang/include/clang/Frontend/ASTUnit.h:771:      std::shared_ptr<PCHContainerOperations> PCHContainerOps,
+llvm/clang/include/clang/Frontend/ASTUnit.h:789:  /// \param PCHContainerOps - The PCHContainerOperations to use for loading and
+llvm/clang/include/clang/Frontend/ASTUnit.h:799:      std::shared_ptr<PCHContainerOperations> PCHContainerOps,
+llvm/clang/include/clang/Frontend/ASTUnit.h:817:  /// \param PCHContainerOps - The PCHContainerOperations to use for loading and
+llvm/clang/include/clang/Frontend/ASTUnit.h:825:  /// \param StorePreamblesInMemory - Whether to store PCH in memory. If false,
+llvm/clang/include/clang/Frontend/ASTUnit.h:826:  /// PCH are stored in temporary files.
+llvm/clang/include/clang/Frontend/ASTUnit.h:829:  /// temporary PCH files. If empty, the default system temporary directory is
+llvm/clang/include/clang/Frontend/ASTUnit.h:835:  /// (e.g. because the PCH could not be loaded), this accepts the ASTUnit
+llvm/clang/include/clang/Frontend/ASTUnit.h:848:      std::shared_ptr<PCHContainerOperations> PCHContainerOps,
+llvm/clang/include/clang/Frontend/ASTUnit.h:860:      bool AllowPCHWithCompilerErrors = false,
+llvm/clang/include/clang/Frontend/ASTUnit.h:881:  bool Reparse(std::shared_ptr<PCHContainerOperations> PCHContainerOps,
+llvm/clang/include/clang/Frontend/ASTUnit.h:918:                    std::shared_ptr<PCHContainerOperations> PCHContainerOps,
+llvm/clang/include/clang/Frontend/CompilerInstance.h:17:#include "clang/Frontend/PCHContainerOperations.h"
+llvm/clang/include/clang/Frontend/CompilerInstance.h:140:  std::shared_ptr<PCHContainerOperations> ThePCHContainerOperations;
+llvm/clang/include/clang/Frontend/CompilerInstance.h:209:      std::shared_ptr<PCHContainerOperations> PCHContainerOps =
+llvm/clang/include/clang/Frontend/CompilerInstance.h:210:          std::make_shared<PCHContainerOperations>(),
+llvm/clang/include/clang/Frontend/CompilerInstance.h:566:  std::shared_ptr<PCHContainerOperations> getPCHContainerOperations() const {
+llvm/clang/include/clang/Frontend/CompilerInstance.h:567:    return ThePCHContainerOperations;
+llvm/clang/include/clang/Frontend/CompilerInstance.h:570:  /// Return the appropriate PCHContainerWriter depending on the
+llvm/clang/include/clang/Frontend/CompilerInstance.h:572:  const PCHContainerWriter &getPCHContainerWriter() const {
+llvm/clang/include/clang/Frontend/CompilerInstance.h:575:    auto *Writer = ThePCHContainerOperations->getWriterOrNull(Format);
+llvm/clang/include/clang/Frontend/CompilerInstance.h:584:  /// Return the appropriate PCHContainerReader depending on the
+llvm/clang/include/clang/Frontend/CompilerInstance.h:586:  const PCHContainerReader &getPCHContainerReader() const {
+llvm/clang/include/clang/Frontend/CompilerInstance.h:589:    auto *Reader = ThePCHContainerOperations->getReaderOrNull(Format);
+llvm/clang/include/clang/Frontend/CompilerInstance.h:708:  /// Create an external AST source to read a PCH file and attach it to the AST
+llvm/clang/include/clang/Frontend/CompilerInstance.h:710:  void createPCHExternalASTSource(
+llvm/clang/include/clang/Frontend/CompilerInstance.h:712:      bool AllowPCHWithCompilerErrors, void *DeserializationListener,
+llvm/clang/include/clang/Frontend/CompilerInstance.h:715:  /// Create an external AST source to read a PCH file.
+llvm/clang/include/clang/Frontend/CompilerInstance.h:718:  static IntrusiveRefCntPtr<ASTReader> createPCHExternalASTSource(
+llvm/clang/include/clang/Frontend/CompilerInstance.h:721:      bool AllowPCHWithCompilerErrors, Preprocessor &PP, ModuleCache &ModCache,
+llvm/clang/include/clang/Frontend/CompilerInstance.h:722:      ASTContext &Context, const PCHContainerReader &PCHContainerRdr,
+llvm/clang/include/clang/Frontend/Utils.h:42:class PCHContainerReader;
+llvm/clang/include/clang/Frontend/Utils.h:51:                            const PCHContainerReader &PCHContainerRdr,
+llvm/clang/include/clang/Frontend/Utils.h:188:/// The ChainedIncludesSource class converts headers to chained PCHs in
+llvm/clang/include/clang/Frontend/Utils.h:207:  /// Allow the driver to probe the filesystem for PCH files.
+llvm/clang/include/clang/Frontend/Utils.h:209:  /// FIXME: ProbePrecompiled=true is a poor, historical default.
+llvm/clang/include/clang/Frontend/Utils.h:210:  /// It misbehaves if the PCH file is from GCC, has the wrong version, etc.
+llvm/clang/include/clang/Frontend/Utils.h:211:  bool ProbePrecompiled = false;
+llvm/clang/include/clang/Frontend/FrontendActions.h:35:/// Preprocessor-based frontend action that also loads PCH files.
+llvm/clang/include/clang/Frontend/FrontendActions.h:36:class ReadPCHAndPreprocessAction : public FrontendAction {
+llvm/clang/include/clang/Frontend/FrontendActions.h:86:class GeneratePCHAction : public ASTFrontendAction {
+llvm/clang/include/clang/Frontend/FrontendActions.h:101:  /// create the PCHGenerator instance returned by CreateASTConsumer.
+llvm/clang/include/clang/Frontend/FrontendActions.h:107:  /// Creates file to write the PCH into and returns a stream to write it
+llvm/clang/include/clang/Frontend/FrontendActions.h:214:  bool hasPCHSupport() const override { return false; }
+llvm/clang/include/clang/Frontend/FrontendActions.h:220:class VerifyPCHAction : public ASTFrontendAction {
+llvm/clang/include/clang/Frontend/FrontendActions.h:270:  bool hasPCHSupport() const override;
+llvm/clang/include/clang/Frontend/FrontendActions.h:320:  bool hasPCHSupport() const override { return true; }
+llvm/clang/include/clang/Basic/SourceManager.h:1690:  /// \param Loc a source location in a loaded AST (of a PCH/Module file).
+llvm/clang/include/clang/Basic/SourceManager.h:1692:  /// module/PCH where `Loc` is at.
+llvm/clang/include/clang/Basic/SourceManager.h:1811:  /// Returns true if \p Loc came from a PCH/Module.
+llvm/clang/include/clang/Basic/SourceManager.h:1816:  /// Returns true if \p Loc did not come from a PCH/Module.
+llvm/clang/include/clang/Basic/SourceManager.h:1821:  /// Returns true if \p FID came from a PCH/Module.
+llvm/clang/include/clang/Basic/SourceManager.h:1827:  /// Returns true if \p FID did not come from a PCH/Module.
+llvm/clang/include/clang/Frontend/MultiplexConsumer.h:1://===-- MultiplexConsumer.h - AST Consumer for PCH Generation ---*- C++ -*-===//
+llvm/clang/include/clang/Frontend/FrontendAction.h:196:  /// Does this action support use with PCH?
+llvm/clang/include/clang/Frontend/FrontendAction.h:197:  virtual bool hasPCHSupport() const { return true; }
+llvm/clang/include/clang/Frontend/FrontendAction.h:332:  bool hasPCHSupport() const override;
+llvm/clang/include/clang/Frontend/PCHContainerOperations.h:1://===--- Frontend/PCHContainerOperations.h - PCH Containers -----*- C++ -*-===//
+llvm/clang/include/clang/Frontend/PCHContainerOperations.h:9:#ifndef LLVM_CLANG_FRONTEND_PCHCONTAINEROPERATIONS_H
+llvm/clang/include/clang/Frontend/PCHContainerOperations.h:10:#define LLVM_CLANG_FRONTEND_PCHCONTAINEROPERATIONS_H
+llvm/clang/include/clang/Frontend/PCHContainerOperations.h:12:#include "clang/Serialization/PCHContainerOperations.h"
+llvm/clang/include/clang/Frontend/FrontendOptions.h:103:  GeneratePCH,
+llvm/clang/include/clang/Frontend/FrontendOptions.h:114:  /// Load and verify that a PCH file is usable.
+llvm/clang/include/clang/Frontend/FrontendOptions.h:115:  VerifyPCH,
+llvm/clang/include/clang/Frontend/FrontendOptions.h:160:    Precompiled
+llvm/clang/include/clang/Frontend/FrontendOptions.h:282:  /// When generating PCH files, instruct the AST writer to create relocatable
+llvm/clang/include/clang/Frontend/FrontendOptions.h:283:  /// PCH files.
+llvm/clang/include/clang/Frontend/FrontendOptions.h:285:  unsigned RelocatablePCH : 1;
+llvm/clang/include/clang/Frontend/FrontendOptions.h:371:  /// Whether timestamps should be written to the produced PCH file.
+llvm/clang/include/clang/Frontend/FrontendOptions.h:539:      : DisableFree(false), RelocatablePCH(false), ShowHelp(false),
+llvm/clang/include/clang/Basic/DiagnosticSerializationKinds.td:13:    "unable to read PCH file %0: '%1'">;
+llvm/clang/include/clang/Basic/DiagnosticSerializationKinds.td:15:    "input is not a PCH file: '%0'">;
+llvm/clang/include/clang/Basic/DiagnosticSerializationKinds.td:19:    "malformed block record in PCH file: '%0'">, DefaultFatal;
+llvm/clang/include/clang/Basic/DiagnosticSerializationKinds.td:49:  "PCH was compiled with different VFS overlay files than are currently in use">,
+llvm/clang/include/clang/Basic/DiagnosticSerializationKinds.td:51:def note_pch_vfsoverlay_files : Note<"%select{PCH|current translation unit}0 has the following VFS overlays:\n%1">;
+llvm/clang/include/clang/Basic/DiagnosticSerializationKinds.td:52:def note_pch_vfsoverlay_empty : Note<"%select{PCH|current translation unit}0 has no VFS overlays">;
+llvm/clang/include/clang/Basic/DiagnosticSerializationKinds.td:55:    "%select{PCH|module|precompiled}0 file '%1' uses an older format that is no longer supported">;
+llvm/clang/include/clang/Basic/DiagnosticSerializationKinds.td:57:    "%select{PCH|module|precompiled }0 file '%1' uses a newer format that cannot be read">;
+llvm/clang/include/clang/Basic/DiagnosticSerializationKinds.td:59:    "%select{PCH|module|precompiled}0 file '%1' built from a different branch (%2) than the compiler (%3)">;
+llvm/clang/include/clang/Basic/DiagnosticSerializationKinds.td:61:    "%select{PCH|module|precompiled}0 file '%1' contains compiler errors">;
+llvm/clang/include/clang/Basic/DiagnosticSerializationKinds.td:66:  "%select{PCH|module|precompiled}0 file '%1' not found%select{|: %3}2">, DefaultFatal;
+llvm/clang/include/clang/Basic/DiagnosticSerializationKinds.td:68:  "%select{PCH|module|precompiled}0 file '%1' is out of date and "
+llvm/clang/include/clang/Basic/DiagnosticSerializationKinds.td:71:  "file '%1' is not a valid %select{PCH|module|precompiled}0 file: %2">, DefaultFatal;
+llvm/clang/include/clang/Basic/DebugOptions.def:67:                                            ///< external references to a PCH or module.
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:1://===--- PrecompiledPreamble.h - Build precompiled preambles ----*- C++ -*-===//
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:39:class PCHContainerOperations;
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:48:/// A class holding a PCH and all information to check whether it is valid to
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:49:/// reuse the PCH for the subsequent runs. Use BuildPreamble to create PCH and
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:51:class PrecompiledPreamble {
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:52:  class PCHStorage;
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:56:  /// Try to build PrecompiledPreamble for \p Invocation. See
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:73:  /// \param PCHContainerOps An instance of PCHContainerOperations.
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:75:  /// \param StoreInMemory Store PCH in memory. If false, PCH will be stored in
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:79:  /// file to store PCH in. If empty, the default system temporary directory is
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:84:  static llvm::ErrorOr<PrecompiledPreamble>
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:89:        std::shared_ptr<PCHContainerOperations> PCHContainerOps,
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:93:  PrecompiledPreamble(PrecompiledPreamble &&);
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:94:  PrecompiledPreamble &operator=(PrecompiledPreamble &&);
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:95:  ~PrecompiledPreamble();
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:110:  /// Check whether PrecompiledPreamble can be reused for the new contents(\p
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:116:  /// Changes options inside \p CI to use PCH from this preamble. Also remaps
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:120:  /// For in-memory preambles, PrecompiledPreamble instance continues to own the
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:122:  /// responsible for making sure the PrecompiledPreamble instance outlives the
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:123:  /// compiler run and the AST that will be using the PCH.
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:136:  PrecompiledPreamble(std::unique_ptr<PCHStorage> Storage,
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:171:  /// Helper function to set up PCH for the preamble into \p CI and \p VFS to
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:177:  /// Sets up the PreprocessorOptions and changes VFS, so that PCH stored in \p
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:181:  setupPreambleStorage(const PCHStorage &Storage,
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:185:  /// Manages the memory buffer or temporary file that stores the PCH.
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:186:  std::unique_ptr<PCHStorage> Storage;
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:224:  /// Called after PCH has been emitted. \p Writer may be used to retrieve
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:225:  /// information about AST, serialized in PCH.
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:226:  virtual void AfterPCHEmitted(ASTWriter &Writer);
+llvm/clang/include/clang/Frontend/PrecompiledPreamble.h:246:  CouldntEmitPCH,
+llvm/clang/lib/CodeGen/ObjectFilePCHContainerWriter.cpp:1://===--- ObjectFilePCHContainerWriter.cpp -----------------------------===//
+llvm/clang/lib/CodeGen/ObjectFilePCHContainerWriter.cpp:9:#include "clang/CodeGen/ObjectFilePCHContainerWriter.h"
+llvm/clang/lib/CodeGen/ObjectFilePCHContainerWriter.cpp:39:class PCHContainerGenerator : public ASTConsumer {
+llvm/clang/lib/CodeGen/ObjectFilePCHContainerWriter.cpp:56:  std::shared_ptr<PCHBuffer> Buffer;
+llvm/clang/lib/CodeGen/ObjectFilePCHContainerWriter.cpp:142:  PCHContainerGenerator(CompilerInstance &CI, const std::string &MainFileName,
+llvm/clang/lib/CodeGen/ObjectFilePCHContainerWriter.cpp:145:                        std::shared_ptr<PCHBuffer> Buffer)
+llvm/clang/lib/CodeGen/ObjectFilePCHContainerWriter.cpp:172:  ~PCHContainerGenerator() override = default;
+llvm/clang/lib/CodeGen/ObjectFilePCHContainerWriter.cpp:187:    DI->setPCHDescriptor(
+llvm/clang/lib/CodeGen/ObjectFilePCHContainerWriter.cpp:261:    // PCH files don't have a signature field in the control block,
+llvm/clang/lib/CodeGen/ObjectFilePCHContainerWriter.cpp:322:      // Print the IR for the PCH container to the debug output.
+llvm/clang/lib/CodeGen/ObjectFilePCHContainerWriter.cpp:345:ObjectFilePCHContainerWriter::CreatePCHContainerGenerator(
+llvm/clang/lib/CodeGen/ObjectFilePCHContainerWriter.cpp:349:    std::shared_ptr<PCHBuffer> Buffer) const {
+llvm/clang/lib/CodeGen/ObjectFilePCHContainerWriter.cpp:350:  return std::make_unique<PCHContainerGenerator>(
+llvm/clang/lib/CodeGen/ModuleBuilder.cpp:239:      // Don't allow re-entrant calls to CodeGen triggered by PCH
+llvm/clang/lib/CodeGen/ModuleBuilder.cpp:275:      // Don't allow re-entrant calls to CodeGen triggered by PCH
+llvm/clang/include/clang/Basic/LangOptions.h:685:  bool isCompilingModule() const {
+llvm/clang/include/clang/Basic/LangOptions.h:690:  bool isCompilingModuleImplementation() const {
+llvm/clang/include/clang/Basic/LangOptions.h:691:    return !isCompilingModule() && !ModuleName.empty();
+llvm/clang/include/clang/Basic/LangOptions.h:696:    return isCompilingModule() || ModulesLocalVisibility;
+llvm/clang/include/clang/Basic/DiagnosticFrontendKinds.td:113:    "unable to load PCH file">;
+llvm/clang/include/clang/Basic/DiagnosticFrontendKinds.td:197:// PCH reader
+llvm/clang/include/clang/Basic/DiagnosticFrontendKinds.td:200:    "PCH file">;
+llvm/clang/include/clang/Basic/DiagnosticFrontendKinds.td:265:            "'%select{Source|ModuleMap|Precompiled|Unknown}2'">,
+llvm/clang/lib/CodeGen/CGDebugInfo.cpp:3208:  // nullptr if the "Module" is a PCH, which is safe because we don't
+llvm/clang/lib/CodeGen/CGDebugInfo.cpp:3209:  // support chained PCH debug info, so there can only be a single PCH.
+llvm/clang/lib/CodeGen/CGDebugInfo.cpp:3263:    // PCH files don't have a signature field in the control block,
+llvm/clang/lib/CodeGen/CGDebugInfo.cpp:3976:      return getOrCreateModuleRef(PCHDescriptor, /*SkeletonCU=*/false);
+llvm/clang/include/clang/Basic/DiagnosticDriverKinds.td:493:  "precompiled header '%0' was ignored because it is not a clang PCH file">,
+llvm/clang/include/clang/Basic/DiagnosticDriverKinds.td:496:  "precompiled header directory '%0' was ignored because it contains no clang PCH files">,
+llvm/clang/include/clang/Basic/ASTSourceDescriptor.h:27:/// or PCH.
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:492:  "should be declared 'static inline'">,
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6292:  "static %select{function|variable}0 %1 is used in an inline function with "
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6293:  "external linkage">, InGroup<StaticInInline>;
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6295:  "static %select{function|variable}0 %1 is used in an inline function with "
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6296:  "external linkage">, InGroup<StaticInInline>;
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6297:def warn_static_local_in_extern_inline : Warning<
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6298:  "non-constant static local variable in inline function may be different "
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6299:  "in different files">, InGroup<StaticLocalInInline>;
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6301:  "use 'static' to give inline function %0 internal linkage">;
+llvm/clang/lib/Sema/SemaExprObjC.cpp:3844:static inline T *getObjCBridgeAttr(const TypedefType *TD) {
+llvm/clang/lib/Sema/SemaLookup.cpp:213:static inline unsigned getIDNS(Sema::LookupNameKind NameKind,
+llvm/clang/lib/Sema/SemaOpenCL.cpp:99:static inline bool isBlockPointer(Expr *Arg) {
+llvm/clang/lib/Sema/SemaExpr.cpp:14751:static inline UnaryOperatorKind ConvertTokenKindToUnaryOpcode(
+llvm/clang/lib/Sema/SemaLambda.cpp:70:static inline UnsignedOrNone getStackIndexOfNearestEnclosingCaptureReadyLambda(
+llvm/clang/lib/Sema/SemaLambda.cpp:233:static inline TemplateParameterList *
+llvm/clang/lib/Sema/SemaExprCXX.cpp:7547:static inline bool VariableCanNeverBeAConstantExpression(VarDecl *Var,
+llvm/clang/lib/Sema/SemaDecl.cpp:1870:      // 'static inline' functions are defined in headers; don't warn.
+llvm/clang/lib/Sema/SemaDecl.cpp:7964:           diag::warn_static_local_in_extern_inline);
+llvm/clang/lib/Sema/SemaDeclCXX.cpp:11933:static inline NamespaceDecl *getNamespaceDecl(NamedDecl *D) {
+llvm/clang/lib/Sema/SemaDeclCXX.cpp:16451:static inline bool
+llvm/clang/lib/Sema/SemaDeclCXX.cpp:16520:static inline bool CheckOperatorNewDeleteTypes(
+llvm/clang/lib/Sema/TreeTransform.h:152:  static inline ExprResult Owned(Expr *E) { return E; }
+llvm/clang/lib/Sema/TreeTransform.h:153:  static inline StmtResult Owned(Stmt *S) { return S; }
+llvm/clang/lib/Sema/TreeTransform.h:5464:template <class TyLoc> static inline
+llvm/packaging/llvm.manifest
+llvm/packaging/llvm.spec
+llvm/packaging/mlgo_aarch_model.tar.gz
+llvm/packaging/mlgo_arm_model.tar.gz
+llvm/packaging/mlgo_x86_model.tar.gz
+
+Script done on 2026-07-23 23:56:42+08:00 [COMMAND_EXIT_CODE="0"]

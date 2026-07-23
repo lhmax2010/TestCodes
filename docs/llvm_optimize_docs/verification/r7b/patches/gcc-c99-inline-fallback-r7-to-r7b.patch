@@ -1,0 +1,26 @@
+diff --git a/gcc/c/c-decl.cc b/gcc/c/c-decl.cc
+index 4313a817325..db1712bb29b 100644
+--- a/gcc/c/c-decl.cc
++++ b/gcc/c/c-decl.cc
+@@ -13454,9 +13454,7 @@ static void
+ maybe_apply_c99_inline_fallback (tree decl)
+ {
+   if (!flag_c99_inline_fallback
+-      || !c99_inline_fallback_candidate_p (decl)
+-      || !c99_inline_fallback_referenced_p (decl)
+-      || !c99_inline_fallback_has_direct_call_p (decl))
++      || !c99_inline_fallback_candidate_p (decl))
+     return;
+ 
+   bool has_noncall_reference
+@@ -13475,6 +13473,10 @@ maybe_apply_c99_inline_fallback (tree decl)
+       return;
+     }
+ 
++  if (!c99_inline_fallback_referenced_p (decl)
++      || !c99_inline_fallback_has_direct_call_p (decl))
++    return;
++
+   tree fallback_name = c99_inline_fallback_assembler_name (decl);
+   symtab->change_decl_assembler_name (decl, fallback_name);
+   DECL_EXTERNAL (decl) = 0;

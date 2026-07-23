@@ -1,0 +1,11 @@
+id,status,detail
+gcc/main_normal,pass,targeted-contract
+gcc/constructor_address,pass,targeted-contract
+gcc/alias,pass,targeted-contract
+gcc/always_inline,pass,targeted-contract
+gcc/noinline,pass,targeted-contract
+clang/main_normal,pass,targeted-contract
+clang/constructor_address,pass,targeted-contract
+clang/alias,pass,targeted-contract
+clang/always_inline,pass,targeted-contract
+clang/noinline,pass,targeted-contract

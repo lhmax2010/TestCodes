@@ -1,0 +1,6 @@
+ gcc/c-family/c.opt |  12 +++++
+ gcc/c/c-decl.cc    | 134 ++++++++++++++++++++++++++++++++++++++++++++++
+ gcc/c/c-parser.cc  |   3 ++
+ gcc/c/c-tree.h     |   8 +++
+ gcc/c/c-typeck.cc  | 152 ++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 5 files changed, 308 insertions(+), 1 deletion(-)

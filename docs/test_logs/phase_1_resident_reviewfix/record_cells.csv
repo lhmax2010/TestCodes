@@ -1,0 +1,5 @@
+id,status,detail
+gcc/void,pass,gcc-conservative-exit
+clang/void,pass,clang-discarded-use-rewrites
+gcc/if0,pass,gcc-conservative-exit
+clang/if0,pass,clang-discarded-use-rewrites

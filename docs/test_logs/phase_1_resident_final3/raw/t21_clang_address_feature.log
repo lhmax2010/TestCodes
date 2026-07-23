@@ -1,0 +1,4 @@
+docs/test_logs/phase_1_resident_final3/cases/w_address.c:1:12: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken) [-Wc99-inline-fallback]
+    1 | inline int f(void) { return 7; } void *p = (void *)&f;
+      |            ^
+1 warning generated.

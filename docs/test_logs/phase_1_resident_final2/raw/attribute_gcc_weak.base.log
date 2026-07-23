@@ -1,0 +1,3 @@
+docs/test_logs/phase_1_resident_final2/cases/attr_weak.c:1:34: warning: inline function 'f' declared weak [-Wattributes]
+    1 | __attribute__((weak)) inline int f(void) { return 7; }
+      |                                  ^

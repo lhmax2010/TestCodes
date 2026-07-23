@@ -1,0 +1,3 @@
+docs/test_logs/phase_1_resident_final4/cases/attr_noinline.c:1:38: warning: inline function 'f' given attribute 'noinline' [-Wattributes]
+    1 | __attribute__((noinline)) inline int f(void) { return 7; }
+      |                                      ^

@@ -1,0 +1,25 @@
+
+docs/test_logs/phase_1_resident_reviewfix/raw/release_late_call_O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+   0:	e9 00 00 00 00       	jmp    5 <g+0x5>
+			1: R_X86_64_PLT32	b.c99if-0x4
+
+Disassembly of section .text.b.c99if:
+
+0000000000000000 <b.c99if>:
+   0:	50                   	push   %rax
+   1:	e8 00 00 00 00       	call   6 <b.c99if+0x6>
+			2: R_X86_64_PLT32	a.c99if-0x4
+   6:	83 c0 02             	add    $0x2,%eax
+   9:	59                   	pop    %rcx
+   a:	c3                   	ret
+
+Disassembly of section .text.a.c99if:
+
+0000000000000000 <a.c99if>:
+   0:	8d 47 01             	lea    0x1(%rdi),%eax
+   3:	c3                   	ret

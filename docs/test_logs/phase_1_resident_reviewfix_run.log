@@ -1,0 +1,4 @@
+Script started on 2026-07-24 00:53:17+08:00 [COMMAND="tests/resident/run_phase_matrix.sh docs/test_logs/phase_1_resident_reviewfix" TERM="dumb" TTY="/dev/pts/2" COLUMNS="80" LINES="24"]
+readelf: Error: 'docs/test_logs/phase_1_resident_reviewfix/raw/warning_pure_audit_O0.o': No such file
+
+Script done on 2026-07-24 00:53:26+08:00 [COMMAND_EXIT_CODE="1"]

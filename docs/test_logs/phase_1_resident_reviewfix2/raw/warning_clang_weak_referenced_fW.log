@@ -1,0 +1,4 @@
+docs/test_logs/phase_1_resident_reviewfix2/cases/warning_weak_referenced.c:2:12: warning: not emitting C99 inline fallback for 'f' (excluded: weak) [-Wc99-inline-fallback]
+    2 | inline int f(void) { return 7; }
+      |            ^
+1 warning generated.

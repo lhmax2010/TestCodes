@@ -1,0 +1,7 @@
+compiler,case,status,c99if_count,fallback_diagnostics,fortify_symbols,detail
+gcc,gnu_inline_plain,pass,0,0,na,ok
+gcc,gnu_inline_extern,pass,0,0,na,ok
+gcc,fortify,pass,0,0,0,ok
+clang,gnu_inline_plain,pass,0,0,na,ok
+clang,gnu_inline_extern,pass,0,0,na,ok
+clang,fortify,pass,0,0,1,ok

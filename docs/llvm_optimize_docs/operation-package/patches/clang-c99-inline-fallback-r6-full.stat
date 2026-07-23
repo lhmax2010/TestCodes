@@ -1,0 +1,7 @@
+ clang/include/clang/Basic/DiagnosticGroups.td    |   1 +
+ clang/include/clang/Basic/DiagnosticSemaKinds.td |  10 ++
+ clang/include/clang/Basic/LangOptions.def        |   1 +
+ clang/include/clang/Driver/Options.td            |   5 +
+ clang/lib/CodeGen/CodeGenModule.cpp              | 219 +++++++++++++++++++++++
+ clang/lib/Driver/ToolChains/Clang.cpp            |   2 +
+ 6 files changed, 238 insertions(+)

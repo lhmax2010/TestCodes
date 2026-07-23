@@ -1,0 +1,2 @@
+/usr/bin/ld: docs/test_logs/phase_1_resident_final/raw/address_c_mixed_gcc_clang_bfd.2.o:(.data+0x0): undefined reference to `f'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

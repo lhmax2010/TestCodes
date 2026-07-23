@@ -1,0 +1,19 @@
+diff --git a/packaging/llvm.spec b/packaging/llvm.spec
+index eae0e8f5f5b8..eb0ac4d713e7 100644
+--- a/packaging/llvm.spec
++++ b/packaging/llvm.spec
+@@ -38,5 +38,6 @@ Source1002: mlgo_arm_model.tar.gz
+ Source1003: mlgo_aarch_model.tar.gz
+ Source1004: mlgo_x86_model.tar.gz
++Patch0:    clang-c99-inline-fallback-r6-full.patch
+ 
+ %{!?mlgo_build_jobs: %define mlgo_build_jobs 6}
+ %{!?mlgo_verify_configure_only: %define mlgo_verify_configure_only 0}
+@@ -137,6 +138,7 @@ Python bindings to parts of the Clang library
+ 
+ %prep
+ %setup -q
++%patch0 -p1
+ %if %{with mlgo}
+ mkdir -p mlgo_verify_assets
+ %ifarch armv7l

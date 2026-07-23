@@ -1,0 +1,139 @@
+diff --git a/gcc/c/c-decl.cc b/gcc/c/c-decl.cc
+index d7edb42ec02..4313a817325 100644
+--- a/gcc/c/c-decl.cc
++++ b/gcc/c/c-decl.cc
+@@ -10687,6 +10687,7 @@ start_function (struct c_declspecs *declspecs, struct c_declarator *declarator,
+       && current_scope == file_scope
+       && flag_isoc99
+       && !flag_gnu89_inline
++      && !MAIN_NAME_P (DECL_NAME (decl1))
+       && declspecs->inline_p
+       && declspecs->storage_class == csc_none;
+ 
+@@ -13407,6 +13408,7 @@ c99_inline_fallback_candidate_p (tree decl)
+ {
+   return TREE_CODE (decl) == FUNCTION_DECL
+ 	 && C_DECL_C99_INLINE_FALLBACK_CANDIDATE (decl)
++	 && !MAIN_NAME_P (DECL_NAME (decl))
+ 	 && DECL_INITIAL (decl) != NULL_TREE
+ 	 && DECL_EXTERNAL (decl)
+ 	 && TREE_PUBLIC (decl)
+@@ -13452,7 +13454,9 @@ static void
+ maybe_apply_c99_inline_fallback (tree decl)
+ {
+   if (!flag_c99_inline_fallback
+-      || !c99_inline_fallback_candidate_p (decl))
++      || !c99_inline_fallback_candidate_p (decl)
++      || !c99_inline_fallback_referenced_p (decl)
++      || !c99_inline_fallback_has_direct_call_p (decl))
+     return;
+ 
+   bool has_noncall_reference
+@@ -13471,11 +13475,6 @@ maybe_apply_c99_inline_fallback (tree decl)
+       return;
+     }
+ 
+-  if (warn_c99_inline_fallback && C_DECL_USED (decl))
+-    warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wc99_inline_fallback,
+-		"emitting hidden COMDAT fallback definition for C99 inline "
+-		"function %qD", decl);
+-
+   tree fallback_name = c99_inline_fallback_assembler_name (decl);
+   symtab->change_decl_assembler_name (decl, fallback_name);
+   DECL_EXTERNAL (decl) = 0;
+@@ -13483,6 +13482,11 @@ maybe_apply_c99_inline_fallback (tree decl)
+   DECL_VISIBILITY (decl) = VISIBILITY_HIDDEN;
+   DECL_VISIBILITY_SPECIFIED (decl) = 1;
+   DECL_COMDAT (decl) = 1;
++
++  if (warn_c99_inline_fallback && C_DECL_USED (decl))
++    warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wc99_inline_fallback,
++		"emitting hidden COMDAT fallback definition for C99 inline "
++		"function %qD", decl);
+ }
+ 
+ static void
+@@ -13612,7 +13616,10 @@ c_parse_final_cleanups (void)
+ 
+   /* We don't want to do this if generating a PCH.  */
+   if (pch_file)
+-    return;
++    {
++      c99_inline_fallback_finish ();
++      return;
++    }
+ 
+   timevar_stop (TV_PHASE_PARSING);
+   timevar_start (TV_PHASE_DEFERRED);
+@@ -13644,6 +13651,7 @@ c_parse_final_cleanups (void)
+   FOR_EACH_VEC_ELT (*all_translation_units, i, t)
+     c_write_global_declarations_1 (BLOCK_VARS (DECL_INITIAL (t)));
+   c_write_global_declarations_1 (BLOCK_VARS (ext_block));
++  c99_inline_fallback_finish ();
+ 
+   if (!in_lto_p)
+     free_attr_access_data ();
+diff --git a/gcc/c/c-tree.h b/gcc/c/c-tree.h
+index a772257071f..1dff75e781d 100644
+--- a/gcc/c/c-tree.h
++++ b/gcc/c/c-tree.h
+@@ -789,7 +789,10 @@ extern tree build_omp_array_section (location_t, tree, tree, tree);
+ extern tree build_external_ref (location_t, tree, bool, tree *);
+ extern int c99_inline_fallback_in_generic_association;
+ extern void c99_inline_fallback_record_generic_selection (tree);
++extern bool c99_inline_fallback_referenced_p (tree);
++extern bool c99_inline_fallback_has_direct_call_p (tree);
+ extern bool c99_inline_fallback_has_noncall_reference_p (tree);
++extern void c99_inline_fallback_finish (void);
+ extern void pop_maybe_used (bool);
+ extern struct c_expr c_expr_sizeof_expr (location_t, struct c_expr);
+ extern struct c_expr c_expr_sizeof_type (location_t, struct c_type_name *);
+diff --git a/gcc/c/c-typeck.cc b/gcc/c/c-typeck.cc
+index 5a3401634ac..ad92ee4fa43 100644
+--- a/gcc/c/c-typeck.cc
++++ b/gcc/c/c-typeck.cc
+@@ -3065,8 +3065,26 @@ c99_inline_fallback_record_generic_selection (tree expr)
+       || in_alignof
+       || (c_inhibit_evaluation_warnings && !in_sizeof && !in_typeof))
+     return;
+-  walk_tree_without_duplicates (&expr, c99_inline_fallback_record_tree_use,
+-				NULL);
++  walk_tree (&expr, c99_inline_fallback_record_tree_use, NULL, NULL);
++}
++
++bool
++c99_inline_fallback_referenced_p (tree decl)
++{
++  unsigned *references = (c99_inline_fallback_references
++			  ? c99_inline_fallback_references->get (decl) : NULL);
++  unsigned *direct_calls = (c99_inline_fallback_direct_calls
++			   ? c99_inline_fallback_direct_calls->get (decl) : NULL);
++  return ((references && *references != 0)
++	  || (direct_calls && *direct_calls != 0));
++}
++
++bool
++c99_inline_fallback_has_direct_call_p (tree decl)
++{
++  unsigned *direct_calls = (c99_inline_fallback_direct_calls
++			   ? c99_inline_fallback_direct_calls->get (decl) : NULL);
++  return direct_calls && *direct_calls != 0;
+ }
+ 
+ bool
+@@ -3081,6 +3099,15 @@ c99_inline_fallback_has_noncall_reference_p (tree decl)
+   return true;
+ }
+ 
++void
++c99_inline_fallback_finish (void)
++{
++  delete c99_inline_fallback_references;
++  c99_inline_fallback_references = NULL;
++  delete c99_inline_fallback_direct_calls;
++  c99_inline_fallback_direct_calls = NULL;
++}
++
+ /* Build an external reference to identifier ID.  FUN indicates
+    whether this will be used for a function call.  LOC is the source
+    location of the identifier.  This sets *TYPE to the type of the

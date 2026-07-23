@@ -1,0 +1,18 @@
+Phase 1 evidence audit
+2026-07-24T00:38:21+08:00
+565 docs/test_logs/phase_1_resident/commands.log
+docs/test_logs/phase_1_resident/address_matrix.csv rows=44 failures=0 sha256=b65d659d1d93db9d6b1073100e319f06e5bf93b5fd1756a034e9e46bfaa5cb9d
+docs/test_logs/phase_1_resident/release_matrix.csv rows=12 failures=0 sha256=07ea25755ed3533720e4cc076c8efae075cbc90fcbe133f389af5cb7d0973a43
+docs/test_logs/phase_1_resident/vla_matrix.csv rows=48 failures=0 sha256=8f9f5c8a4e195322f259463b716622488a257a7696e9d08af093225ae4ad4cce
+docs/test_logs/phase_1_resident/warning_matrix.csv rows=76 failures=0 sha256=7aebd96271f601ad11b2325be31488606d7cbbacaf29d610c888078c257993fc
+docs/test_logs/phase_1_resident/extra_contracts.csv rows=15 failures=0 sha256=b531f18b0fd82d05e04149d350617e717c8dff5529d3a1caed5bb2ec27a5a11c
+docs/test_logs/phase_1_resident/dual_compiler_contracts.csv rows=4 failures=0 sha256=1372ed6820d965cdd0cb0586b6a8bcf9fb2603092734a081463b489dcfd4edc4
+patch:
+8d91a02f72d6c005f36a7832f35a6e0319dcaaff879888b0c54edbeec1dd9b6b  patches/Codex-clang-phase1.patch
+builds:
+clang version 21.1.1 (git://review.tizen.org/git/platform/upstream/llvm 157ff194b1acebec5a9ca7bb3af66c3c45d11847)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+Build config: +assertions
+xgcc (GCC) 14.2.0

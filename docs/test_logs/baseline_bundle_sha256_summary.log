@@ -1,0 +1,5 @@
+full_rc=1
+filtered_rc=0
+03df6c56e0130ae25bc74ff776ddfd5ad1db532ce4ff69aead1fca1071e6657b  docs/benchmark-full-autonomy-prompt.md
+144c210f2e42c9a5de6a04c3002035c80d4a71455b23be0f48fd7576c084fd44  ./benchmark-full-autonomy-prompt.md
+06c38cc99a7c0c30b2a5d9c98312d9d9668ca861a33d1950383b984fd02eda52  design-dependencies-full.tar.gz

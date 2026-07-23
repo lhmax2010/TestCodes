@@ -1,0 +1,16 @@
+id,status,detail
+pure-W-byte-identity,pass,identical
+cxx-three-options,pass,silent-noop
+gnu89-note,pass,one-note-no-rewrite
+T21-collision,pass,loud-error
+parity-and-size,pass,zero-diff-no-symbol
+T3c-block-scope,pass,candidate-preserved
+R1-fortify,pass,no-candidate-leak
+T3-visibility-no-pollution,pass,byte-identical
+reason-order-all,pass,weak,visibility,used,section,address-taken
+reason-order-weak,pass,weak,used,address-taken
+reason-order-visibility,pass,visibility,section,address-taken
+divergent-nonlto,pass,consistent-prevailing-body
+divergent-thinlto,pass,consistent-prevailing-body
+divergent-fulllto,pass,consistent-prevailing-body
+T21-symbol-inventory,pass,fallback-and-und-recorded

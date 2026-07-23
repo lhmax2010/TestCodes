@@ -1,0 +1,8 @@
+Script started on 2026-07-24 00:31:51+08:00 [COMMAND="/home/toolchain/.local/bin/ninja -C llvm-build -j16 clang" <not executed on terminal>]
+ninja: Entering directory `llvm-build'
+[1/4] Building CXX object tools/clang/lib/CodeGen/CMakeFiles/obj.clangCodeGen.dir/CodeGenModule.cpp.o
+[2/4] Linking CXX static library lib/libclangCodeGen.a
+[3/4] Linking CXX executable bin/clang-21
+[4/4] Creating executable symlink bin/clang
+
+Script done on 2026-07-24 00:32:23+08:00 [COMMAND_EXIT_CODE="0"]

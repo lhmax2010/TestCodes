@@ -1,0 +1,51 @@
+Script started on 2026-07-24 00:30:18+08:00 [COMMAND="tests/resident/run_phase_matrix.sh docs/test_logs/phase_1_resident" TERM="dumb" TTY="/dev/pts/2" COLUMNS="80" LINES="24"]
+rg: regex parse error:
+    (?:@f\\()
+    ^
+error: unclosed group
+rg: regex parse error:
+    (?:@f\\()
+    ^
+error: unclosed group
+rg: regex parse error:
+    (?:@f\\()
+    ^
+error: unclosed group
+rg: regex parse error:
+    (?:@f\\()
+    ^
+error: unclosed group
+rg: regex parse error:
+    (?:@f\\()
+    ^
+error: unclosed group
+rg: regex parse error:
+    (?:@f\\()
+    ^
+error: unclosed group
+rg: regex parse error:
+    (?:@f\\()
+    ^
+error: unclosed group
+rg: regex parse error:
+    (?:@f\\()
+    ^
+error: unclosed group
+rg: regex parse error:
+    (?:@f\\()
+    ^
+error: unclosed group
+rg: regex parse error:
+    (?:@f\\()
+    ^
+error: unclosed group
+address_matrix rows=44 failed=0
+vla_matrix rows=48 failed=0
+warning_matrix rows=76 failed=0
+release_matrix rows=12 failed=0
+record_cells rows=4 failed=0
+extra_contracts rows=6 failed=1
+dual_compiler_contracts rows=4 failed=2
+resident matrix failed: 3 cells
+
+Script done on 2026-07-24 00:30:25+08:00 [COMMAND_EXIT_CODE="1"]

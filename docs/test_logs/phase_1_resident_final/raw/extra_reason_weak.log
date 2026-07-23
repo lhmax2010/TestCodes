@@ -1,0 +1,4 @@
+docs/test_logs/phase_1_resident_final/cases/extra_reason_weak.c:2:34: warning: not emitting C99 inline fallback for 'f' (excluded: weak,used,address-taken) [-Wc99-inline-fallback]
+    2 | __attribute__((used)) inline int f(void) { return 7; }
+      |                                  ^
+1 warning generated.

@@ -1,0 +1,4 @@
+docs/test_logs/phase_1_resident/cases/w_section.c:1:49: warning: C99 inline function 'f' is referenced in this translation unit and may need a fallback external definition (excluded: section) [-Wc99-inline-fallback]
+    1 | __attribute__((section(".special"))) inline int f(void) { return 7; }
+      |                                                 ^
+1 warning generated.

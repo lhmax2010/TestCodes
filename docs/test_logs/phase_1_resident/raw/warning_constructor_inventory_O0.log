@@ -1,0 +1,4 @@
+docs/test_logs/phase_1_resident/cases/w_constructor.c:1:42: warning: C99 inline function 'f' is referenced in this translation unit and may need a fallback external definition (excluded: constructor) [-Wc99-inline-fallback]
+    1 | __attribute__((constructor)) inline void f(void) {}
+      |                                          ^
+1 warning generated.

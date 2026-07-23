@@ -1,0 +1,5 @@
+roots: /usr/bin /usr/lib/x86_64-linux-gnu
+files_considered: 6614
+elf_files_scanned: 3774
+c99if_suffix_symbols: 0
+readelf_errors: 0

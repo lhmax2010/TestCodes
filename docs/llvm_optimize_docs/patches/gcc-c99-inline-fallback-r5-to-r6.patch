@@ -1,0 +1,141 @@
+diff -u b/gcc/c/c-typeck.cc b/gcc/c/c-typeck.cc
+--- b/gcc/c/c-typeck.cc
++++ b/gcc/c/c-typeck.cc
+@@ -2996,6 +2996,46 @@
+   c99_inline_fallback_increment (c99_inline_fallback_direct_calls, decl);
+ }
+ 
++/* A reference in sizeof or typeof is only unevaluated after the complete
++   operand type is known not to be variably modified.  Keep those references
++   pending until pop_maybe_used makes that determination.  */
++struct c99_inline_fallback_maybe_use
++{
++  tree decl;
++  bool direct_call;
++  int level;
++  struct c99_inline_fallback_maybe_use *next;
++};
++
++static struct c99_inline_fallback_maybe_use
++  *c99_inline_fallback_maybe_uses;
++
++static void
++c99_inline_fallback_record_maybe_use (tree decl, bool direct_call)
++{
++  struct c99_inline_fallback_maybe_use *use
++    = XOBNEW (&parser_obstack, struct c99_inline_fallback_maybe_use);
++  use->decl = decl;
++  use->direct_call = direct_call;
++  use->level = in_sizeof + in_typeof;
++  use->next = c99_inline_fallback_maybe_uses;
++  c99_inline_fallback_maybe_uses = use;
++}
++
++static void
++c99_inline_fallback_record_use (tree decl, bool direct_call)
++{
++  if (in_sizeof || in_typeof)
++    c99_inline_fallback_record_maybe_use (decl, direct_call);
++  else if (!c_inhibit_evaluation_warnings)
++    {
++      if (direct_call)
++	c99_inline_fallback_record_direct_call (decl);
++      else
++	c99_inline_fallback_record_reference (decl);
++    }
++}
++
+ static tree
+ c99_inline_fallback_record_tree_use (tree *tp, int *walk_subtrees,
+ 				     void *)
+@@ -3008,11 +3048,11 @@
+       if (TREE_CODE (callee) == ADDR_EXPR)
+ 	callee = TREE_OPERAND (callee, 0);
+       if (TREE_CODE (callee) == FUNCTION_DECL)
+-	c99_inline_fallback_record_direct_call (callee);
++	c99_inline_fallback_record_use (callee, true);
+     }
+   else if (TREE_CODE (expr) == FUNCTION_DECL)
+     {
+-      c99_inline_fallback_record_reference (expr);
++      c99_inline_fallback_record_use (expr, false);
+       *walk_subtrees = 0;
+     }
+   return NULL_TREE;
+@@ -3022,8 +3062,8 @@
+ c99_inline_fallback_record_generic_selection (tree expr)
+ {
+   if (!(flag_c99_inline_fallback || warn_c99_inline_fallback)
+-      || in_sizeof || in_typeof || in_alignof
+-      || c_inhibit_evaluation_warnings)
++      || in_alignof
++      || (c_inhibit_evaluation_warnings && !in_sizeof && !in_typeof))
+     return;
+   walk_tree_without_duplicates (&expr, c99_inline_fallback_record_tree_use,
+ 				NULL);
+@@ -3107,9 +3147,9 @@
+ 	record_maybe_used_decl (ref);
+ 
+       if ((flag_c99_inline_fallback || warn_c99_inline_fallback)
+-	  && !in_sizeof && !in_typeof && !c_inhibit_evaluation_warnings
++	  && !in_alignof
+ 	  && !c99_inline_fallback_in_generic_association)
+-	c99_inline_fallback_record_reference (ref);
++	c99_inline_fallback_record_use (ref, false);
+     }
+ 
+   if (TREE_CODE (ref) == CONST_DECL)
+@@ -3168,6 +3208,32 @@
+ 
+ static struct maybe_used_decl *maybe_used_decls;
+ 
++static void
++c99_inline_fallback_pop_maybe_uses (bool used)
++{
++  struct c99_inline_fallback_maybe_use *p
++    = c99_inline_fallback_maybe_uses;
++  int cur_level = in_sizeof + in_typeof;
++  while (p && p->level > cur_level)
++    {
++      if (used)
++	{
++	  if (cur_level == 0)
++	    {
++	      if (p->direct_call)
++		c99_inline_fallback_record_direct_call (p->decl);
++	      else
++		c99_inline_fallback_record_reference (p->decl);
++	    }
++	  else
++	    p->level = cur_level;
++	}
++      p = p->next;
++    }
++  if (!used || cur_level == 0)
++    c99_inline_fallback_maybe_uses = p;
++}
++
+ /* Record that DECL, an undefined static function reference seen
+    inside sizeof or typeof, might be used if the operand of sizeof is
+    a VLA type or the operand of typeof is a variably modified
+@@ -3191,6 +3257,7 @@
+ void
+ pop_maybe_used (bool used)
+ {
++  c99_inline_fallback_pop_maybe_uses (used);
+   struct maybe_used_decl *p = maybe_used_decls;
+   int cur_level = in_sizeof + in_typeof;
+   while (p && p->level > cur_level)
+@@ -3374,10 +3441,9 @@
+     }
+   if (fundecl
+       && (flag_c99_inline_fallback || warn_c99_inline_fallback)
+-      && !in_sizeof && !in_typeof && !in_alignof
+-      && !c_inhibit_evaluation_warnings
++      && !in_alignof
+       && !c99_inline_fallback_in_generic_association)
+-    c99_inline_fallback_record_direct_call (fundecl);
++    c99_inline_fallback_record_use (fundecl, true);
+   if (TREE_CODE (TREE_TYPE (function)) == FUNCTION_TYPE)
+     function = function_to_pointer_conversion (loc, function);
+ 

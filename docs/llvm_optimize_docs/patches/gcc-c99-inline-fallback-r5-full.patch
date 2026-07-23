@@ -1,0 +1,349 @@
+diff --git a/gcc/c-family/c.opt b/gcc/c-family/c.opt
+index b310b40d857..1165db947af 100644
+--- a/gcc/c-family/c.opt
++++ b/gcc/c-family/c.opt
+@@ -449,6 +449,18 @@ Wc99-c11-compat
+ C ObjC Var(warn_c99_c11_compat) Init(-1) Warning
+ Warn about features not present in ISO C99, but present in ISO C11.
+ 
++Wc99-inline-fallback
++C ObjC Var(warn_c99_inline_fallback) Warning
++Warn when a C99 inline definition would need or emit a local fallback definition.
++
++fc99-inline-fallback
++C ObjC Var(flag_c99_inline_fallback)
++Emit hidden COMDAT fallback definitions for referenced C99 inline definitions.
++
++fspike-inline-fallback
++C ObjC Alias(fc99-inline-fallback)
++Temporary spelling for the C99 inline fallback verification spike.
++
+ Wc++-compat
+ C ObjC Var(warn_cxx_compat) CPP(warn_cxx_operator_names) CppReason(CPP_W_CXX_OPERATOR_NAMES) Init(0) Warning
+ Warn about C constructs that are not in the common subset of C and C++.
+diff --git a/gcc/c/c-decl.cc b/gcc/c/c-decl.cc
+index 0e52f217618..d7edb42ec02 100644
+--- a/gcc/c/c-decl.cc
++++ b/gcc/c/c-decl.cc
+@@ -10682,6 +10682,14 @@ start_function (struct c_declspecs *declspecs, struct c_declarator *declarator,
+   if (current_scope == file_scope)
+     maybe_apply_pragma_weak (decl1);
+ 
++  bool spike_c99_inline_fallback_candidate
++    = (flag_c99_inline_fallback || warn_c99_inline_fallback)
++      && current_scope == file_scope
++      && flag_isoc99
++      && !flag_gnu89_inline
++      && declspecs->inline_p
++      && declspecs->storage_class == csc_none;
++
+   /* Warn for unlikely, improbable, or stupid declarations of `main'.  */
+   if (warn_main && MAIN_NAME_P (DECL_NAME (decl1)))
+     {
+@@ -10712,6 +10720,13 @@ start_function (struct c_declspecs *declspecs, struct c_declarator *declarator,
+ 
+   current_function_decl = pushdecl (decl1);
+ 
++  if (spike_c99_inline_fallback_candidate
++      && TREE_CODE (current_function_decl) == FUNCTION_DECL
++      && DECL_DECLARED_INLINE_P (current_function_decl)
++      && DECL_EXTERNAL (current_function_decl)
++      && TREE_PUBLIC (current_function_decl))
++    C_DECL_C99_INLINE_FALLBACK_CANDIDATE (current_function_decl) = 1;
++
+   if (tree access = build_attr_access_from_parms (parms, false))
+     decl_attributes (&current_function_decl, access, ATTR_FLAG_INTERNAL,
+ 		     old_decl);
+@@ -13354,6 +13369,122 @@ finish_declspecs (struct c_declspecs *specs)
+ /* Perform final processing on one file scope's declarations (or the
+    external scope's declarations), GLOBALS.  */
+ 
++static void
++c99_inline_fallback_add_reason (std::string &reasons, const char *reason)
++{
++  if (!reasons.empty ())
++    reasons += ',';
++  reasons += reason;
++}
++
++static std::string
++c99_inline_fallback_blocking_reasons (tree decl, bool has_noncall_reference)
++{
++  std::string reasons;
++  if (DECL_WEAK (decl))
++    c99_inline_fallback_add_reason (reasons, "weak");
++
++  tree attrs = DECL_ATTRIBUTES (decl);
++  if (lookup_attribute ("visibility", attrs))
++    c99_inline_fallback_add_reason (reasons, "visibility");
++  if (lookup_attribute ("alias", attrs))
++    c99_inline_fallback_add_reason (reasons, "alias");
++  if (lookup_attribute ("ifunc", attrs))
++    c99_inline_fallback_add_reason (reasons, "ifunc");
++  if (lookup_attribute ("used", attrs))
++    c99_inline_fallback_add_reason (reasons, "used");
++  if (lookup_attribute ("constructor", attrs))
++    c99_inline_fallback_add_reason (reasons, "constructor");
++  if (lookup_attribute ("section", attrs))
++    c99_inline_fallback_add_reason (reasons, "section");
++  if (has_noncall_reference)
++    c99_inline_fallback_add_reason (reasons, "address-taken");
++  return reasons;
++}
++
++static bool
++c99_inline_fallback_candidate_p (tree decl)
++{
++  return TREE_CODE (decl) == FUNCTION_DECL
++	 && C_DECL_C99_INLINE_FALLBACK_CANDIDATE (decl)
++	 && DECL_INITIAL (decl) != NULL_TREE
++	 && DECL_EXTERNAL (decl)
++	 && TREE_PUBLIC (decl)
++	 && !DECL_ARTIFICIAL (decl);
++}
++
++static tree
++c99_inline_fallback_assembler_name (tree decl)
++{
++  const char *name = IDENTIFIER_POINTER (DECL_ASSEMBLER_NAME (decl));
++  char *fallback_name = concat (name, ".c99if", NULL);
++  tree id = get_identifier (fallback_name);
++  free (fallback_name);
++  return id;
++}
++
++static void
++maybe_warn_c99_inline_fallback_inventory (tree decl)
++{
++  if (!warn_c99_inline_fallback
++      || flag_c99_inline_fallback
++      || !c99_inline_fallback_candidate_p (decl)
++      || !C_DECL_USED (decl))
++    return;
++
++  bool has_noncall_reference
++    = c99_inline_fallback_has_noncall_reference_p (decl);
++  std::string reasons
++    = c99_inline_fallback_blocking_reasons (decl, has_noncall_reference);
++
++  if (!reasons.empty ())
++    warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wc99_inline_fallback,
++		"C99 inline function %qD is referenced in this translation "
++		"unit and still requires an external definition "
++		"(excluded: %s)", decl, reasons.c_str ());
++  else
++    warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wc99_inline_fallback,
++		"C99 inline function %qD is referenced in this translation "
++		"unit and still requires an external definition", decl);
++}
++
++static void
++maybe_apply_c99_inline_fallback (tree decl)
++{
++  if (!flag_c99_inline_fallback
++      || !c99_inline_fallback_candidate_p (decl))
++    return;
++
++  bool has_noncall_reference
++    = c99_inline_fallback_has_noncall_reference_p (decl);
++  if (has_noncall_reference)
++    cgraph_node::get_create (decl)->mark_address_taken ();
++  std::string reasons
++    = c99_inline_fallback_blocking_reasons (decl, has_noncall_reference);
++
++  if (!reasons.empty ())
++    {
++      if (warn_c99_inline_fallback && C_DECL_USED (decl))
++	warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wc99_inline_fallback,
++		    "not emitting C99 inline fallback for %qD "
++		    "(excluded: %s)", decl, reasons.c_str ());
++      return;
++    }
++
++  if (warn_c99_inline_fallback && C_DECL_USED (decl))
++    warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wc99_inline_fallback,
++		"emitting hidden COMDAT fallback definition for C99 inline "
++		"function %qD", decl);
++
++  tree fallback_name = c99_inline_fallback_assembler_name (decl);
++  symtab->change_decl_assembler_name (decl, fallback_name);
++  DECL_EXTERNAL (decl) = 0;
++  make_decl_one_only (decl, DECL_ASSEMBLER_NAME (decl));
++  DECL_VISIBILITY (decl) = VISIBILITY_HIDDEN;
++  DECL_VISIBILITY_SPECIFIED (decl) = 1;
++  DECL_COMDAT (decl) = 1;
++}
++
+ static void
+ c_write_global_declarations_1 (tree globals)
+ {
+@@ -13390,6 +13521,9 @@ c_write_global_declarations_1 (tree globals)
+ 	    }
+ 	}
+ 
++      maybe_warn_c99_inline_fallback_inventory (decl);
++      maybe_apply_c99_inline_fallback (decl);
++
+       wrapup_global_declaration_1 (decl);
+     }
+ 
+diff --git a/gcc/c/c-parser.cc b/gcc/c/c-parser.cc
+index 5fcfff7134a..4a1b08f77fd 100644
+--- a/gcc/c/c-parser.cc
++++ b/gcc/c/c-parser.cc
+@@ -10359,7 +10359,9 @@ c_parser_generic_selection (c_parser *parser)
+       if (!match)
+ 	c_inhibit_evaluation_warnings++;
+ 
++      c99_inline_fallback_in_generic_association++;
+       assoc.expression = c_parser_expr_no_commas (parser, NULL);
++      c99_inline_fallback_in_generic_association--;
+ 
+       if (!match)
+ 	  c_inhibit_evaluation_warnings--;
+@@ -10443,6 +10445,7 @@ c_parser_generic_selection (c_parser *parser)
+       return error_expr;
+     }
+ 
++  c99_inline_fallback_record_generic_selection (matched_assoc.expression.value);
+   return matched_assoc.expression;
+ }
+ 
+diff --git a/gcc/c/c-tree.h b/gcc/c/c-tree.h
+index 22b0009874b..a772257071f 100644
+--- a/gcc/c/c-tree.h
++++ b/gcc/c/c-tree.h
+@@ -101,6 +101,11 @@ along with GCC; see the file COPYING3.  If not see
+    sizeof and typeof it is set for other function decls as well.  */
+ #define C_DECL_USED(EXP) DECL_LANG_FLAG_5 (FUNCTION_DECL_CHECK (EXP))
+ 
++/* Spike-only marker for C99 inline fallback candidates.  This uses flag 8 on
++   FUNCTION_DECLs; C_DECL_DECLARED_CONSTEXPR uses the same flag only for VAR_DECLs.  */
++#define C_DECL_C99_INLINE_FALLBACK_CANDIDATE(EXP) \
++  DECL_LANG_FLAG_8 (FUNCTION_DECL_CHECK (EXP))
++
+ /* Record whether a variable has been declared threadprivate by
+    #pragma omp threadprivate.  */
+ #define C_DECL_THREADPRIVATE_P(DECL) DECL_LANG_FLAG_3 (VAR_DECL_CHECK (DECL))
+@@ -782,6 +787,9 @@ extern tree build_component_ref (location_t, tree, tree, location_t,
+ extern tree build_array_ref (location_t, tree, tree);
+ extern tree build_omp_array_section (location_t, tree, tree, tree);
+ extern tree build_external_ref (location_t, tree, bool, tree *);
++extern int c99_inline_fallback_in_generic_association;
++extern void c99_inline_fallback_record_generic_selection (tree);
++extern bool c99_inline_fallback_has_noncall_reference_p (tree);
+ extern void pop_maybe_used (bool);
+ extern struct c_expr c_expr_sizeof_expr (location_t, struct c_expr);
+ extern struct c_expr c_expr_sizeof_type (location_t, struct c_type_name *);
+diff --git a/gcc/c/c-typeck.cc b/gcc/c/c-typeck.cc
+index 4567b114734..f9fd1d964a6 100644
+--- a/gcc/c/c-typeck.cc
++++ b/gcc/c/c-typeck.cc
+@@ -2968,6 +2968,79 @@ build_omp_array_section (location_t loc, tree array, tree index, tree length)
+ }
+ 
+ 
++static hash_map<tree, unsigned> *c99_inline_fallback_references;
++static hash_map<tree, unsigned> *c99_inline_fallback_direct_calls;
++int c99_inline_fallback_in_generic_association;
++
++static void
++c99_inline_fallback_increment (hash_map<tree, unsigned> *&counts, tree decl)
++{
++  if (!counts)
++    counts = new hash_map<tree, unsigned>;
++
++  if (unsigned *count = counts->get (decl))
++    ++*count;
++  else
++    counts->put (decl, 1);
++}
++
++static void
++c99_inline_fallback_record_reference (tree decl)
++{
++  c99_inline_fallback_increment (c99_inline_fallback_references, decl);
++}
++
++static void
++c99_inline_fallback_record_direct_call (tree decl)
++{
++  c99_inline_fallback_increment (c99_inline_fallback_direct_calls, decl);
++}
++
++static tree
++c99_inline_fallback_record_tree_use (tree *tp, int *walk_subtrees,
++				     void *)
++{
++  tree expr = *tp;
++  if (TREE_CODE (expr) == CALL_EXPR)
++    {
++      tree callee = CALL_EXPR_FN (expr);
++      STRIP_NOPS (callee);
++      if (TREE_CODE (callee) == ADDR_EXPR)
++	callee = TREE_OPERAND (callee, 0);
++      if (TREE_CODE (callee) == FUNCTION_DECL)
++	c99_inline_fallback_record_direct_call (callee);
++    }
++  else if (TREE_CODE (expr) == FUNCTION_DECL)
++    {
++      c99_inline_fallback_record_reference (expr);
++      *walk_subtrees = 0;
++    }
++  return NULL_TREE;
++}
++
++void
++c99_inline_fallback_record_generic_selection (tree expr)
++{
++  if (!(flag_c99_inline_fallback || warn_c99_inline_fallback)
++      || in_sizeof || in_typeof || in_alignof
++      || c_inhibit_evaluation_warnings)
++    return;
++  walk_tree_without_duplicates (&expr, c99_inline_fallback_record_tree_use,
++				NULL);
++}
++
++bool
++c99_inline_fallback_has_noncall_reference_p (tree decl)
++{
++  unsigned *references = (c99_inline_fallback_references
++			  ? c99_inline_fallback_references->get (decl) : NULL);
++  unsigned *direct_calls = (c99_inline_fallback_direct_calls
++			   ? c99_inline_fallback_direct_calls->get (decl) : NULL);
++  if (!references || *references <= (direct_calls ? *direct_calls : 0))
++    return false;
++  return true;
++}
++
+ /* Build an external reference to identifier ID.  FUN indicates
+    whether this will be used for a function call.  LOC is the source
+    location of the identifier.  This sets *TYPE to the type of the
+@@ -3032,6 +3105,11 @@ build_external_ref (location_t loc, tree id, bool fun, tree *type)
+ 	       && DECL_EXTERNAL (ref)
+ 	       && !TREE_PUBLIC (ref))
+ 	record_maybe_used_decl (ref);
++
++      if ((flag_c99_inline_fallback || warn_c99_inline_fallback)
++	  && !in_sizeof && !in_typeof && !c_inhibit_evaluation_warnings
++	  && !c99_inline_fallback_in_generic_association)
++	c99_inline_fallback_record_reference (ref);
+     }
+ 
+   if (TREE_CODE (ref) == CONST_DECL)
+@@ -3292,8 +3370,14 @@ build_function_call_vec (location_t loc, vec<location_t> arg_loc,
+       /* Atomic functions have type checking/casting already done.  They are 
+ 	 often rewritten and don't match the original parameter list.  */
+       if (name && startswith (IDENTIFIER_POINTER (name), "__atomic_"))
+-        origtypes = NULL;
++	origtypes = NULL;
+     }
++  if (fundecl
++      && (flag_c99_inline_fallback || warn_c99_inline_fallback)
++      && !in_sizeof && !in_typeof && !in_alignof
++      && !c_inhibit_evaluation_warnings
++      && !c99_inline_fallback_in_generic_association)
++    c99_inline_fallback_record_direct_call (fundecl);
+   if (TREE_CODE (TREE_TYPE (function)) == FUNCTION_TYPE)
+     function = function_to_pointer_conversion (loc, function);
+ 

@@ -1,0 +1,43 @@
+diff -u b/clang/lib/CodeGen/CodeGenModule.cpp b/clang/lib/CodeGen/CodeGenModule.cpp
+--- b/clang/lib/CodeGen/CodeGenModule.cpp
++++ b/clang/lib/CodeGen/CodeGenModule.cpp
+@@ -2398,16 +2398,27 @@
+   Fn->setComdat(CGM.getModule().getOrInsertComdat(Fn->getName()));
+ }
+ 
++static bool isC99InlineFallbackRetentionUse(
++    const llvm::User *User,
++    llvm::SmallPtrSetImpl<const llvm::User *> &Visited);
++
+ static bool hasOnlyC99InlineFallbackDirectCalls(llvm::GlobalValue *GV) {
+   if (!GV || GV->use_empty())
+     return false;
+ 
++  bool HasDirectCall = false;
+   for (llvm::User *User : GV->users()) {
+     const auto *Call = dyn_cast<llvm::CallBase>(User);
+-    if (!Call || Call->getCalledOperand() != GV)
++    if (Call && Call->getCalledOperand() == GV) {
++      HasDirectCall = true;
++      continue;
++    }
++
++    llvm::SmallPtrSet<const llvm::User *, 8> Visited;
++    if (!isC99InlineFallbackRetentionUse(User, Visited))
+       return false;
+   }
+-  return true;
++  return HasDirectCall;
+ }
+ 
+ static bool isC99InlineFallbackRetentionUse(
+@@ -2418,7 +2429,8 @@
+ 
+   if (const auto *GV = dyn_cast<llvm::GlobalVariable>(User))
+     return GV->getName() == "llvm.used" ||
+-           GV->getName() == "llvm.compiler.used";
++           GV->getName() == "llvm.compiler.used" ||
++           GV->getName() == "llvm.global.annotations";
+ 
+   const auto *C = dyn_cast<llvm::Constant>(User);
+   if (!C || C->use_empty())

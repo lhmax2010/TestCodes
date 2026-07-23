@@ -1,0 +1,4 @@
+docs/test_logs/phase_1_resident_reviewfix2/cases/extra_same_call_use.c:2:12: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken) [-Wc99-inline-fallback]
+    2 | inline int f(void *p) { return p ? f((void *)f) : 0; }
+      |            ^
+1 warning generated.

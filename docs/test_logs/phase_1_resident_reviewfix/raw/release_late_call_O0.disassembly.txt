@@ -1,0 +1,43 @@
+
+docs/test_logs/phase_1_resident_reviewfix/raw/release_late_call_O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   b:	8b 7d fc             	mov    -0x4(%rbp),%edi
+   e:	e8 00 00 00 00       	call   13 <g+0x13>
+			f: R_X86_64_PLT32	b.c99if-0x4
+  13:	48 83 c4 10          	add    $0x10,%rsp
+  17:	5d                   	pop    %rbp
+  18:	c3                   	ret
+
+Disassembly of section .text.b.c99if:
+
+0000000000000000 <b.c99if>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   b:	8b 7d fc             	mov    -0x4(%rbp),%edi
+   e:	e8 00 00 00 00       	call   13 <b.c99if+0x13>
+			f: R_X86_64_PLT32	a.c99if-0x4
+  13:	83 c0 02             	add    $0x2,%eax
+  16:	48 83 c4 10          	add    $0x10,%rsp
+  1a:	5d                   	pop    %rbp
+  1b:	c3                   	ret
+
+Disassembly of section .text.a.c99if:
+
+0000000000000000 <a.c99if>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+   a:	83 c0 01             	add    $0x1,%eax
+   d:	5d                   	pop    %rbp
+   e:	c3                   	ret

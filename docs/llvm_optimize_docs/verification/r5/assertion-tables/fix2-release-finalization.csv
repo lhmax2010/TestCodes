@@ -1,0 +1,9 @@
+case,opt,status,c99if_defs,original_decls,self_or_late_target,diagnostic,detail
+self_recursive,O0,pass,1,0,pass,pass,ok
+self_recursive,O2,pass,1,0,pass,pass,ok
+mutual_static,O0,pass,1,0,pass,pass,ok
+mutual_static,O2,pass,1,0,pass,pass,ok
+late_candidate_user,O0,pass,2,0,pass,pass,ok
+late_candidate_user,O2,pass,2,0,pass,pass,ok
+late_address,O0,pass,0,0,pass,pass,ok
+late_address,O2,pass,0,1,pass,pass,ok

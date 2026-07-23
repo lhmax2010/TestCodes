@@ -1,0 +1,43 @@
+clang version 21.1.1 (git://review.tizen.org/git/platform/upstream/llvm 157ff194b1acebec5a9ca7bb3af66c3c45d11847)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+Build config: +assertions
+--- PURE DIAG
+/tmp/codex-phase1-smoke.ronP2g/pure.c:1:12: warning: C99 inline function 'f' emitted a renamed fallback external definition [-Wc99-inline-fallback]
+    1 | inline int f(int x){return x+1;} int g(int x){return f(x);}
+      |            ^
+1 warning generated.
+--- PURE SYMBOLS
+3:Format: elf64-x86-64
+6:LoadName: <Not found>
+9:    0xF R_X86_64_PLT32 f.c99if 0xFFFFFFFFFFFFFFFC
+11:  Section (9) .rela.eh_frame {
+13:    0x40 R_X86_64_PC32 .text.f.c99if 0x0
+24:    Section: Undefined (0x0)
+45:    Name: .text.f.c99if (0)
+51:    Section: .text.f.c99if (0x5)
+63:    Name: f.c99if (64)
+71:    Section: .text.f.c99if (0x5)
+74:Groups {
+75:  Group {
+79:    Info: 5
+80:    Type: COMDAT (0x1)
+81:    Signature: f.c99if
+83:      .text.f.c99if (5)
+--- ADDRESS DIAG
+/tmp/codex-phase1-smoke.ronP2g/address.c:1:12: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken) [-Wc99-inline-fallback]
+    1 | inline int f(int x){return x+1;} void *p=(void*)&f; int g(int x){return f(x);}
+      |            ^
+1 warning generated.
+--- ADDRESS SYMBOLS
+3:Format: elf64-x86-64
+6:LoadName: <Not found>
+9:    0xF R_X86_64_PLT32 f 0xFFFFFFFFFFFFFFFC
+12:    0x0 R_X86_64_64 f 0x0
+14:  Section (9) .rela.eh_frame {
+26:    Section: Undefined (0x0)
+56:    Name: f (53)
+62:    Section: Undefined (0x0)
+74:Groups {
+75:  There are no group sections in the file.

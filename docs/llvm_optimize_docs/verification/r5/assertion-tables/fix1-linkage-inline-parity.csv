@@ -1,0 +1,15 @@
+area,assertion,mode,compiler,status,metric1,metric2,detail
+linkage,D1b_linkage,O0,clang,pass,c99if=1,undefined_f=0,ok
+linkage,fully_inlined,O2,clang,pass,c99if=0,undefined_f=0,fully_inlined
+linkage,fully_inlined,O2,gcc,pass,c99if=0,undefined_f=0,fully_inlined
+linkage,fully_inlined,Os,clang,pass,c99if=0,undefined_f=0,fully_inlined
+linkage,fully_inlined,Os,gcc,pass,c99if=0,undefined_f=0,fully_inlined
+linkage,divergent_body,native,clang,pass,c99if=1,undefined_f=0,selected_body_accepted
+linkage,divergent_body,thin,clang,pass,c99if=1,undefined_f=0,selected_body_accepted
+linkage,divergent_body,full,clang,pass,c99if=1,undefined_f=0,selected_body_accepted
+parity,extendsfdf2.c,O2,clang,pass,decision_diff=0,text_delta=0,c99if=0
+parity,extendsfdf2.c,Os,clang,pass,decision_diff=0,text_delta=0,c99if=0
+parity,extendhfsf2.c,O2,clang,pass,decision_diff=0,text_delta=0,c99if=0
+parity,extendhfsf2.c,Os,clang,pass,decision_diff=0,text_delta=0,c99if=0
+parity,truncdfsf2.c,O2,clang,pass,decision_diff=0,text_delta=0,c99if=0
+parity,truncdfsf2.c,Os,clang,pass,decision_diff=0,text_delta=0,c99if=0

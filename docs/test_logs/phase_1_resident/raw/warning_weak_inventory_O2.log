@@ -1,0 +1,4 @@
+docs/test_logs/phase_1_resident/cases/w_weak.c:2:12: warning: C99 inline function 'f' is referenced in this translation unit and may need a fallback external definition (excluded: weak) [-Wc99-inline-fallback]
+    2 | inline int f(void) { return 7; } int g(void) { return f(); }
+      |            ^
+1 warning generated.

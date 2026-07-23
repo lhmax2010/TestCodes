@@ -1,0 +1,7 @@
+/tmp/codex-phase1-targeted.zlNncy/callee_argument.c:1:12: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken) [-Wc99-inline-fallback]
+    1 | inline int f(void *p) { return p != 0; }
+      |            ^
+1 warning generated.
+     4: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND f
+0000000000000007  000000040000002a R_X86_64_REX_GOTPCRELX 0000000000000000 f - 4
+000000000000000c  0000000400000004 R_X86_64_PLT32         0000000000000000 f - 4

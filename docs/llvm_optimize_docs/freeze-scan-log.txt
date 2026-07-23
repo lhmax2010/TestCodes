@@ -1,0 +1,6 @@
+=== 冻结前机械扫描（四类模式，日志归档）===
+类1-3（基线标注/章节错引/挂点旧措辞）：0 命中
+--- 类4 测试编号一致性 ---
+      1 c99-inline-fallback-spec-v1.6-final.md:T16
+      3 c99-inline-fallback-spec-v1.6-final.md:T16c
+      1 m1-workorder-v2.md:T16c

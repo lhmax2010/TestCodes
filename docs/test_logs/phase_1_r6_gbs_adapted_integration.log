@@ -1,0 +1,19 @@
+packaging/clang-c99-inline-fallback-r6-full.patch:33: trailing whitespace.
++ 
+packaging/clang-c99-inline-fallback-r6-full.patch:85: trailing whitespace.
++ 
+packaging/clang-c99-inline-fallback-r6-full.patch:94: trailing whitespace.
++ 
+packaging/clang-c99-inline-fallback-r6-full.patch:105: trailing whitespace.
++ 
+packaging/clang-c99-inline-fallback-r6-full.patch:320: trailing whitespace.
++ 
+packaging/clang-c99-inline-fallback-r6-full.patch:326: trailing whitespace.
++ 
+packaging/clang-c99-inline-fallback-r6-full.patch:332: trailing whitespace.
++ 
+packaging/clang-c99-inline-fallback-r6-full.patch:337: trailing whitespace.
++ 
+embedded_source_patch_apply_check=PASS
+note=frozen_embedded_patch_text_has_8_trailing-whitespace-lines; source apply check succeeds
+R6_GBS_PACKAGING_INTEGRATION=PASS

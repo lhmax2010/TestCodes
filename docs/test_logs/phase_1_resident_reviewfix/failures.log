@@ -1,0 +1,13 @@
+gcc/sizeof_fixed/O0/nonlto,runtime-0-diag-no
+gcc/sizeof_fixed/O0/lto,runtime-0-diag-no
+gcc/sizeof_fixed/O2/nonlto,runtime-0-diag-no
+gcc/sizeof_fixed/O2/lto,runtime-0-diag-no
+gcc/sizeof_fixed/Os/nonlto,runtime-0-diag-no
+gcc/sizeof_fixed/Os/lto,runtime-0-diag-no
+gcc/typeof_fixed/O0/nonlto,runtime-0-diag-no
+gcc/typeof_fixed/O0/lto,runtime-0-diag-no
+gcc/typeof_fixed/O2/nonlto,runtime-0-diag-no
+gcc/typeof_fixed/O2/lto,runtime-0-diag-no
+gcc/typeof_fixed/Os/nonlto,runtime-0-diag-no
+gcc/typeof_fixed/Os/lto,runtime-0-diag-no
+T3c-block-scope,candidate-lost

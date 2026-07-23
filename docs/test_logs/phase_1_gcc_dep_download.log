@@ -1,0 +1,10 @@
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libmpc-dev amd64 1.3.1-1build1.1 [70.2 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libmpfr-dev amd64 4.2.1-1build1.1 [288 kB]
+Fetched 358 kB in 2s (177 kB/s)
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libmpc3 amd64 1.3.1-1build1.1 [54.6 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libmpfr6 amd64 4.2.1-1build1.1 [353 kB]
+Fetched 408 kB in 2s (214 kB/s)
+Get:1 http://archive.ubuntu.com/ubuntu noble/main amd64 bison amd64 2:3.8.2+dfsg-1build2 [749 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble/main amd64 flex amd64 2.6.4-8.2build1 [301 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble/main amd64 m4 amd64 1.4.19-4build1 [244 kB]
+Fetched 1293 kB in 2s (568 kB/s)

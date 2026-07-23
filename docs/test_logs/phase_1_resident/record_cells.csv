@@ -1,0 +1,5 @@
+id,status,detail
+void/O0,pass,clang-discarded-use-rewrites
+void/O2,pass,clang-discarded-use-rewrites
+if0/O0,pass,clang-discarded-use-rewrites
+if0/O2,pass,clang-discarded-use-rewrites

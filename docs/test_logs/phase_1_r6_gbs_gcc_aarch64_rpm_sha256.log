@@ -1,0 +1,4 @@
+80820bd37fce3579cad56b13c5df46b5e8f149354444e29aec175862981df11c  GBS-R6-GCC/buildroots/gcc-aarch64/local/repos/tizen_unified_standard/x86_64/RPMS/gcc-aarch64-14.2.0-0.x86_64.rpm
+a73527e6db222cce5bcdb82dc35490357d2b47f87f8ea49028697c31324655fe  GBS-R6-GCC/buildroots/gcc-aarch64/local/repos/tizen_unified_standard/x86_64/RPMS/gcc-aarch64-debuginfo-14.2.0-0.x86_64.rpm
+d41140b36d8fc85648ceb4a52316048525a5fad51645afccc0a9358d339e1484  GBS-R6-GCC/buildroots/gcc-aarch64/local/repos/tizen_unified_standard/x86_64/RPMS/gcc-aarch64-debugsource-14.2.0-0.x86_64.rpm
+6b1640a4849e5050588dee8353f15a1d523a2b707375b8ec80494ef46c27d3ff  GBS-R6-GCC/buildroots/gcc-aarch64/local/repos/tizen_unified_standard/x86_64/SRPMS/gcc-aarch64-14.2.0-0.src.rpm

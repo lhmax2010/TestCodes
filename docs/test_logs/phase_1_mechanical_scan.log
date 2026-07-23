@@ -1,0 +1,89 @@
+== changed LLVM files ==
+clang/include/clang/Basic/DiagnosticGroups.td
+clang/include/clang/Basic/DiagnosticSemaKinds.td
+clang/include/clang/Basic/LangOptions.def
+clang/include/clang/Driver/Options.td
+clang/lib/CodeGen/CodeGenModule.cpp
+clang/lib/Driver/ToolChains/Clang.cpp
+== forbidden implementation patterns ==
+632:      if (auto *Alias = dyn_cast<llvm::GlobalAlias>(Replacement)) {
+643:    OldF->replaceAllUsesWith(Replacement);
+662:    GV->replaceAllUsesWith(C);
+671:  if (auto *GA = dyn_cast<llvm::GlobalAlias>(GV))
+673:  else if (auto *GI = dyn_cast<llvm::GlobalIFunc>(GV))
+802:        IsIFunc ? cast<llvm::GlobalIFunc>(Alias)->getResolver()
+803:                : cast<llvm::GlobalAlias>(Alias)->getAliasee();
+823:    if (auto *GA = dyn_cast<llvm::GlobalAlias>(AliaseeGV)) {
+831:          cast<llvm::GlobalIFunc>(Alias)->setResolver(Aliasee);
+833:          cast<llvm::GlobalAlias>(Alias)->setAliasee(Aliasee);
+848:    Alias->replaceAllUsesWith(llvm::PoisonValue::get(Alias->getType()));
+4810:    if (auto *IFunc = dyn_cast<llvm::GlobalIFunc>(ResolverConstant)) {
+4822:          auto *Alias = llvm::GlobalAlias::create(
+4863:  Old->replaceAllUsesWith(New);
+4969:    if (!isa<llvm::GlobalIFunc>(IFunc)) {
+4970:      auto *GI = llvm::GlobalIFunc::create(DeclTy, AS, Linkage, "",
+4980:      auto *GA = llvm::GlobalAlias::create(DeclTy, AS, Linkage, AliasName,
+5041:  if (ResolverGV && (isa<llvm::GlobalIFunc>(ResolverGV) || !ShouldReturnIFunc))
+5061:    llvm::GlobalIFunc *GIF =
+5062:        llvm::GlobalIFunc::create(DeclTy, AS, getMultiversionLinkage(*this, GD),
+5177:    if ((isa<llvm::Function>(Entry) || isa<llvm::GlobalAlias>(Entry)) &&
+5541:      Entry->replaceAllUsesWith(GV);
+5724:      OldGV->replaceAllUsesWith(GV);
+6059:    // to do a RAUW.
+6141:    Entry->replaceAllUsesWith(NewPtrForOldDecl);
+6521:      callSite->replaceAllUsesWith(newCall);
+6670:      llvm::GlobalAlias::create(DeclTy, AS, LT, "", Aliasee, &getModule());
+6689:    Entry->replaceAllUsesWith(GA);
+6712:      DI->EmitGlobalAlias(cast<llvm::GlobalValue>(GA->getAliasee()->stripPointerCasts()), GD);
+6752:  llvm::GlobalIFunc *GIF = llvm::GlobalIFunc::create(
+6770:    Entry->replaceAllUsesWith(GIF);
+7327:    Entry->replaceAllUsesWith(CV);
+7884:      auto *GA = llvm::GlobalAlias::create("__main_void", F);
+7916:  llvm::SmallVector<llvm::GlobalIFunc *> IFuncs;
+7937:        if (auto *IFunc = dyn_cast<llvm::GlobalIFunc>(CEUser)) {
+7944:    } else if (auto *IFunc = dyn_cast<llvm::GlobalIFunc>(User)) {
+7957:  for (llvm::GlobalIFunc *IFunc : IFuncs)
+7966:  for (llvm::GlobalIFunc *IFunc : IFuncs) {
+8003:      addCompilerUsedGlobal(llvm::GlobalAlias::create(Name->getName(), Val));
+== finalizer anchors ==
+87:static const char AnnotationSection[] = "llvm.metadata";
+887:    return llvm::GlobalValue::HiddenVisibility;
+930:    if (GV.hasAppendingLinkage() || GV.hasLocalLinkage())
+956:static void finalizeC99InlineFallbacks(CodeGenModule &CGM);
+1565:  finalizeC99InlineFallbacks(*this);
+1771:      LV.getVisibility() == HiddenVisibility) {
+1777:    GV->setVisibility(llvm::GlobalValue::HiddenVisibility);
+1786:      if (LV.getVisibility() == HiddenVisibility)
+2419:  Fn->setLinkage(llvm::GlobalValue::LinkOnceODRLinkage);
+2420:  Fn->setVisibility(llvm::GlobalValue::HiddenVisibility);
+2421:  Fn->setComdat(CGM.getModule().getOrInsertComdat(Fn->getName()));
+2436:    if (Call && Call->isCallee(&U)) {
+2459:    return IsKnownRetentionName && GV->hasAppendingLinkage() &&
+2460:           GV->getSection() == "llvm.metadata";
+2479:      if (Call->isCallee(&U))
+2496:static void finalizeC99InlineFallbacks(CodeGenModule &CGM) {
+3503:  GV->setSection("llvm.metadata");
+4148:      /*isConstant=*/true, llvm::GlobalValue::LinkOnceODRLinkage, Init, Name);
+4150:    GV->setComdat(TheModule.getOrInsertComdat(GV->getName()));
+4212:          ? llvm::GlobalValue::LinkOnceODRLinkage
+4217:  if (supportsCOMDAT() && Linkage == llvm::GlobalValue::LinkOnceODRLinkage)
+4218:    GV->setComdat(TheModule.getOrInsertComdat(GV->getName()));
+4835:          getModule().getOrInsertComdat(ResolverFunc->getName()));
+4898:        getModule().getOrInsertComdat(ResolverFunc->getName()));
+5732:    GV->setComdat(TheModule.getOrInsertComdat(GV->getName()));
+5974:  GO.setComdat(TheModule.getOrInsertComdat(GO.getName()));
+6381:    return !Context.getLangOpts().AppleKext ? llvm::Function::LinkOnceODRLinkage
+6458:    if (!callSite->isCallee(&*ui))
+7097:    GV->setComdat(M.getOrInsertComdat(GV->getName()));
+7135:    LT = llvm::GlobalValue::LinkOnceODRLinkage;
+7291:      Linkage = llvm::GlobalVariable::LinkOnceODRLinkage;
+7312:    GV->setComdat(TheModule.getOrInsertComdat(GV->getName()));
+7885:      GA->setVisibility(llvm::GlobalValue::HiddenVisibility);
+== option and diagnostic anchors ==
+llvm/clang/include/clang/Basic/DiagnosticGroups.td:807:def C99InlineFallback : DiagGroup<"c99-inline-fallback">;
+llvm/clang/include/clang/Basic/DiagnosticGroups.td:808:def C99InlineStatic : DiagGroup<"c99-inline-static">;
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6275:  InGroup<C99InlineFallback>, DefaultIgnore;
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6278:  InGroup<C99InlineFallback>, DefaultIgnore;
+llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6281:  InGroup<C99InlineFallback>, DefaultIgnore;
+llvm/clang/include/clang/Driver/Options.td:2870:defm c99_inline_fallback : BoolFOption<"c99-inline-fallback",
+llvm/clang/include/clang/Driver/Options.td:2871:  LangOpts<"C99InlineFallback">, DefaultFalse,

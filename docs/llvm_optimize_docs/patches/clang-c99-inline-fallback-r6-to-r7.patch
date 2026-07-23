@@ -1,0 +1,70 @@
+diff --git a/clang/lib/CodeGen/CodeGenModule.cpp b/clang/lib/CodeGen/CodeGenModule.cpp
+index 513b02be5078..78d92aa15524 100644
+--- a/clang/lib/CodeGen/CodeGenModule.cpp
++++ b/clang/lib/CodeGen/CodeGenModule.cpp
+@@ -2345,7 +2345,8 @@ static bool hasExplicitC99InlineFallbackVisibility(const FunctionDecl *FD) {
+ static bool isC99InlineFallbackCandidate(CodeGenModule &CGM,
+                                          const FunctionDecl *FD) {
+   const ASTContext &Ctx = CGM.getContext();
+-  if (Ctx.getLangOpts().CPlusPlus || Ctx.getLangOpts().GNUInline ||
++  if (FD->isMain() || Ctx.getLangOpts().CPlusPlus ||
++      Ctx.getLangOpts().GNUInline ||
+       hasC99InlineFallbackAttr<GNUInlineAttr>(FD))
+     return false;
+ 
+@@ -2407,9 +2408,10 @@ static bool hasOnlyC99InlineFallbackDirectCalls(llvm::GlobalValue *GV) {
+     return false;
+ 
+   bool HasDirectCall = false;
+-  for (llvm::User *User : GV->users()) {
++  for (llvm::Use &U : GV->uses()) {
++    llvm::User *User = U.getUser();
+     const auto *Call = dyn_cast<llvm::CallBase>(User);
+-    if (Call && Call->getCalledOperand() == GV) {
++    if (Call && Call->isCallee(&U)) {
+       HasDirectCall = true;
+       continue;
+     }
+@@ -2445,9 +2447,10 @@ static bool hasC99InlineFallbackRuntimeNonCallUse(llvm::GlobalValue *GV) {
+   if (!GV)
+     return false;
+ 
+-  for (llvm::User *User : GV->users()) {
++  for (llvm::Use &U : GV->uses()) {
++    llvm::User *User = U.getUser();
+     if (const auto *Call = dyn_cast<llvm::CallBase>(User))
+-      if (Call->getCalledOperand() == GV)
++      if (Call->isCallee(&U))
+         continue;
+ 
+     llvm::SmallPtrSet<const llvm::User *, 8> Visited;
+@@ -2504,10 +2507,28 @@ static void finalizeC99InlineFallbacks(CodeGenModule &CGM) {
+     bool Rewrite = EnableFallback && Reasons.empty() && HasOnlyDirectCalls;
+     if (Rewrite) {
+       auto *Fn = dyn_cast<llvm::Function>(OriginalGV);
+-      if (!Fn || Fn->isDeclaration())
++      if (!Fn || Fn->isDeclaration()) {
++        if (Warn) {
++          llvm::SmallVector<StringRef, 1> RewriteReasons;
++          RewriteReasons.push_back(Fn ? "declaration" : "alias");
++          std::string ReasonText =
++              formatC99InlineFallbackExclusions(RewriteReasons);
++          Diags.Report(Def->getLocation(),
++                       diag::warn_c99_inline_fallback_excluded)
++              << Def << ReasonText;
++        }
+         continue;
++      }
+ 
+       std::string FallbackName = (Fn->getName() + ".c99if").str();
++      if (CGM.getModule().getNamedValue(FallbackName)) {
++        unsigned DiagID = Diags.getCustomDiagID(
++            DiagnosticsEngine::Error,
++            "cannot emit C99 inline fallback for %0 because symbol %1 "
++            "already exists");
++        Diags.Report(Def->getLocation(), DiagID) << Def << FallbackName;
++        continue;
++      }
+       Fn->setName(FallbackName);
+       applyC99InlineFallbackAttributes(CGM, Fn);
+       if (Warn)

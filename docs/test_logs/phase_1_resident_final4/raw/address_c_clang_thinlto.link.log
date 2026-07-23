@@ -1,0 +1,4 @@
+ld.lld: error: undefined symbol: f
+>>> referenced by address_c_2.c
+>>>               docs/test_logs/phase_1_resident_final4/raw/address_c_clang_thinlto.exe.lto.address_c_clang_thinlto.2.o:(f_address)
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

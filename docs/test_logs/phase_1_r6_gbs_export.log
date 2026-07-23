@@ -1,0 +1,8 @@
+info: the following uncommitted changes would be included:
+   packaging/clang-c99-inline-fallback-r6-full.patch
+   packaging/llvm.spec
+info: Creating (native) source archive llvm-21.1.1.tar.gz from 'ecaf67a878c5eb32aa91215ba0634158dc595eb4'
+info: package files have been exported to:
+     /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-R6-ADAPTED/export/llvm-21.1.1-1
+
+GBS_EXPORT_EXIT=0

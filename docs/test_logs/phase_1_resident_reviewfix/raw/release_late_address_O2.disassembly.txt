@@ -1,0 +1,14 @@
+
+docs/test_logs/phase_1_resident_reviewfix/raw/release_late_address_O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+   0:	eb 0e                	jmp    10 <deferred_address_user>
+   2:	66 66 66 66 66 2e 0f 	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+   9:	1f 84 00 00 00 00 00 
+
+0000000000000010 <deferred_address_user>:
+  10:	e9 00 00 00 00       	jmp    15 <deferred_address_user+0x5>
+			11: R_X86_64_PLT32	f-0x4
