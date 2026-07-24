@@ -1,0 +1,15 @@
+PHASE4_RESOURCE_CONTROL_AFTER_USER_INTERRUPT
+2026-07-24T15:35:43+08:00
+               total        used        free      shared  buff/cache   available
+Mem:            30Gi        11Gi       5.8Gi       797Mi        14Gi        19Gi
+Swap:          4.0Gi       3.9Gi       105Mi
+BUILD_PROCESS_COUNT=0
+LOAD_AVERAGE=2.09 1.80 2.91
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 0  0 4086460 6073692 177856 15137708   11   21   603   939 4121    6  2  0 98  0  0  0
+ 1  1 4086460 6108004 177904 15148236    0    0     0  7276 10305 16803  1  1 97  1  0  0
+ 1  1 4086460 6099208 177908 15161856    0    0     0 158920 10398 15840  1  1 93  5  0  0
+POLICY=heavy jobs serial; maximum 2 workers after interruption; nice=15; ionice=idle; stop if MemAvailable below 8 GiB or sustained swap activity
+FROZEN_ARCH_MODEL=one x86_64 host LLVM RPM with ARM and AArch64 backends; no extra native target RPM builds
+HISTORICAL_CAUSE=phase_3 check-clang -j20 launched concurrent O3 C++ compilation and caused swap pressure

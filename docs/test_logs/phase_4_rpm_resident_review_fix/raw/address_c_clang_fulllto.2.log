@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/cases/address_c_2.c:1:12: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken) [-Wc99-inline-fallback]
+    1 | inline int f(void) { return 33; }
+      |            ^
+1 warning generated.

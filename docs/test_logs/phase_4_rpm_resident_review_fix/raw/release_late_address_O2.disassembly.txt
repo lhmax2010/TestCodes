@@ -1,0 +1,12 @@
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/raw/release_late_address_O2.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+       0: eb 0e                        	jmp	0x10 <deferred_address_user>
+       2: 66 66 66 66 66 2e 0f 1f 84 00 00 00 00 00    	nopw	%cs:(%rax,%rax)
+
+0000000000000010 <deferred_address_user>:
+      10: e9 00 00 00 00               	jmp	0x15 <deferred_address_user+0x5>
+		0000000000000011:  R_X86_64_PLT32	f-0x4

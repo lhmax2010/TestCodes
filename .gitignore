@@ -7,9 +7,14 @@
 /GBS-R6-MANUAL/
 /GBS-R6-ADAPTED/
 /GBS-R6-GCC/
+/GBS-PHASE4-*/
 /build*/
 /*-build*/
 /out/
+
+# Local GBS endpoints/configuration are environment inputs, not deliverables.
+/gbs.conf
+/gbs_llvm.conf
 
 # Binary package and dependency archives.
 *.rpm
@@ -37,6 +42,9 @@
 /docs/llvm_optimize_docs/verification/**/artifacts/
 /docs/llvm_optimize_docs/verification/**/logs/
 /docs/llvm_optimize_docs/verification/**/builds/
+
+# Superseded manifest verification scratch from the previous phase.
+/docs/test_logs/phase_3_manifest_verify_candidate.log
 
 # Editor and platform noise.
 .DS_Store

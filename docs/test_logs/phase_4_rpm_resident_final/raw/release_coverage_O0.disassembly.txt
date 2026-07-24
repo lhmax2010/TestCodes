@@ -1,0 +1,37 @@
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_final/raw/release_coverage_O0.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+       0: 55                           	pushq	%rbp
+       1: 48 89 e5                     	movq	%rsp, %rbp
+       4: 48 83 ec 10                  	subq	$0x10, %rsp
+       8: 89 7d fc                     	movl	%edi, -0x4(%rbp)
+       b: 48 8b 05 00 00 00 00         	movq	(%rip), %rax            # 0x12 <g+0x12>
+		000000000000000e:  R_X86_64_PC32	__llvm_prf_cnts-0x4
+      12: 48 83 c0 01                  	addq	$0x1, %rax
+      16: 48 89 05 00 00 00 00         	movq	%rax, (%rip)            # 0x1d <g+0x1d>
+		0000000000000019:  R_X86_64_PC32	__llvm_prf_cnts-0x4
+      1d: 8b 7d fc                     	movl	-0x4(%rbp), %edi
+      20: e8 00 00 00 00               	callq	0x25 <g+0x25>
+		0000000000000021:  R_X86_64_PLT32	f.c99if-0x4
+      25: 48 83 c4 10                  	addq	$0x10, %rsp
+      29: 5d                           	popq	%rbp
+      2a: c3                           	retq
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+       0: 55                           	pushq	%rbp
+       1: 48 89 e5                     	movq	%rsp, %rbp
+       4: 89 7d fc                     	movl	%edi, -0x4(%rbp)
+       7: 48 8b 05 00 00 00 00         	movq	(%rip), %rax            # 0xe <f.c99if+0xe>
+		000000000000000a:  R_X86_64_PC32	__profc_f-0x4
+       e: 48 83 c0 01                  	addq	$0x1, %rax
+      12: 48 89 05 00 00 00 00         	movq	%rax, (%rip)            # 0x19 <f.c99if+0x19>
+		0000000000000015:  R_X86_64_PC32	__profc_f-0x4
+      19: 8b 45 fc                     	movl	-0x4(%rbp), %eax
+      1c: 83 c0 01                     	addl	$0x1, %eax
+      1f: 5d                           	popq	%rbp
+      20: c3                           	retq

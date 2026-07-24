@@ -1,0 +1,25 @@
+PHASE4_X86_64_RPM_SHA256
+REPO=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64
+074ca9b63342338d0291c55e7b8a26490e5a6af4a377ab3162c93cedb24bb248  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/clang-21.1.1-1.x86_64.rpm
+6f1c1124f9d315466590ce053570a9c22e625a9859c2b155a0867c990eac83d1  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/clang-debuginfo-21.1.1-1.x86_64.rpm
+e4a551a33680326e274ed7b6a45d0baed049d3ccb321b6f5c263bc032028d02a  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/clang-devel-21.1.1-1.x86_64.rpm
+709126849a8af8fde87707ef53d03b1e5dea9e223a2a235fea79a38baf619cb3  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/clang-devel-debuginfo-21.1.1-1.x86_64.rpm
+d63cfb7b21375cf245146d6c05955a6221ddd7d81aa6341e1c5b99fff4a220e9  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/compiler-rt-21.1.1-1.x86_64.rpm
+0e94c98736ba2409d5baf9be6f534bb103e42b6d1369ce04ba88e702b6ca7846  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/compiler-rt-debuginfo-21.1.1-1.x86_64.rpm
+f8f61974e110f6ffc752372a9c999db0cd5d3f5ea1bba25b875aff8889e09058  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/libllvm-21.1.1-1.x86_64.rpm
+6e8f01d25c790f8e01eced6aa17c4e3fec01e5bdaa6be94e08841203cb3aa166  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/libllvm-debuginfo-21.1.1-1.x86_64.rpm
+11500b69a1037c2850aba50ea7ca8b32eb9816a658b303874835ae671210d1ef  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/libomp-21.1.1-1.x86_64.rpm
+e9bdc232335198d23392277cd72f21bae4cb642a197acaca37737f58e8d613c4  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/libomp-debuginfo-21.1.1-1.x86_64.rpm
+44dd510cf691376156ad3473d07ead5495b4c402b0eee7216606cb5314381226  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/libomp-devel-21.1.1-1.x86_64.rpm
+08785b5f40cd25d76fd509d025e9003b99533547c4500506c99d1179aee994cb  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/lldb-21.1.1-1.x86_64.rpm
+8feaff0b098117df3c5633d1effe492aa6722acc5811176b0fafb999282fc227  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/lldb-debuginfo-21.1.1-1.x86_64.rpm
+563ea3f38ec018e7083e04a0c173efbc99b984a00e9df51bf79353436dd0990f  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/lldb-devel-21.1.1-1.x86_64.rpm
+d7a728a494dd4f1d78dced56307ba89e986f5525a7b12fabc4331868bf12718b  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/lldb-devel-debuginfo-21.1.1-1.x86_64.rpm
+ffe2fce1ee1afb1f4ab6f437854343fedc02b9c97aa322350c183a2d88259001  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/llvm-21.1.1-1.x86_64.rpm
+09cb9040400dd6b2b7d06328713b0bdde61a5b860230e437b56cb94fe951cf72  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/llvm-debuginfo-21.1.1-1.x86_64.rpm
+c70722d49f116769a85062ae381c2789a810c0f5f63eba023033283680ff1626  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/llvm-debugsource-21.1.1-1.x86_64.rpm
+de960ba4a9b7d6ed1e4ffaab2c1edb460fd0e7b7a10961d70f5d4a0b217629ff  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/llvm-devel-21.1.1-1.x86_64.rpm
+b38b5ef537c3ddcf323c0f8bda85a12708fd430dab0950d2baad79371c9cb8e1  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/llvm-devel-debuginfo-21.1.1-1.x86_64.rpm
+d236be904ab3045302bcee89e8a9ddce088e9804d138dc6d7a2407fab5f13e7f  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/llvm-static-devel-21.1.1-1.x86_64.rpm
+e9e7cd4f59b842748169e141defe0107abd3b1550069c7f64f9394ef55a43a84  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/RPMS/python-clang-21.1.1-1.x86_64.rpm
+b1fb2d8bd1f4bc890c679c6484938338efb735a9dd7da1f062e71cbf3276fc10  GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64/SRPMS/llvm-21.1.1-1.src.rpm

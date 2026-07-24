@@ -1,0 +1,20 @@
+COMMAND=RPM_CLANG_ROOT=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 RPM_CLANG_TARGET=x86_64-linux-gnu CLANG=/home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-clang-wrapper.sh READELF=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64/usr/bin/llvm-readelf AR=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64/usr/bin/llvm-ar OBJDUMP=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64/usr/bin/llvm-objdump ionice -c3 nice -n15 timeout 300 tests/resident/run_phase_matrix.sh /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix
+RPM_CLANG_SHA256=bfacd9dca08bab6adf444fd63c8af1af381af693a10c46fd2f0f1e3ccf3d46b1
+WRAPPER_SHA256=3cf6abcaa795ae697b1061bdd9b8c7f315b56154f9d35a9cd925feb5c9d8b879
+RUNNER_SHA256=4d87cf0af9fa3f2d401e5ce17b3a978da62d69869e536f19d891b3ae9ed56c6f
+address_matrix rows=44 failed=0
+vla_matrix rows=48 failed=0
+warning_matrix rows=76 failed=0
+release_matrix rows=12 failed=0
+record_cells rows=4 failed=0
+extra_contracts rows=25 failed=0
+dual_compiler_contracts rows=4 failed=0
+parity_matrix rows=6 failed=0
+gnu_inline_matrix rows=6 failed=0
+attribute_matrix rows=32 failed=0
+targeted_matrix rows=16 failed=0
+reason_matrix rows=6 failed=0
+t21_scan rows=5 failed=0
+resident matrix passed
+RPM_RESIDENT_EXIT=0
+ELAPSED_SECONDS=24

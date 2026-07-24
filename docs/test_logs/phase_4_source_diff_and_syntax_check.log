@@ -1,0 +1,10 @@
+PHASE4_SOURCE_DIFF_AND_SYNTAX_CHECK
+GIT_DIFF_CHECK_TRACKED=PASS
+NO_INDEX_CHECK_PASS=docs/dev_memory/phase_4.md
+NO_INDEX_CHECK_PASS=docs/phase_4_spec_test_mapping.md
+NO_INDEX_CHECK_PASS=tests/phase4/rpm-clang-wrapper.sh
+NO_INDEX_CHECK_PASS=tests/phase4/rpm-smoke.c
+NO_INDEX_CHECK_PASS=tests/phase4/run_phase4_mechanical_scan.sh
+NO_INDEX_CHECK_PASS=tests/phase4/run_rpm_help_and_dual_target.sh
+BASH_SYNTAX_CHECK=PASS
+SOURCE_CHECK_EXIT=0

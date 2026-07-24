@@ -1,0 +1,57 @@
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_final/raw/release_mutual_O0.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+       0: 55                           	pushq	%rbp
+       1: 48 89 e5                     	movq	%rsp, %rbp
+       4: bf 04 00 00 00               	movl	$0x4, %edi
+       9: e8 00 00 00 00               	callq	0xe <g+0xe>
+		000000000000000a:  R_X86_64_PLT32	f.c99if-0x4
+       e: 5d                           	popq	%rbp
+       f: c3                           	retq
+
+0000000000000010 <helper>:
+      10: 55                           	pushq	%rbp
+      11: 48 89 e5                     	movq	%rsp, %rbp
+      14: 48 83 ec 10                  	subq	$0x10, %rsp
+      18: 89 7d fc                     	movl	%edi, -0x4(%rbp)
+      1b: 83 7d fc 00                  	cmpl	$0x0, -0x4(%rbp)
+      1f: 74 10                        	je	0x31 <helper+0x21>
+      21: 8b 7d fc                     	movl	-0x4(%rbp), %edi
+      24: 83 ef 01                     	subl	$0x1, %edi
+      27: e8 00 00 00 00               	callq	0x2c <helper+0x1c>
+		0000000000000028:  R_X86_64_PLT32	f.c99if-0x4
+      2c: 89 45 f8                     	movl	%eax, -0x8(%rbp)
+      2f: eb 0a                        	jmp	0x3b <helper+0x2b>
+      31: b8 02 00 00 00               	movl	$0x2, %eax
+      36: 89 45 f8                     	movl	%eax, -0x8(%rbp)
+      39: eb 00                        	jmp	0x3b <helper+0x2b>
+      3b: 8b 45 f8                     	movl	-0x8(%rbp), %eax
+      3e: 48 83 c4 10                  	addq	$0x10, %rsp
+      42: 5d                           	popq	%rbp
+      43: c3                           	retq
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+       0: 55                           	pushq	%rbp
+       1: 48 89 e5                     	movq	%rsp, %rbp
+       4: 48 83 ec 10                  	subq	$0x10, %rsp
+       8: 89 7d fc                     	movl	%edi, -0x4(%rbp)
+       b: 83 7d fc 00                  	cmpl	$0x0, -0x4(%rbp)
+       f: 74 10                        	je	0x21 <f.c99if+0x21>
+      11: 8b 7d fc                     	movl	-0x4(%rbp), %edi
+      14: 83 ef 01                     	subl	$0x1, %edi
+      17: e8 00 00 00 00               	callq	0x1c <f.c99if+0x1c>
+		0000000000000018:  R_X86_64_PLT32	.text+0xc
+      1c: 89 45 f8                     	movl	%eax, -0x8(%rbp)
+      1f: eb 0a                        	jmp	0x2b <f.c99if+0x2b>
+      21: b8 01 00 00 00               	movl	$0x1, %eax
+      26: 89 45 f8                     	movl	%eax, -0x8(%rbp)
+      29: eb 00                        	jmp	0x2b <f.c99if+0x2b>
+      2b: 8b 45 f8                     	movl	-0x8(%rbp), %eax
+      2e: 48 83 c4 10                  	addq	$0x10, %rsp
+      32: 5d                           	popq	%rbp
+      33: c3                           	retq

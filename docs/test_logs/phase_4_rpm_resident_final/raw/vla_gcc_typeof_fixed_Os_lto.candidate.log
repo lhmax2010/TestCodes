@@ -1,0 +1,3 @@
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_final/cases/vla_typeof_fixed.c:1:12: warning: emitting hidden COMDAT fallback definition for C99 inline function 'f' [-Wc99-inline-fallback]
+    1 | inline int f(int x) { return x + 1; }
+      |            ^

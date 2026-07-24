@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/cases/warning_visibility_referenced.c:2:51: warning: not emitting C99 inline fallback for 'f' (excluded: visibility) [-Wc99-inline-fallback]
+    2 | __attribute__((visibility("default"))) inline int f(void) { return 7; }
+      |                                                   ^
+1 warning generated.

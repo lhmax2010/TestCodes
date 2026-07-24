@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/cases/w_pure.c:1:12: warning: C99 inline function 'f' emitted a renamed fallback external definition [-Wc99-inline-fallback]
+    1 | inline int f(void) { return 7; } int g(void) { return f(); }
+      |            ^
+1 warning generated.

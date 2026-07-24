@@ -1,0 +1,2 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/raw/address_c_mixed_clang_gcc_bfd.2.o:(.data.rel+0x0): undefined reference to `f'
+collect2: error: ld returned 1 exit status

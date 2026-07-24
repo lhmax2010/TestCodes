@@ -1,0 +1,6 @@
+COMMAND=RPM_CLANG_ROOT=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 RPM_CLANG_TARGET=x86_64-linux-gnu CLANG=/home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-clang-wrapper.sh ionice -c3 nice -n15 tests/diagnostics/run_phase2_diagnostics.sh /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_final
+PHASE_2_DIAGNOSTICS_TOTAL=159
+PHASE_2_DIAGNOSTICS_PASS=155
+PHASE_2_DIAGNOSTICS_FAIL=4
+RPM_DIAGNOSTICS_EXIT=1
+ELAPSED_SECONDS=1

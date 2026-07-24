@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/cases/target_noinline.c:1:38: warning: inline function 'f' given attribute 'noinline' [-Wattributes]
+    1 | __attribute__((noinline)) inline int f(void) { return 7; }
+      |                                      ^
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/cases/target_noinline.c:1:38: warning: emitting hidden COMDAT fallback definition for C99 inline function 'f' [-Wc99-inline-fallback]

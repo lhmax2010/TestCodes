@@ -1,0 +1,2 @@
+compiler=clang version 21.1.1
+host=Linux toolchain-2026 6.17.0-1028-oem #28-Ubuntu SMP PREEMPT_DYNAMIC Thu Jun 25 08:39:20 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux

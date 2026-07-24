@@ -1,0 +1,8 @@
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_final/work/macro-header-use.c:1:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_final/work/macro-header.h:2:1: warning: C99 inline function 'macro_function' accesses mutable static or internal state; fallback copies may observe different state [-Wc99-inline-static]
+    2 | DEFINE_MACRO_FUNCTION
+      | ^
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_final/work/macro-defs.h:2:14: note: expanded from macro 'DEFINE_MACRO_FUNCTION'
+    2 |   inline int macro_function(void) { static int state; return ++state; }
+      |              ^
+1 warning generated.

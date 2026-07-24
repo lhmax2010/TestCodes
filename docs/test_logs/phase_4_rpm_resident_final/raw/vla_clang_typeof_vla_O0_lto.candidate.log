@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_final/cases/vla_typeof_vla.c:2:12: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken) [-Wc99-inline-fallback]
+    2 | inline int f(int x) { return x + 1; }
+      |            ^
+1 warning generated.

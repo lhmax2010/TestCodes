@@ -1,0 +1,27 @@
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_final/raw/release_annotate_O0.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+       0: 55                           	pushq	%rbp
+       1: 48 89 e5                     	movq	%rsp, %rbp
+       4: 48 83 ec 10                  	subq	$0x10, %rsp
+       8: 89 7d fc                     	movl	%edi, -0x4(%rbp)
+       b: 8b 7d fc                     	movl	-0x4(%rbp), %edi
+       e: e8 00 00 00 00               	callq	0x13 <g+0x13>
+		000000000000000f:  R_X86_64_PLT32	f.c99if-0x4
+      13: 48 83 c4 10                  	addq	$0x10, %rsp
+      17: 5d                           	popq	%rbp
+      18: c3                           	retq
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+       0: 55                           	pushq	%rbp
+       1: 48 89 e5                     	movq	%rsp, %rbp
+       4: 89 7d fc                     	movl	%edi, -0x4(%rbp)
+       7: 8b 45 fc                     	movl	-0x4(%rbp), %eax
+       a: 83 c0 01                     	addl	$0x1, %eax
+       d: 5d                           	popq	%rbp
+       e: c3                           	retq

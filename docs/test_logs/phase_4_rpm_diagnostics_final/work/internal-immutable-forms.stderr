@@ -1,0 +1,7 @@
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_final/work/internal-immutable-forms.c:4:12: warning: C99 inline function 'first' references immutable internal state; fallback COMDAT selection has a transitive state-binding risk [-Wc99-inline-static]
+    4 | inline int first(void) { return values[0]; }
+      |            ^
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_final/work/internal-immutable-forms.c:5:12: warning: C99 inline function 'second' references immutable internal state; fallback COMDAT selection has a transitive state-binding risk [-Wc99-inline-static]
+    5 | inline int second(void) { return scalar; }
+      |            ^
+2 warnings generated.

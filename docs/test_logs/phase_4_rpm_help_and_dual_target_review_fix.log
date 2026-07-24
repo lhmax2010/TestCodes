@@ -1,0 +1,25 @@
+PHASE4_RPM_HELP_AND_DUAL_TARGET_REPLAY
+RPM_CLANG_SHA256=bfacd9dca08bab6adf444fd63c8af1af381af693a10c46fd2f0f1e3ccf3d46b1
+COMMAND=RPM_CLANG_ROOT=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 RPM_CLANG_TARGET=x86_64-linux-gnu /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-clang-wrapper.sh --help
+  -fc99-inline-fallback   Emit renamed hidden COMDAT fallback definitions for C99 inline definitions
+DRIVER_HELP_OPTION=PASS
+COMMAND=RPM_CLANG_ROOT=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 RPM_CLANG_TARGET=x86_64-linux-gnu /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-clang-wrapper.sh -cc1 --help
+  -fc99-inline-fallback   Emit renamed hidden COMDAT fallback definitions for C99 inline definitions
+CC1_HELP_OPTION=PASS
+COMMAND=RPM_CLANG_ROOT=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 RPM_CLANG_TARGET=armv7l-linux-gnueabihf /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-clang-wrapper.sh -std=c99 -O0 -ffreestanding -fc99-inline-fallback -c /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-smoke.c -o /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-help-dual-replay-review-fix/armv7l.o
+COMMAND=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64/usr/bin/llvm-readelf -h -s /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-help-dual-replay-review-fix/armv7l.o
+  Machine:                           ARM
+     7: 00000000    32 FUNC    WEAK   HIDDEN      7 f.c99if
+COMMAND=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64/usr/bin/llvm-readelf --section-groups /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-help-dual-replay-review-fix/armv7l.o
+COMDAT group section [    6] `.group' [f.c99if] contains 3 sections:
+ARMV7L_TARGET_OBJECT=PASS
+ARMV7L_COMDAT_GROUP=PASS
+COMMAND=RPM_CLANG_ROOT=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 RPM_CLANG_TARGET=aarch64-linux-gnu /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-clang-wrapper.sh -std=c99 -O0 -ffreestanding -fc99-inline-fallback -c /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-smoke.c -o /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-help-dual-replay-review-fix/aarch64.o
+COMMAND=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64/usr/bin/llvm-readelf -h -s /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-help-dual-replay-review-fix/aarch64.o
+  Machine:                           AArch64
+     6: 0000000000000000    24 FUNC    WEAK   HIDDEN      5 f.c99if
+COMMAND=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64/usr/bin/llvm-readelf --section-groups /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-help-dual-replay-review-fix/aarch64.o
+COMDAT group section [    4] `.group' [f.c99if] contains 1 sections:
+AARCH64_TARGET_OBJECT=PASS
+AARCH64_COMDAT_GROUP=PASS
+DUAL_TARGET_EXIT=0

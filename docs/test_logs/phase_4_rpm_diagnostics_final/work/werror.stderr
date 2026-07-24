@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_final/work/mutable-local.c:1:12: error: C99 inline function 'f' accesses mutable static or internal state; fallback copies may observe different state [-Werror,-Wc99-inline-static]
+    1 | inline int f(void) { static int state; return ++state; }
+      |            ^
+1 error generated.

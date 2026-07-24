@@ -1,0 +1,9 @@
+armv7l_EXIT=0
+warning: No local package repository for arch armv7l
+GBS_EXPORT_EXIT=0
+aarch64_EXIT=0
+warning: No local package repository for arch aarch64
+GBS_EXPORT_EXIT=0
+x86_64_EXIT=0
+warning: No local package repository for arch x86_64
+GBS_EXPORT_EXIT=0

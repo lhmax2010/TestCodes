@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/cases/extra_collision.c:3:12: error: cannot emit C99 inline fallback for 'f' because symbol f.c99if already exists
+    3 | inline int f(void) { return 7; }
+      |            ^
+1 error generated.

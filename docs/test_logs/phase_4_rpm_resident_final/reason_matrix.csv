@@ -1,0 +1,7 @@
+id,status,detail
+gcc/weak_address,pass,weak,address-taken
+gcc/visibility,pass,visibility
+gcc/used,pass,used
+clang/weak_address,pass,weak,address-taken
+clang/visibility,pass,visibility
+clang/used,pass,used

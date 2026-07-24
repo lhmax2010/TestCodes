@@ -1,0 +1,16 @@
+PHASE4_RESOURCE_ATTRIBUTION_REVIEW_FIX
+2026-07-24T15:52:36+08:00
+UNIQUE_ROOT_CAUSE=UNDETERMINED_FROM_POST_HOC_SNAPSHOT
+CONFIRMED_FIRST_PRESSURE_SOURCE=phase_3 check-clang -j20 concurrent O3 C++ compilation
+POSSIBLE_ADDITIONAL_CONTRIBUTOR=phase_4 LLVM GBS ran 4326 seconds at ninja -j4 before the user report
+LIMITATION=nice and ionice lower scheduling priority but do not cap memory
+CURRENT_BUILD_PROCESS_COUNT=0
+               total        used        free      shared  buff/cache   available
+Mem:            30Gi        12Gi       8.6Gi       823Mi        11Gi        18Gi
+Swap:          4.0Gi       3.9Gi        87Mi
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 1  9 4105132 9020388 404200 11349936   11   21   610   950 4132    6  2  0 98  0  0  0
+ 0 10 4105024 9038876 404200 11350428  100    0 25280     4 12183 58197  5  1 51 44  0  0
+ 3  7 4104960 8983044 404208 11397784   68    0 43160    36 9888 70653  2  1 57 41  0  0
+CONTROL=No further LLVM/GBS builds; future heavy tasks serial at max 2 workers; stop below 8 GiB MemAvailable or on sustained swap activity

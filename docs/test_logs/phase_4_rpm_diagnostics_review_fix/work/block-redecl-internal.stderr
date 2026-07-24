@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_review_fix/work/block-redecl-internal.c:2:12: warning: C99 inline function 'f' accesses mutable static or internal state; fallback copies may observe different state [-Wc99-inline-static]
+    2 | inline int f(void) { extern int state; return ++state; }
+      |            ^
+1 warning generated.

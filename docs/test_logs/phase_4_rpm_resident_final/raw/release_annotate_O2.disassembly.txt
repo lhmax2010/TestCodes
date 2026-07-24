@@ -1,0 +1,14 @@
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_final/raw/release_annotate_O2.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+       0: e9 00 00 00 00               	jmp	0x5 <g+0x5>
+		0000000000000001:  R_X86_64_PLT32	f.c99if-0x4
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+       0: 8d 47 01                     	leal	0x1(%rdi), %eax
+       3: c3                           	retq

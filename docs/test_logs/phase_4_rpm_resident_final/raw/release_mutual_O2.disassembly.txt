@@ -1,0 +1,30 @@
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_final/raw/release_mutual_O2.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+       0: bf 04 00 00 00               	movl	$0x4, %edi
+       5: e9 00 00 00 00               	jmp	0xa <g+0xa>
+		0000000000000006:  R_X86_64_PLT32	f.c99if-0x4
+       a: 66 0f 1f 44 00 00            	nopw	(%rax,%rax)
+
+0000000000000010 <helper>:
+      10: 85 ff                        	testl	%edi, %edi
+      12: 74 07                        	je	0x1b <helper+0xb>
+      14: ff cf                        	decl	%edi
+      16: e9 00 00 00 00               	jmp	0x1b <helper+0xb>
+		0000000000000017:  R_X86_64_PLT32	f.c99if-0x4
+      1b: b8 02 00 00 00               	movl	$0x2, %eax
+      20: c3                           	retq
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+       0: 85 ff                        	testl	%edi, %edi
+       2: 74 07                        	je	0xb <f.c99if+0xb>
+       4: ff cf                        	decl	%edi
+       6: e9 00 00 00 00               	jmp	0xb <f.c99if+0xb>
+		0000000000000007:  R_X86_64_PLT32	.text+0xc
+       b: b8 01 00 00 00               	movl	$0x1, %eax
+      10: c3                           	retq

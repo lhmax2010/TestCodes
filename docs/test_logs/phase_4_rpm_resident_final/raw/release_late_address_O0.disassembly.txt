@@ -1,0 +1,31 @@
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_final/raw/release_late_address_O0.o:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+       0: 55                           	pushq	%rbp
+       1: 48 89 e5                     	movq	%rsp, %rbp
+       4: 48 83 ec 10                  	subq	$0x10, %rsp
+       8: 89 7d fc                     	movl	%edi, -0x4(%rbp)
+       b: 8b 7d fc                     	movl	-0x4(%rbp), %edi
+       e: e8 0d 00 00 00               	callq	0x20 <deferred_address_user>
+      13: 48 83 c4 10                  	addq	$0x10, %rsp
+      17: 5d                           	popq	%rbp
+      18: c3                           	retq
+      19: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+
+0000000000000020 <deferred_address_user>:
+      20: 55                           	pushq	%rbp
+      21: 48 89 e5                     	movq	%rsp, %rbp
+      24: 48 83 ec 10                  	subq	$0x10, %rsp
+      28: 89 7d fc                     	movl	%edi, -0x4(%rbp)
+      2b: 48 8b 05 00 00 00 00         	movq	(%rip), %rax            # 0x32 <deferred_address_user+0x12>
+		000000000000002e:  R_X86_64_REX_GOTPCRELX	f-0x4
+      32: 48 89 45 f0                  	movq	%rax, -0x10(%rbp)
+      36: 48 8b 45 f0                  	movq	-0x10(%rbp), %rax
+      3a: 8b 7d fc                     	movl	-0x4(%rbp), %edi
+      3d: ff d0                        	callq	*%rax
+      3f: 48 83 c4 10                  	addq	$0x10, %rsp
+      43: 5d                           	popq	%rbp
+      44: c3                           	retq

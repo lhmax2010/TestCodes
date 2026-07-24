@@ -1,0 +1,670 @@
+phase_4_mechanical_scan
+workspace=/home/toolchain/development/AI_Comparision/Codex_Workspace
+
+CATEGORY=architecture
+CHECK=llvm-host-rpm-built-once
+COMMAND= rg -q x86_64\ host\ compiler\ and\ contains\ both\ ARM\ and\ AArch64\ backends /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/llvm_optimize_docs/operation-package/README.md
+RESULT=PASS
+
+CATEGORY=architecture
+CHECK=llvm-manual-command-uses-x86_64
+COMMAND= awk $'/gbs .* build -A x86_64/ {command = NR}\n       /--spec llvm\\.spec/ {\n         if (command && NR - command <= 2)\n           ok = 1\n       }\n       END {exit !ok}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/llvm_optimize_docs/operation-package/run-manual-gbs-build.sh
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=patch0-is-frozen-r6
+COMMAND= awk $'$1 == "Patch0:" {ok = ($2 == "clang-c99-inline-fallback-r6-full.patch")}\n       END {exit !ok}' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/packaging/llvm.spec
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=patch1-is-phase3-cumulative
+COMMAND= awk $'$1 == "Patch1:" {ok = ($2 == "Codex-clang-phase3.patch")}\n       END {exit !ok}' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/packaging/llvm.spec
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=patches-applied-in-order
+COMMAND= awk $'/^%patch0 -p1$/ {p0 = NR}\n       /^%patch1 -p1$/ {p1 = NR}\n       END {exit !(p0 && p1 && p0 < p1)}' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/packaging/llvm.spec
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=patch0-byte-identical
+COMMAND= cmp -s /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/packaging/clang-c99-inline-fallback-r6-full.patch /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/llvm_optimize_docs/operation-package/sources/llvm-21.1.1-1/clang-c99-inline-fallback-r6-full.patch
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=patch1-byte-identical
+COMMAND= cmp -s /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/packaging/Codex-clang-phase3.patch /home/toolchain/development/AI_Comparision/Codex_Workspace/patches/Codex-clang-phase3.patch
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=mlgo-arm-unchanged
+COMMAND= bash -c \[\[\ \$\(sha256sum\ \"\$1\"\ \|\ cut\ -d\"\ \"\ -f1\)\ ==\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/packaging/mlgo_arm_model.tar.gz dd468cce897c7f578b38668e9d869c6785f3fdbcf97879fd7775b430bd0a3a9a
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=mlgo-aarch64-unchanged
+COMMAND= bash -c \[\[\ \$\(sha256sum\ \"\$1\"\ \|\ cut\ -d\"\ \"\ -f1\)\ ==\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/packaging/mlgo_aarch_model.tar.gz 76f896dfdce3fa19d0ed467554ed3a643f062f52b4a4db81f576d04c469014a1
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=mlgo-x86-unchanged
+COMMAND= bash -c \[\[\ \$\(sha256sum\ \"\$1\"\ \|\ cut\ -d\"\ \"\ -f1\)\ ==\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/packaging/mlgo_x86_model.tar.gz 6c221a08aa63f80c3d82713ba968125797f16351c258a174fc0eec6fdffdbf43
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=only-three-expected-paths-dirty
+COMMAND= bash -c $'actual=$(git -C "$1" status --short packaging | sort)\n   expected=$(printf "%s\\n" \\\n     " M packaging/llvm.spec" \\\n     "?? packaging/Codex-clang-phase3.patch" \\\n     "?? packaging/clang-c99-inline-fallback-r6-full.patch" | sort)\n   [[ "$actual" == "$expected" ]]' _ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=validation-PACKAGING_DIFF_CHECK=PASS
+COMMAND= rg -q \^PACKAGING_DIFF_CHECK=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_packaging_patch_validation.log
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=validation-PACKAGING_PATCH_ASSETS_BYTE_IDENTICAL=PASS
+COMMAND= rg -q \^PACKAGING_PATCH_ASSETS_BYTE_IDENTICAL=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_packaging_patch_validation.log
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=validation-ORIGINAL_TO_R6_TO_PHASE3_APPLY=PASS
+COMMAND= rg -q \^ORIGINAL_TO_R6_TO_PHASE3_APPLY=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_packaging_patch_validation.log
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=validation-FINAL_SOURCE_BYTE_COMPARE=PASS
+COMMAND= rg -q \^FINAL_SOURCE_BYTE_COMPARE=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_packaging_patch_validation.log
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=validation-FINAL_SOURCE_FILE_COUNT=19
+COMMAND= rg -q \^FINAL_SOURCE_FILE_COUNT=19\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_packaging_patch_validation.log
+RESULT=PASS
+
+CATEGORY=packaging
+CHECK=validation-MLGO_MODEL_ASSETS_UNCHANGED=PASS
+COMMAND= rg -q \^MLGO_MODEL_ASSETS_UNCHANGED=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_packaging_patch_validation.log
+RESULT=PASS
+
+CATEGORY=delivery
+CHECK=packaging-patch-sha-current
+COMMAND= bash -c sha=\$\(sha256sum\ \"\$1\"\ \|\ cut\ -d\"\ \"\ -f1\)\;\ rg\ -q\ \"\^PACKAGING_PATCH_SHA256=\$\{sha\}\$\"\ \"\$2\" _ /home/toolchain/development/AI_Comparision/Codex_Workspace/patches/Codex-llvm-packaging-phase4.patch /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_packaging_export.log
+RESULT=PASS
+
+CATEGORY=delivery
+CHECK=packaging-patch-has-three-files
+COMMAND= rg -q \^PACKAGING_DIFF_FILES=3\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_packaging_export.log
+RESULT=PASS
+
+CATEGORY=delivery
+CHECK=packaging-clean-apply-pass
+COMMAND= rg -q \^PACKAGING_CLEAN_APPLY_CHECK=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_packaging_clean_apply_final.log
+RESULT=PASS
+
+CATEGORY=delivery
+CHECK=packaging-byte-compare-pass
+COMMAND= rg -q \^PACKAGING_STATE_BYTE_COMPARE=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_packaging_clean_apply_final.log
+RESULT=PASS
+
+CATEGORY=delivery
+CHECK=packaging-clean-apply-three-files
+COMMAND= rg -q \^PACKAGING_CHANGED_FILE_COUNT=3\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_packaging_clean_apply_final.log
+RESULT=PASS
+
+CATEGORY=delivery
+CHECK=packaging-clean-apply-sha-current
+COMMAND= bash -c sha=\$\(sha256sum\ \"\$1\"\ \|\ cut\ -d\"\ \"\ -f1\)\;\ rg\ -q\ \"\^PACKAGING_PATCH_SHA256=\$\{sha\}\$\"\ \"\$2\" _ /home/toolchain/development/AI_Comparision/Codex_Workspace/patches/Codex-llvm-packaging-phase4.patch /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_packaging_clean_apply_final.log
+RESULT=PASS
+
+CATEGORY=delivery
+CHECK=GBS-PHASE4-Codex-is-ignored
+COMMAND= git -C /home/toolchain/development/AI_Comparision/Codex_Workspace check-ignore -q GBS-PHASE4-Codex
+RESULT=PASS
+
+CATEGORY=delivery
+CHECK=gbs.conf-is-ignored
+COMMAND= git -C /home/toolchain/development/AI_Comparision/Codex_Workspace check-ignore -q gbs.conf
+RESULT=PASS
+
+CATEGORY=delivery
+CHECK=gbs_llvm.conf-is-ignored
+COMMAND= git -C /home/toolchain/development/AI_Comparision/Codex_Workspace check-ignore -q gbs_llvm.conf
+RESULT=PASS
+
+CATEGORY=delivery
+CHECK=llvm-is-ignored
+COMMAND= git -C /home/toolchain/development/AI_Comparision/Codex_Workspace check-ignore -q llvm
+RESULT=PASS
+
+CATEGORY=delivery
+CHECK=gcc-is-ignored
+COMMAND= git -C /home/toolchain/development/AI_Comparision/Codex_Workspace check-ignore -q gcc
+RESULT=PASS
+
+CATEGORY=gbs_export
+CHECK=armv7l-export-exit-zero
+COMMAND= rg -q \^armv7l_EXIT=0\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_gbs_export_summary.log
+RESULT=PASS
+
+CATEGORY=gbs_export
+CHECK=aarch64-export-exit-zero
+COMMAND= rg -q \^aarch64_EXIT=0\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_gbs_export_summary.log
+RESULT=PASS
+
+CATEGORY=gbs_export
+CHECK=x86_64-export-exit-zero
+COMMAND= rg -q \^x86_64_EXIT=0\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_gbs_export_summary.log
+RESULT=PASS
+
+CATEGORY=gbs_build
+CHECK=x86_64-package-built
+COMMAND= rg -q \^===\ Total\ succeeded\ built\ packages:\ \\\(1\\\)\ ===\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_gbs_x86_64_build.log
+RESULT=PASS
+
+CATEGORY=gbs_build
+CHECK=x86_64-build-exit-zero
+COMMAND= rg -q \^GBS_BUILD_EXIT=0\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_gbs_x86_64_build.log
+RESULT=PASS
+
+CATEGORY=gbs_build
+CHECK=bounded-four-workers
+COMMAND= rg -q \^COMMAND=.\*nice\ -n15\ .\*mlgo_build_jobs=4\ .\*_smp_mflags=-j4\  /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_gbs_x86_64_build.log
+RESULT=PASS
+
+CATEGORY=rpm_artifact
+CHECK=twenty-three-rpm-hashes
+COMMAND= bash -c \[\[\ \$\(rg\ -c\ \"\^\[0-9a-f\]\{64\}\ \ \"\ \"\$1\"\)\ -eq\ 23\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_gbs_x86_64_rpm_sha256.log
+RESULT=PASS
+
+CATEGORY=rpm_artifact
+CHECK=clang-rpm-hash-recorded
+COMMAND= rg -q \^074ca9b63342338d0291c55e7b8a26490e5a6af4a377ab3162c93cedb24bb248\ \ .\*clang-21\\.1\\.1-1\\.x86_64\\.rpm\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_gbs_x86_64_rpm_sha256.log
+RESULT=PASS
+
+CATEGORY=rpm_artifact
+CHECK=live-rpm-payload-and-extraction-provenance
+COMMAND= /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/run_rpm_provenance_check.sh /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64 /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_gbs_x86_64_rpm_sha256.log
+PHASE4_RPM_PROVENANCE_CHECK
+RPM_REPO=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/buildroots/x86_64/local/repos/tizen_unified_standard/x86_64
+RPM_ROOT=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64
+HASH_LOG=/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_gbs_x86_64_rpm_sha256.log
+RPM_HASH_ENTRY_COUNT=23
+RPM_HASH_UNIQUE_PATHS=23
+RPM_BINARY_COUNT=22
+RPM_SOURCE_COUNT=1
+RPM_SHA256_CHECK=PASS
+RPM_REPO_FILE_COUNT=PASS
+CLANG_PAYLOAD_SHA256=bfacd9dca08bab6adf444fd63c8af1af381af693a10c46fd2f0f1e3ccf3d46b1
+CLANG_EXTRACTED_SHA256=bfacd9dca08bab6adf444fd63c8af1af381af693a10c46fd2f0f1e3ccf3d46b1
+CLANG_PAYLOAD_COMPARE=PASS
+LIBCLANG_CPP_PAYLOAD_SHA256=d0b1f512ce8e52c0138d310874d2889a523ac6fea7bb9212419537d0b960d076
+LIBCLANG_CPP_EXTRACTED_SHA256=d0b1f512ce8e52c0138d310874d2889a523ac6fea7bb9212419537d0b960d076
+LIBCLANG_CPP_PAYLOAD_COMPARE=PASS
+LIBLLVM_PAYLOAD_SHA256=1bc6eb039b9520c30281fa96957d1eea34cc962213b5f3551d5556172caa3e0c
+LIBLLVM_EXTRACTED_SHA256=1bc6eb039b9520c30281fa96957d1eea34cc962213b5f3551d5556172caa3e0c
+LIBLLVM_PAYLOAD_COMPARE=PASS
+WRAPPER_TWO_RPM_EXEC_PATHS=PASS
+CLANG_RPM_SHA256=074ca9b63342338d0291c55e7b8a26490e5a6af4a377ab3162c93cedb24bb248
+SCRIPT_SHA256=3cf6abcaa795ae697b1061bdd9b8c7f315b56154f9d35a9cd925feb5c9d8b879  tests/phase4/rpm-clang-wrapper.sh
+SCRIPT_SHA256=4d87cf0af9fa3f2d401e5ce17b3a978da62d69869e536f19d891b3ae9ed56c6f  tests/resident/run_phase_matrix.sh
+SCRIPT_SHA256=82864d83435f92ceb4ba8a1d01448f198aa7e9794140277cb246b6f9dccb8498  tests/diagnostics/run_phase2_diagnostics.sh
+SCRIPT_SHA256=1114b83fe01e2196bf6c9b3308036f75ed49cf2308e91fa2b8d346413e5f0ee2  tests/phase4/run_rpm_help_and_dual_target.sh
+RPM_PROVENANCE_EXIT=0
+RESULT=PASS
+
+CATEGORY=rpm_runtime
+CHECK=extracted-clang-version-21
+COMMAND= rg -q clang\ version\ 21\\.1\\.1 /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_runtime_dependencies.log
+RESULT=PASS
+
+CATEGORY=rpm_runtime
+CHECK=all-dynamic-dependencies-resolved
+COMMAND= bash -c \!\ rg\ -q\ \"not\ found\"\ \"\$1\" _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_runtime_dependencies.log
+RESULT=PASS
+
+CATEGORY=rpm_help
+CHECK=driver-option-visible
+COMMAND= rg -q \^DRIVER_HELP_OPTION=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_help_and_dual_target_review_fix.log
+RESULT=PASS
+
+CATEGORY=rpm_help
+CHECK=cc1-option-visible
+COMMAND= rg -q \^CC1_HELP_OPTION=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_help_and_dual_target_review_fix.log
+RESULT=PASS
+
+CATEGORY=dual_target
+CHECK=armv7l-object-pass
+COMMAND= rg -q \^ARMV7L_TARGET_OBJECT=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_help_and_dual_target_review_fix.log
+RESULT=PASS
+
+CATEGORY=dual_target
+CHECK=aarch64-object-pass
+COMMAND= rg -q \^AARCH64_TARGET_OBJECT=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_help_and_dual_target_review_fix.log
+RESULT=PASS
+
+CATEGORY=dual_target
+CHECK=armv7l-comdat-pass
+COMMAND= rg -q \^ARMV7L_COMDAT_GROUP=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_help_and_dual_target_review_fix.log
+RESULT=PASS
+
+CATEGORY=dual_target
+CHECK=aarch64-comdat-pass
+COMMAND= rg -q \^AARCH64_COMDAT_GROUP=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_help_and_dual_target_review_fix.log
+RESULT=PASS
+
+CATEGORY=dual_target
+CHECK=aggregate-exit-zero
+COMMAND= rg -q \^DUAL_TARGET_EXIT=0\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_help_and_dual_target_review_fix.log
+RESULT=PASS
+
+CATEGORY=dual_target
+CHECK=replay-commands-recorded
+COMMAND= bash -c $'[[ $(rg -c "^COMMAND=" "$1") -eq 8 ]] &&\n   [[ $(rg -c "^COMMAND=RPM_CLANG_ROOT=.*rpm-root-x86_64 RPM_CLANG_TARGET=" "$1") -eq 4 ]] &&\n   [[ $(rg -c "Machine:[[:space:]]+(ARM|AArch64)$" "$1") -eq 2 ]] &&\n   [[ $(rg -c "FUNC[[:space:]]+WEAK[[:space:]]+HIDDEN.*f\\\\.c99if$" "$1") -eq 2 ]] &&\n   [[ $(rg -c "COMDAT group section .*\\\\[f\\\\.c99if\\\\] contains" "$1") -eq 2 ]]' _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_help_and_dual_target_review_fix.log
+RESULT=PASS
+
+CATEGORY=dual_target
+CHECK=rpm-clang-sha-is-live-extracted-file
+COMMAND= bash -c $'sha=$(sha256sum "$1/usr/bin/clang-21" | cut -d" " -f1)\n   rg -q "^RPM_CLANG_SHA256=${sha}$" "$2"' _ /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_help_and_dual_target_review_fix.log
+RESULT=PASS
+
+CATEGORY=dual_target
+CHECK=live-runner-replay
+COMMAND= live_help_replay
+PHASE4_RPM_HELP_AND_DUAL_TARGET_REPLAY
+RPM_CLANG_SHA256=bfacd9dca08bab6adf444fd63c8af1af381af693a10c46fd2f0f1e3ccf3d46b1
+COMMAND=RPM_CLANG_ROOT=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 RPM_CLANG_TARGET=x86_64-linux-gnu /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-clang-wrapper.sh --help
+  -fc99-inline-fallback   Emit renamed hidden COMDAT fallback definitions for C99 inline definitions
+DRIVER_HELP_OPTION=PASS
+COMMAND=RPM_CLANG_ROOT=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 RPM_CLANG_TARGET=x86_64-linux-gnu /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-clang-wrapper.sh -cc1 --help
+  -fc99-inline-fallback   Emit renamed hidden COMDAT fallback definitions for C99 inline definitions
+CC1_HELP_OPTION=PASS
+COMMAND=RPM_CLANG_ROOT=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 RPM_CLANG_TARGET=armv7l-linux-gnueabihf /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-clang-wrapper.sh -std=c99 -O0 -ffreestanding -fc99-inline-fallback -c /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-smoke.c -o /tmp/phase4-help-replay.aeiNoc/work/armv7l.o
+COMMAND=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64/usr/bin/llvm-readelf -h -s /tmp/phase4-help-replay.aeiNoc/work/armv7l.o
+  Machine:                           ARM
+     7: 00000000    32 FUNC    WEAK   HIDDEN      7 f.c99if
+COMMAND=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64/usr/bin/llvm-readelf --section-groups /tmp/phase4-help-replay.aeiNoc/work/armv7l.o
+COMDAT group section [    6] `.group' [f.c99if] contains 3 sections:
+ARMV7L_TARGET_OBJECT=PASS
+ARMV7L_COMDAT_GROUP=PASS
+COMMAND=RPM_CLANG_ROOT=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 RPM_CLANG_TARGET=aarch64-linux-gnu /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-clang-wrapper.sh -std=c99 -O0 -ffreestanding -fc99-inline-fallback -c /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-smoke.c -o /tmp/phase4-help-replay.aeiNoc/work/aarch64.o
+COMMAND=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64/usr/bin/llvm-readelf -h -s /tmp/phase4-help-replay.aeiNoc/work/aarch64.o
+  Machine:                           AArch64
+     6: 0000000000000000    24 FUNC    WEAK   HIDDEN      5 f.c99if
+COMMAND=/home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64/usr/bin/llvm-readelf --section-groups /tmp/phase4-help-replay.aeiNoc/work/aarch64.o
+COMDAT group section [    4] `.group' [f.c99if] contains 1 sections:
+AARCH64_TARGET_OBJECT=PASS
+AARCH64_COMDAT_GROUP=PASS
+DUAL_TARGET_EXIT=0
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=address_matrix-exact-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"id\,status\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/address_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=address_matrix-row-count-44
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/address_matrix.csv 44
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=address_matrix-unique-nonempty-ids
+COMMAND= awk -F\, $'NR == 1 {next}\n     $1 == "" {bad = 1}\n     seen[$1]++ {bad = 1}\n     END {exit bad}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/address_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=address_matrix-all-status-pass
+COMMAND= awk -F\, NR\ \>\ 1\ \&\&\ \$2\ \!=\ \"pass\"\ \{bad\ =\ 1\}\ END\ \{exit\ bad\} /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/address_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=t21_scan-exact-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"id\,status\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/t21_scan.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=t21_scan-row-count-5
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/t21_scan.csv 5
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=t21_scan-unique-nonempty-ids
+COMMAND= awk -F\, $'NR == 1 {next}\n     $1 == "" {bad = 1}\n     seen[$1]++ {bad = 1}\n     END {exit bad}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/t21_scan.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=t21_scan-all-status-pass
+COMMAND= awk -F\, NR\ \>\ 1\ \&\&\ \$2\ \!=\ \"pass\"\ \{bad\ =\ 1\}\ END\ \{exit\ bad\} /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/t21_scan.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=targeted_matrix-exact-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"id\,status\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/targeted_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=targeted_matrix-row-count-16
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/targeted_matrix.csv 16
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=targeted_matrix-unique-nonempty-ids
+COMMAND= awk -F\, $'NR == 1 {next}\n     $1 == "" {bad = 1}\n     seen[$1]++ {bad = 1}\n     END {exit bad}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/targeted_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=targeted-matrix-exact-status-contract
+COMMAND= awk -F\, $'NR == 1 {next}\n       $2 == "pass" {passes++; next}\n       $2 == "record" {\n         records++\n         allowed[$1]++\n         next\n       }\n       {bad = 1}\n       END {\n         for (key in allowed)\n           keys++\n         exit bad || passes != 12 || records != 4 ||\n           allowed["gcc/main_plain"] != 1 ||\n           allowed["gcc/main_recursive"] != 1 ||\n           allowed["clang/main_plain"] != 1 ||\n           allowed["clang/main_recursive"] != 1 ||\n           keys != 4\n       }' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/targeted_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=dual_compiler_contracts-exact-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"id\,status\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/dual_compiler_contracts.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=dual_compiler_contracts-row-count-4
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/dual_compiler_contracts.csv 4
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=dual_compiler_contracts-unique-nonempty-ids
+COMMAND= awk -F\, $'NR == 1 {next}\n     $1 == "" {bad = 1}\n     seen[$1]++ {bad = 1}\n     END {exit bad}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/dual_compiler_contracts.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=dual_compiler_contracts-all-status-pass
+COMMAND= awk -F\, NR\ \>\ 1\ \&\&\ \$2\ \!=\ \"pass\"\ \{bad\ =\ 1\}\ END\ \{exit\ bad\} /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/dual_compiler_contracts.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=warning_matrix-exact-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"id\,status\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/warning_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=warning_matrix-row-count-76
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/warning_matrix.csv 76
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=warning_matrix-unique-nonempty-ids
+COMMAND= awk -F\, $'NR == 1 {next}\n     $1 == "" {bad = 1}\n     seen[$1]++ {bad = 1}\n     END {exit bad}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/warning_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=warning_matrix-all-status-pass
+COMMAND= awk -F\, NR\ \>\ 1\ \&\&\ \$2\ \!=\ \"pass\"\ \{bad\ =\ 1\}\ END\ \{exit\ bad\} /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/warning_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=extra_contracts-exact-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"id\,status\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/extra_contracts.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=extra_contracts-row-count-25
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/extra_contracts.csv 25
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=extra_contracts-unique-nonempty-ids
+COMMAND= awk -F\, $'NR == 1 {next}\n     $1 == "" {bad = 1}\n     seen[$1]++ {bad = 1}\n     END {exit bad}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/extra_contracts.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=extra_contracts-all-status-pass
+COMMAND= awk -F\, NR\ \>\ 1\ \&\&\ \$2\ \!=\ \"pass\"\ \{bad\ =\ 1\}\ END\ \{exit\ bad\} /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/extra_contracts.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=reason_matrix-exact-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"id\,status\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/reason_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=reason_matrix-row-count-6
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/reason_matrix.csv 6
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=reason_matrix-unique-nonempty-ids
+COMMAND= awk -F\, $'NR == 1 {next}\n     $1 == "" {bad = 1}\n     seen[$1]++ {bad = 1}\n     END {exit bad}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/reason_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=reason_matrix-all-status-pass
+COMMAND= awk -F\, NR\ \>\ 1\ \&\&\ \$2\ \!=\ \"pass\"\ \{bad\ =\ 1\}\ END\ \{exit\ bad\} /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/reason_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=gnu_inline_matrix-exact-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"id\,status\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/gnu_inline_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=gnu_inline_matrix-row-count-6
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/gnu_inline_matrix.csv 6
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=gnu_inline_matrix-unique-nonempty-ids
+COMMAND= awk -F\, $'NR == 1 {next}\n     $1 == "" {bad = 1}\n     seen[$1]++ {bad = 1}\n     END {exit bad}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/gnu_inline_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=gnu_inline_matrix-all-status-pass
+COMMAND= awk -F\, NR\ \>\ 1\ \&\&\ \$2\ \!=\ \"pass\"\ \{bad\ =\ 1\}\ END\ \{exit\ bad\} /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/gnu_inline_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=parity_matrix-exact-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"id\,status\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/parity_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=parity_matrix-row-count-6
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/parity_matrix.csv 6
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=parity_matrix-unique-nonempty-ids
+COMMAND= awk -F\, $'NR == 1 {next}\n     $1 == "" {bad = 1}\n     seen[$1]++ {bad = 1}\n     END {exit bad}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/parity_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=parity_matrix-all-status-pass
+COMMAND= awk -F\, NR\ \>\ 1\ \&\&\ \$2\ \!=\ \"pass\"\ \{bad\ =\ 1\}\ END\ \{exit\ bad\} /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/parity_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=vla_matrix-exact-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"id\,status\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/vla_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=vla_matrix-row-count-48
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/vla_matrix.csv 48
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=vla_matrix-unique-nonempty-ids
+COMMAND= awk -F\, $'NR == 1 {next}\n     $1 == "" {bad = 1}\n     seen[$1]++ {bad = 1}\n     END {exit bad}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/vla_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=vla_matrix-all-status-pass
+COMMAND= awk -F\, NR\ \>\ 1\ \&\&\ \$2\ \!=\ \"pass\"\ \{bad\ =\ 1\}\ END\ \{exit\ bad\} /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/vla_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=attribute_matrix-exact-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"id\,status\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/attribute_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=attribute_matrix-row-count-32
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/attribute_matrix.csv 32
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=attribute_matrix-unique-nonempty-ids
+COMMAND= awk -F\, $'NR == 1 {next}\n     $1 == "" {bad = 1}\n     seen[$1]++ {bad = 1}\n     END {exit bad}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/attribute_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=attribute_matrix-all-status-pass
+COMMAND= awk -F\, NR\ \>\ 1\ \&\&\ \$2\ \!=\ \"pass\"\ \{bad\ =\ 1\}\ END\ \{exit\ bad\} /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/attribute_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=release_matrix-exact-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"id\,status\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/release_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=release_matrix-row-count-12
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/release_matrix.csv 12
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=release_matrix-unique-nonempty-ids
+COMMAND= awk -F\, $'NR == 1 {next}\n     $1 == "" {bad = 1}\n     seen[$1]++ {bad = 1}\n     END {exit bad}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/release_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=release_matrix-all-status-pass
+COMMAND= awk -F\, NR\ \>\ 1\ \&\&\ \$2\ \!=\ \"pass\"\ \{bad\ =\ 1\}\ END\ \{exit\ bad\} /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/release_matrix.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=record_cells-exact-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"id\,status\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/record_cells.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=record_cells-row-count-4
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/record_cells.csv 4
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=record_cells-unique-nonempty-ids
+COMMAND= awk -F\, $'NR == 1 {next}\n     $1 == "" {bad = 1}\n     seen[$1]++ {bad = 1}\n     END {exit bad}' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/record_cells.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=record_cells-all-status-pass
+COMMAND= awk -F\, NR\ \>\ 1\ \&\&\ \$2\ \!=\ \"pass\"\ \{bad\ =\ 1\}\ END\ \{exit\ bad\} /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/record_cells.csv
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=aggregate-exactly-284-rows
+COMMAND= bash -c $'total=0\n   for csv in "$1"/*.csv; do\n     total=$((total + $(wc -l <"$csv") - 1))\n   done\n   [[ "$total" -eq 284 ]]' _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=exact-command-count-700
+COMMAND= bash -c \[\[\ \$\(wc\ -l\ \<\"\$1\"\)\ -eq\ 700\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/commands.log
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=exact-wrapper-invocations-331
+COMMAND= bash -c \[\[\ \$\(rg\ -c\ \"tests/phase4/rpm-clang-wrapper\\\\.sh\"\ \"\$1\"\)\ -eq\ 331\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/commands.log
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=no-developer-or-system-clang
+COMMAND= bash -c \!\ rg\ -q\ \"llvm-build/bin/clang\|\(\^\|\[\[:space:\]\]\)/usr/bin/clang\(\[\[:space:\]\]\|\$\)\"\ \"\$1\" _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/commands.log
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=wrapper-sha-current
+COMMAND= bash -c $'sha=$(sha256sum "$1" | cut -d" " -f1)\n   rg -q "^WRAPPER_SHA256=${sha}$" "$2"' _ /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-clang-wrapper.sh /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix_console.log
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=runner-sha-current
+COMMAND= bash -c $'sha=$(sha256sum "$1" | cut -d" " -f1)\n   rg -q "^RUNNER_SHA256=${sha}$" "$2"' _ /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/resident/run_phase_matrix.sh /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix_console.log
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=clang-sha-current
+COMMAND= bash -c $'sha=$(sha256sum "$1/usr/bin/clang-21" | cut -d" " -f1)\n   rg -q "^RPM_CLANG_SHA256=${sha}$" "$2"' _ /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix_console.log
+RESULT=PASS
+
+CATEGORY=rpm_resident
+CHECK=aggregate-exit-zero
+COMMAND= rg -q \^RPM_RESIDENT_EXIT=0\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix_console.log
+RESULT=PASS
+
+CATEGORY=rpm_diagnostics
+CHECK=exact-results-header
+COMMAND= bash -c \[\[\ \$\(head\ -n\ 1\ \"\$1\"\)\ ==\ \"status\,name\,detail\"\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_review_fix/results.csv
+RESULT=PASS
+
+CATEGORY=rpm_diagnostics
+CHECK=exact-159-pass-rows
+COMMAND= awk -F\, $'NR == 1 {next}\n   $1 != "PASS" || $2 == "" {bad = 1}\n   seen[$2]++ {bad = 1}\n   END {\n     for (key in seen)\n       keys++\n     exit bad || NR - 1 != 159 || keys != 159\n   }' /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_review_fix/results.csv
+RESULT=PASS
+
+CATEGORY=rpm_diagnostics
+CHECK=exact-wrapper-invocations-67
+COMMAND= bash -c \[\[\ \$\(rg\ -c\ \"tests/phase4/rpm-clang-wrapper\\\\.sh\"\ \"\$1\"\)\ -eq\ 67\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_review_fix/commands.log
+RESULT=PASS
+
+CATEGORY=rpm_diagnostics
+CHECK=no-developer-or-system-clang
+COMMAND= bash -c \!\ rg\ -q\ \"llvm-build/bin/clang\|\(\^\|\[\[:space:\]\]\)/usr/bin/clang\(\[\[:space:\]\]\|\$\)\"\ \"\$1\" _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_review_fix/commands.log
+RESULT=PASS
+
+CATEGORY=rpm_diagnostics
+CHECK=summary-matches-recomputed-results
+COMMAND= bash -c $'rg -q "^PHASE_2_DIAGNOSTICS_TOTAL=159$" "$1" &&\n   rg -q "^PHASE_2_DIAGNOSTICS_PASS=159$" "$1" &&\n   rg -q "^PHASE_2_DIAGNOSTICS_FAIL=0$" "$1"' _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_review_fix/summary.txt
+RESULT=PASS
+
+CATEGORY=rpm_diagnostics
+CHECK=wrapper-sha-current
+COMMAND= bash -c $'sha=$(sha256sum "$1" | cut -d" " -f1)\n   rg -q "^WRAPPER_SHA256=${sha}$" "$2"' _ /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-clang-wrapper.sh /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_review_fix_console.log
+RESULT=PASS
+
+CATEGORY=rpm_diagnostics
+CHECK=runner-sha-current
+COMMAND= bash -c $'sha=$(sha256sum "$1" | cut -d" " -f1)\n   rg -q "^RUNNER_SHA256=${sha}$" "$2"' _ /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/diagnostics/run_phase2_diagnostics.sh /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_review_fix_console.log
+RESULT=PASS
+
+CATEGORY=rpm_diagnostics
+CHECK=clang-sha-current
+COMMAND= bash -c $'sha=$(sha256sum "$1/usr/bin/clang-21" | cut -d" " -f1)\n   rg -q "^RPM_CLANG_SHA256=${sha}$" "$2"' _ /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/rpm-root-x86_64 /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_review_fix_console.log
+RESULT=PASS
+
+CATEGORY=rpm_diagnostics
+CHECK=top-level-command-recorded
+COMMAND= rg -q \^COMMAND=RPM_CLANG_ROOT=.\*rpm-root-x86_64\ .\*run_phase2_diagnostics\\.sh\  /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_review_fix_console.log
+RESULT=PASS
+
+CATEGORY=rpm_diagnostics
+CHECK=failed-wrapper-run-preserved
+COMMAND= rg -q \^PHASE_2_DIAGNOSTICS_FAIL=4\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_diagnostics_final/summary.txt
+RESULT=PASS
+
+CATEGORY=rpm_diagnostics
+CHECK=cc1-resource-dir-uses-separate-argument
+COMMAND= rg -q -- -resource-dir\ \"\\\$resource_dir\" /home/toolchain/development/AI_Comparision/Codex_Workspace/tests/phase4/rpm-clang-wrapper.sh
+RESULT=PASS
+
+CATEGORY=resource_attribution
+CHECK=unique-root-cause-not-overclaimed
+COMMAND= rg -q \^UNIQUE_ROOT_CAUSE=UNDETERMINED_FROM_POST_HOC_SNAPSHOT\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_resource_attribution_review_fix.log
+RESULT=PASS
+
+CATEGORY=resource_attribution
+CHECK=phase4-gbs-possible-contributor-recorded
+COMMAND= rg -q \^POSSIBLE_ADDITIONAL_CONTRIBUTOR=phase_4\ LLVM\ GBS\ ran\ 4326\ seconds\ at\ ninja\ -j4\ before\ the\ user\ report\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_resource_attribution_review_fix.log
+RESULT=PASS
+
+CATEGORY=resource_attribution
+CHECK=no-build-process-at-corrected-snapshot
+COMMAND= rg -q \^CURRENT_BUILD_PROCESS_COUNT=0\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_resource_attribution_review_fix.log
+RESULT=PASS
+
+TOTAL_FAILURES=0

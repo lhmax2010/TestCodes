@@ -1,0 +1,16 @@
+COMMAND=ionice -c3 nice -n15 gbs -c /home/toolchain/development/AI_Comparision/Codex_Workspace/gbs_llvm.conf build -A x86_64 --include-all --overwrite --export-only --spec llvm.spec -B /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/exportroots/x86_64
+info: generate repositories ...
+warning: No local package repository for arch x86_64
+info: build conf has been downloaded at:
+      /var/tmp/toolchain-gbs/tizen_unified_standard.conf
+info: start building packages from: /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/llvm-package (git)
+2026-07-24 14:10 +0800
+gbs 2.0.6
+info: prepare sources...
+info: start export source from: /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/llvm-package ...
+info: Creating (native) source archive llvm-21.1.1.tar.gz from '4f8b70ce1b12c57af36e42d59b3adc7327cd6bc8'
+info: package files have been exported to:
+     /home/toolchain/development/AI_Comparision/Codex_Workspace/GBS-PHASE4-Codex/exportroots/x86_64/local/sources/tizen_unified_standard/llvm-21.1.1-1
+info: export done
+info: Done
+GBS_EXPORT_EXIT=0

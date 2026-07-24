@@ -1,0 +1,2 @@
+/usr/bin/ld: /tmp/ccPx6k4j.ltrans0.ltrans.o:(.data.rel+0x0): undefined reference to `f'
+collect2: error: ld returned 1 exit status

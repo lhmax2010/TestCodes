@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_review_fix/cases/warning_used_referenced.c:2:34: warning: C99 inline function 'f' is referenced in this translation unit and may need a fallback external definition (excluded: used) [-Wc99-inline-fallback]
+    2 | __attribute__((used)) inline int f(void) { return 7; }
+      |                                  ^
+1 warning generated.

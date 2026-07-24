@@ -1,0 +1,3 @@
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_4_rpm_resident_final/cases/target_main_plain.c:1:12: warning: cannot inline function 'main'
+    1 | inline int main(void) { return 0; }
+      |            ^~~~
