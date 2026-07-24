@@ -15,7 +15,7 @@ raw；附录字节不由主代理改写，最终裁定以每路 raw 的最后一
 - 规格 MINOR：修正“双方架构构建”笔误；冻结 design 的 R6 与控制工单 R7 命名漂移按 design 自身“细节以附件 B 为准”处理，实际执行更严格 R7/284，原发现方终审 GO。
 - 对抗 MAJOR P4-A1：机械门禁由 grep PASS 强化为实际 RPM/SRPM sha256、payload/extracted 比较、CSV/results 结构重算、commands 编译器路径检查和现场双目标重放；原发现方终审 GO。
 - 对抗 MINOR P4-A2/A3/A4：当前 wrapper 重放 284/159 并绑定脚本 SHA；双目标增加 COMDAT；资源原因改为事后无法唯一归因，三项均由原发现方关闭。
-- 交付 D4-G1：首次交付审查确认产品/证据无 BLOCKER/MAJOR，但 source commit/tag/push/manifest 属按序终端门禁；完成实物后由原交付审查者复验。
+- 交付 D4-G1：首次审查登记有序终端门禁；source commit/tag/push 与候选 manifest 完成后，原发现方终审将 D4-G1 判为 RESOLVED，并规定不再审查、只执行单向机械尾部。
 
 ## 逐字原始附录
 
@@ -1001,3 +1001,180 @@ Phase 4 的实现/测试/证据准备状态为 **GO for delivery closeout**；Ph
 后，如 manifest verify、cached forbidden audit 均为 0，且没有再修改已收录
 文件，本交付审查可转 GO；若期间出现新的 BLOCKER/MAJOR，必须回到原发现方
 复审，不能由 aggregate 代替裁决。
+
+---
+
+## D4-G1 原发现方终审 Prompt
+
+补强更新：新增双目标/help 永久 runner 和含6条命令的 final2 日志；机械扫描终态现为 phase_4_mechanical_scan_final3.log。请使用最新状态。
+
+请作为 D4-G1 原发现方执行 Phase 4 交付终审，只读，除把本轮完整 prompt+原始反馈追加到 docs/review/raw/phase_4_delivery_review.md 外不得修改其他文件，不跑重任务。请逐项检查：source commit d14b283f6a1a966995989753258ee4f91d2304d9，message `[Phase 4] integrate GBS RPM packaging and verification`；checkpoint/phase_4 精确指向它；phase_4_staging_audit.log 2832 files 且 forbidden/outside/source/GBS/RPM/binary/direct-packaging 全0，commit tree forbidden0；phase_4_source_commit.log；phase_4_push.log 分支/tag exit128 且本次真实原因为 deploy key denied（不要与Phase3 port22 timeout混淆）；checkpoints/dev_memory/FINAL_SUMMARY 当前文字；packaging patch SHA/clean apply；spec/adversarial raw 最终都0/0/0 GO；aggregate 已机械拼接；candidate phase_4_manifest.txt 为17035 hashes、duplicate0/forbidden0，phase_4_manifest_verify_candidate.log 当前 exit0/missing0/failure0（首轮临时文件missing失败已修复并覆盖摘要，但生成器源码有排除规则）。请核对 manifest 范围和关键文件hash。由于你本轮必须追加 raw，candidate manifest/aggregate 将必然过时：若无其他问题，请明确给出终端单向闭环裁决（追加本raw→机械重建aggregate→将docs状态改最终→重生terminal manifest→final sha256sum -c→cached forbidden audit→evidence commit，之后不再审查），并逐项裁定 D4-G1 RESOLVED/OPEN 与最终 GO/NO-GO。若发现新 BLOCKER/MAJOR请给路径和精确关闭条件。
+
+## D4-G1 原发现方终审 Raw Feedback
+
+# Phase 4 交付终审报告
+
+终审结论：**产品、测试、packaging、review 与 Git source checkpoint 实质门禁
+GO；D4-G1 RESOLVED（仅余本轮强制追加 raw 后的终端机械收口）。当前文件系统
+暂为 NO-GO，严格完成本文规定的单向七步后自动转最终 GO，无需也不得再发起一轮
+审查。**
+
+未发现新的产品或证据 BLOCKER/MAJOR/MINOR。
+
+## D4-G1 逐项裁定
+
+| D4-G1 子项 | 终审状态 | 文件系统依据 |
+|---|---|---|
+| 三路独立审查与原发现方闭环 | **RESOLVED** | `docs/review/raw/phase_4_spec_review.md` 最后一轮为 BLOCKER/MAJOR/MINOR `0/0/0`、GO；`phase_4_adversarial_review.md` 将 P4-A1–A4 全部判为 RESOLVED，终态 `0/0/0`、GO。本报告是交付原发现方终审。 |
+| source staging 白名单与禁传审计 | **RESOLVED** | `docs/test_logs/phase_4_staging_audit.log:2-12` 记录 staged 2,832、forbidden/outside/source/GBS config or root/RPM archive/binary scratch/direct LLVM packaging 全 0、whitelist exit 0；patch SHA 为当前 `6cc164...f7b4`。`phase_4_source_commit.log:5-7` 另记录 commit file count 2,832、commit forbidden 0、tag exit 0。 |
+| source commit 与 checkpoint tag | **RESOLVED** | 当前 HEAD 为 `d14b283f6a1a966995989753258ee4f91d2304d9`，subject 精确为 `[Phase 4] integrate GBS RPM packaging and verification`，parent 为 Phase 3 evidence commit `b121732...`；`checkpoint/phase_4^{commit}` 精确解析到同一 SHA。 |
+| 分支/tag push 尝试与环境分类 | **RESOLVED（远端结果为 PR_WORKFLOW_ISSUE）** | `phase_4_push.log:3-16` 保存分支与 tag 的完整命令、两次原始 `Permission ... denied to deploy key`、两次 exit 128；`:17` 分类为 `[PR_WORKFLOW_ISSUE]`。这是本次 Phase 4 的真实错误，不是 Phase 3 的 SSH port 22 timeout。 |
+| checkpoints/dev_memory/FINAL_SUMMARY 过渡状态 | **RESOLVED，终态措辞按下述单向步骤更新** | `docs/checkpoints.md:9`、`docs/dev_memory/phase_4.md:217-231` 和 `docs/FINAL_SUMMARY.md:3-12,16-22,54-62` 均准确写明 source/tag 已完成、Phase 4 deploy-key denied、terminal manifest/evidence 正在收口；没有提前虚构 evidence commit。Final Summary 还在 `:64-84` 如实披露资源归因限制和三处薄弱点。 |
+| packaging patch 身份与 clean apply | **RESOLVED** | 当前 `patches/Codex-llvm-packaging-phase4.patch` SHA-256 仍为 `6cc16424e71ffb6e5b383c6bc3df6c639c8a867c611769d9a0b3c3cd2799f7b4`；`phase_4_packaging_clean_apply_final.log:5,18-21` 仍为 apply PASS、spec diff check PASS、3 文件 byte compare PASS、相同 SHA。嵌套 patch 的 41 条 whitespace warning 已在 dev_memory 准确披露，不应改写冻结字节。 |
+| review aggregate | **RESOLVED（本轮追加后按设计重建一次）** | `tests/phase4/build_phase4_review_aggregate.sh:6-16,24-54` 固定规格→对抗→交付三路顺序并机械 `awk` 拼接 raw；当前 `phase_4_review_aggregate_build.log` SHA 与当前 aggregate 一致，raw file count 3。本轮追加会使旧 aggregate 预期过时，不构成新 finding。 |
+| candidate manifest 与 verify | **RESOLVED（候选有效；本轮追加后必须生成 terminal）** | 当前 manifest 有 17,035 条 SHA、重复路径 0、禁传路径 0；`phase_4_manifest_verify_candidate.log:2-7` 记录 manifest SHA、entry 17,035、exit 0、missing 0、failure 0、耗时 1 秒。本轮追加 raw 后，其 raw/aggregate 哈希必然失效，故它只作为已验证 candidate，不能冒充 terminal。 |
+
+**D4-G1 总体状态：RESOLVED（仅余本报告触发的、不可在审查前完成的终端机械
+尾部）。** source commit/tag/push/staging 等实质关闭条件已经满足；余下动作不含
+新的判断或产品变更，按下文固定顺序执行即可。
+
+## Source commit、tag 与禁传边界复核
+
+- 独立读取 Git 对象确认 source commit SHA、parent、subject 与 tree 均稳定；
+  `checkpoint/phase_4` 指向该 commit。
+- source commit 全树共有 17,031 个文件；这是历史交付树总量，不应与
+  `phase_4_staging_audit.log` 中 Phase 4 source commit 的 2,832 个变更文件数
+  混淆。独立扫描 commit tree 未命中根 `llvm/`、`gcc/`、`GBS-PHASE4-*`、
+  `gbs.conf`、`gbs_llvm.conf`、buildroot、RPM 或二进制 scratch。
+- 当前 index 为空；工作区只有终端交付用的 checkpoints/dev_memory 修改以及
+  FINAL_SUMMARY、manifest、candidate verify、push/source commit 日志和
+  manifest generator。未出现源码树、GBS root、RPM 或 binary payload。
+- `.gitignore` 已在 source commit 中固化 `/llvm/`、`/gcc/`、
+  `/GBS-PHASE4-*/`、`/gbs.conf`、`/gbs_llvm.conf`、RPM/archive 与编译
+  scratch 规则。
+
+结论：source commit 的上传禁区与 staging 白名单门禁关闭。evidence commit
+前仍必须对最终 cached 集合再做一次 forbidden audit；不能仅复用 source
+commit 的审计结果。
+
+## Push 原因分类复核
+
+Phase 4 原始 stderr 是：
+
+```text
+ERROR: Permission to lhmax2010/TestCodes.git denied to deploy key
+```
+
+分支和 tag 各出现一次，均 exit 128。`docs/checkpoints.md:9`、
+`docs/dev_memory/phase_4.md:226-229`、`docs/FINAL_SUMMARY.md:56-58` 与
+candidate manifest 的分类全部一致。Phase 3 的原始失败是 GitHub SSH port 22
+connection timeout；当前文档明确并列二者，没有把 Phase 4 错写成 timeout，
+也没有把 Phase 3 改写成 deploy-key denied。
+
+## 终态测试/review 身份复核
+
+早期 `phase_4_mechanical_scan_final3.log` 和
+`phase_4_rpm_help_and_dual_target_final2.log` 已被后续对抗整改证据超越；
+当前终态应认：
+
+- `phase_4_rpm_provenance_review_fix.log`：23 个现场 RPM/SRPM hash 与三项
+  RPM payload→extracted 文件 compare 全 PASS，exit 0；
+- `phase_4_rpm_help_and_dual_target_review_fix.log`：driver/cc1 help、
+  ARM/AArch64 Machine、WEAK/HIDDEN 与 COMDAT，保存 8 条命令；
+- `phase_4_rpm_resident_review_fix_console.log`：当前 wrapper 串行重放
+  284/284、exit 0，并绑定 RPM/wrapper/runner；
+- `phase_4_rpm_diagnostics_review_fix_console.log`：159/159、failed 0；
+- `phase_4_mechanical_scan_review_fix2.log`：实际调用 provenance 与双目标
+  runner、结构化重算 resident/diagnostics，并在 `:670` 给出
+  `TOTAL_FAILURES=0`。
+
+规格和对抗原发现方已在各自 raw 最后一轮逐项复核上述整改并给出
+BLOCKER/MAJOR/MINOR `0/0/0`、GO。aggregate 的前部仍包含首审 NO-GO 是保留
+历史，不是当前裁决；其说明明确要求以每路 raw 最后一轮为准。
+
+## Candidate manifest 范围与关键哈希
+
+当前 `docs/manifests/phase_4_manifest.txt`：
+
+- header 明列生成模式 `candidate`、source commit/tag、Phase 4 deploy-key
+  denied、patch SHA，并明确排除 manifest 自身与 candidate/final verify；
+- 有 17,035 条 hash，`DUPLICATE_PATH_COUNT=0`、
+  `FORBIDDEN_PATH_COUNT=0`；独立重算路径数与禁传表达式结果一致；
+- 17,031 条来自 source commit 全树；另外纳入当前未提交的
+  `docs/FINAL_SUMMARY.md`、`phase_4_push.log`、
+  `phase_4_source_commit.log`、`tests/phase4/build_phase4_manifest.sh`，
+  合计 17,035。checkpoints/dev_memory 是对已跟踪路径的更新，不增加路径数；
+- 抽查以下关键条目均为当前字节 MATCH：
+  packaging patch、clean-apply、mechanical review-fix2、RPM provenance、
+  resident/diagnostics/help review-fix、三路 raw、aggregate、push、
+  staging/source-commit 日志、checkpoints、dev_memory、FINAL_SUMMARY 和
+  manifest generator；
+- packaging patch 条目精确为
+  `6cc16424e71ffb6e5b383c6bc3df6c639c8a867c611769d9a0b3c3cd2799f7b4`；
+  当前 candidate manifest SHA 为
+  `cdfec812ce9f63606cb212e218dcc3b34cf64fb822788b91d18db9073b2fc2b9`。
+
+候选验证首轮曾因生成期间的临时 `.phase_4_manifest.*` 被枚举、随后移动而产生
+missing；该失败摘要被后续成功候选运行覆盖，没有独立失败日志可供复核。此事由
+本轮 prompt 与本 raw 明确保留。它是 candidate 生成器的临时文件枚举问题，不是
+产品、RPM 或当前 manifest 哈希失败：
+
+- generator `tests/phase4/build_phase4_manifest.sh:18-24` 使用受 trap 管理的
+  临时文件；
+- `:30-35` 现已显式排除 manifest 自身、`.phase_4_manifest.*` 和所有
+  `phase_4_manifest_verify_*`；
+- 当前 candidate verify 为 exit 0、missing 0、failure 0，且生成器源码本身
+  已进入 manifest。
+
+因此不新增 open MINOR；但 terminal verify 必须写入新的 final 日志，不得覆盖
+candidate 日志，也不得再覆盖任何失败结果。若 terminal 仍出现 missing/failure，
+必须停止且保持 NO-GO。
+
+## 严重级别
+
+- BLOCKER：0；原 D4-G1 实质条件已关闭。
+- MAJOR：0。
+- MINOR：0。
+
+没有新的代码或证据修复项。余下仅是由“审查必须追加到被 manifest 收录的 raw”
+产生的有向自引用收口，不能通过继续召回 reviewer 解决。
+
+## 精确终端单向闭环裁决
+
+本报告追加后，三路 raw 立即冻结；之后不再追加任何审查。主代理严格按以下顺序
+执行：
+
+1. **追加本 raw**：即本报告；完成后冻结三路 raw。
+2. **机械重建 aggregate**：运行固定 builder，从冻结三路 raw 重建
+   `docs/review/phase_4_review_result.md`，保存新的 aggregate SHA，不人工改写
+   raw 附录。
+3. **将 docs 状态改为最终**：把 `docs/checkpoints.md`、
+   `docs/dev_memory/phase_4.md` 和 `docs/FINAL_SUMMARY.md` 从“交付收口中”
+   改为“三路最终 GO/本地 Phase 4 完成”，继续如实写明远端 deploy-key denied
+   与 evidence commit 的本地性质；不得把 Phase 3 timeout 与 Phase 4
+   deploy-key failure 互换。
+4. **重生 terminal manifest**：以 `terminal` 模式生成，纳入本轮 raw、新
+   aggregate 和最终 docs 的 SHA；保留 source commit/tag、patch SHA、17,035
+   候选范围基线、禁传 0，以及 manifest/verify 自引用排除说明。
+5. **final `sha256sum -c`**：对 terminal manifest 的每一条 hash 实际校验，
+   新建并保留 final verify 日志；必须 exit 0、missing 0、failure 0，entry
+   count 与 terminal manifest header 一致。不得覆盖 candidate verify。
+6. **cached forbidden audit**：只以显式白名单 stage terminal evidence；
+   对最终 index 验证 outside/source/GBS/config/RPM/archive/binary/direct
+   packaging 全 0。若任一非零，停止且保持 NO-GO。
+7. **evidence commit**：创建 `[Phase 4]` evidence commit；确认 source
+   checkpoint tag 仍指向 `d14b283...`，工作树没有未提交的 Phase 4 交付文件。
+   此后不得修改 manifest 已收录文件、不得追加审查，也不得为“再确认”重启
+   自引用循环。
+
+若第 4–6 步出现 manifest hash mismatch、missing、failure、重复/禁传路径或
+cached forbidden 命中，则本裁决自动退回 NO-GO；必须修复机械问题，但若涉及
+产品或新的 BLOCKER/MAJOR 才重新召回原发现方。
+
+## 最终裁定
+
+**D4-G1：RESOLVED（仅余上述强制终端机械尾部）。**
+
+**最终裁定：条件 GO / 当前文件系统 NO-GO。** 完成七步且所有终态计数为 0
+后，Phase 4 自动转为最终 GO；无需再次审查。当前不能把 candidate manifest
+或尚未创建的 evidence commit 写成已经完成。

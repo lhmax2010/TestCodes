@@ -42,7 +42,7 @@ trap cleanup EXIT
     '- 规格 MINOR：修正“双方架构构建”笔误；冻结 design 的 R6 与控制工单 R7 命名漂移按 design 自身“细节以附件 B 为准”处理，实际执行更严格 R7/284，原发现方终审 GO。' \
     '- 对抗 MAJOR P4-A1：机械门禁由 grep PASS 强化为实际 RPM/SRPM sha256、payload/extracted 比较、CSV/results 结构重算、commands 编译器路径检查和现场双目标重放；原发现方终审 GO。' \
     '- 对抗 MINOR P4-A2/A3/A4：当前 wrapper 重放 284/159 并绑定脚本 SHA；双目标增加 COMDAT；资源原因改为事后无法唯一归因，三项均由原发现方关闭。' \
-    '- 交付 D4-G1：首次交付审查确认产品/证据无 BLOCKER/MAJOR，但 source commit/tag/push/manifest 属按序终端门禁；完成实物后由原交付审查者复验。'
+    '- 交付 D4-G1：首次审查登记有序终端门禁；source commit/tag/push 与候选 manifest 完成后，原发现方终审将 D4-G1 判为 RESOLVED，并规定不再审查、只执行单向机械尾部。'
   printf '\n'
   printf '%s\n' '## 逐字原始附录'
   printf '\n'

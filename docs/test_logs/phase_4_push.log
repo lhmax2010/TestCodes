@@ -1,0 +1,17 @@
+PHASE4_PUSH_ATTEMPTS
+REMOTE=git@github.com:lhmax2010/TestCodes.git
+COMMAND=timeout 60 git push origin bench/Codex
+ERROR: Permission to lhmax2010/TestCodes.git denied to deploy key
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+BRANCH_PUSH_EXIT=128
+COMMAND=timeout 60 git push origin checkpoint/phase_4
+ERROR: Permission to lhmax2010/TestCodes.git denied to deploy key
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+TAG_PUSH_EXIT=128
+PUSH_CLASSIFICATION=[PR_WORKFLOW_ISSUE] see raw stderr above

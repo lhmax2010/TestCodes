@@ -1,10 +1,10 @@
 # Phase 4 开发记忆：GBS packaging 与 RPM 终态验证
 
-状态：实现、本地验证、规格与对抗原发现方复审均为 GO；交付审查确认产品/
-证据无 BLOCKER/MAJOR，等待 source commit、tag、push、manifest 的有序终端
-收口。Phase 4 对应 `m1-workorder-v2.md` PR-4，只负责把 Phase 1–3 的累计
-Clang 改动接入 `llvm/packaging`、构建生产形态 RPM，并用该 RPM 内的编译器
-重跑常驻断言。
+状态：完成。实现、本地验证、规格/对抗/交付三路原发现方最终均为 GO；
+source commit/tag、push 尝试、terminal manifest/verify 与 evidence commit
+按交付终审规定在本地闭环。Phase 4 对应 `m1-workorder-v2.md` PR-4，只负责
+把 Phase 1–3 的累计 Clang 改动接入 `llvm/packaging`、构建生产形态 RPM，
+并用该 RPM 内的编译器重跑常驻断言。
 
 ## 冻结架构模型与范围决策
 
@@ -209,13 +209,28 @@ Swap 不会在压力消失后立即主动清空。但本次卡顿前 Phase 4 还
   provenance、当前 wrapper 284/159 重放、COMDAT 与结构化门禁后，原发现方
   将四项全部判为 RESOLVED，0/0/0 GO；
 - 交付首审未发现产品/现有证据 BLOCKER/MAJOR；D4-G1 仅登记尚未按顺序生成
-  的 commit/tag/push/manifest，须在实物生成后由原发现方复验。
+  的 commit/tag/push/manifest。实物生成后原发现方将 D4-G1 判为
+  RESOLVED、0/0/0，并裁定冻结 raw 后执行 aggregate→terminal manifest→
+  final verify→cached audit→evidence commit 即自动最终 GO，不再启动审查。
 
 三份 raw 由 `tests/phase4/build_phase4_review_aggregate.sh` 按固定顺序机械
 拼入 `docs/review/phase_4_review_result.md`。
 
-## [ENV_BLOCKED] 与交付状态
+## [ENV_BLOCKED] 与 Git 交付状态
 
 Phase 4 的 GBS 构建没有环境阻塞，正式 RPM 已成功生成并用于完整验证。
-远端 push、commit/tag/manifest 状态在三路审查闭环后补写；如果 GitHub SSH
-仍超时，将按 `[PR_WORKFLOW_ISSUE]` 留原始证据，不把网络问题写成代码失败。
+
+- source commit：
+  `d14b283f6a1a966995989753258ee4f91d2304d9`
+  （`[Phase 4] integrate GBS RPM packaging and verification`）；
+- `checkpoint/phase_4` 精确指向该 source commit；
+- commit 含 2,832 个白名单文件，禁传命中 0；
+- `bench/Codex` 分支与 `checkpoint/phase_4` tag 均实际 push，exit 128；
+  本次原始错误是 GitHub `Permission ... denied to deploy key`，分类
+  `[PR_WORKFLOW_ISSUE]`，见 `phase_4_push.log`。它与 Phase 3 的 SSH port 22
+  timeout 是不同的实际失败，不互相代写。
+
+交付原发现方终审后，三路 raw 冻结并机械重建 aggregate；terminal manifest
+对全部候选交付文件重算 SHA-256，final verify 与 evidence cached forbidden
+audit 均为 0，最后由本地 evidence commit 收口。`checkpoint/phase_4` 继续
+指向 source commit，不因证据尾部移动。
