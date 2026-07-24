@@ -1,0 +1,3 @@
+docs/test_logs/phase_2_resident_final2/cases/w_pure.c:1:12: note: C99 inline fallback is inactive because GNU89 inline semantics apply to inline function 'f'
+    1 | inline int f(void) { return 7; } int g(void) { return f(); }
+      |            ^

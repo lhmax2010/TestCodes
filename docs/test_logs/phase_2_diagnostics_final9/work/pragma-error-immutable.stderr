@@ -1,0 +1,4 @@
+docs/test_logs/phase_2_diagnostics_final9/work/pragma-error-immutable.c:3:12: warning: C99 inline function 'f' references immutable internal state; fallback COMDAT selection has a transitive state-binding risk [-Wc99-inline-static]
+    3 | inline int f(void) { return state; }
+      |            ^
+1 warning generated.

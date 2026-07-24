@@ -1,0 +1,2 @@
+COMMAND=git -C llvm diff --check
+LLVM_DIFF_CHECK_EXIT=0

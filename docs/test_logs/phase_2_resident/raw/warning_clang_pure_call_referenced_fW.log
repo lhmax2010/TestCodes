@@ -1,0 +1,4 @@
+docs/test_logs/phase_2_resident/cases/warning_pure_call_referenced.c:2:12: warning: C99 inline function 'f' emitted a renamed fallback external definition [-Wc99-inline-fallback]
+    2 | inline int f(void) { return 7; }
+      |            ^
+1 warning generated.

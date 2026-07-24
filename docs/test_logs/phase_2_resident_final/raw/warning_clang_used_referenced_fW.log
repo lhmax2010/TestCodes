@@ -1,0 +1,4 @@
+docs/test_logs/phase_2_resident_final/cases/warning_used_referenced.c:2:34: warning: not emitting C99 inline fallback for 'f' (excluded: used) [-Wc99-inline-fallback]
+    2 | __attribute__((used)) inline int f(void) { return 7; }
+      |                                  ^
+1 warning generated.

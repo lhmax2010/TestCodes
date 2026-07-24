@@ -1,0 +1,2 @@
+COMMAND=generate Phase 2 manifest from all non-ignored Phase 2 delivery files
+MANIFEST_GENERATION_EXIT=0

@@ -1,0 +1,2406 @@
++ total=0
++ passed=0
++ failed=0
++ last_stdout=
++ last_stderr=
++ last_rc=0
++ printf '%s\n' 'inline int f(void) { static int state; return ++state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'inline int f(void) {' '  static _Thread_local int state;' '  return ++state;' '}' 'int caller(void) { return f(); }'
++ printf '%s\n' 'inline int f(void) { static const int state = 7; return state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'static int state;' 'inline int f(void) { return ++state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'static const int state = 7;' 'inline int f(void) { return state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'static int helper(void) { return 7; }' 'inline int f(void) { return helper(); }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'inline int f(void) { return "state"[0]; }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'extern int state;' 'inline int f(void) { return state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'static int mutable_state;' 'static const int immutable_state = 7;' 'inline int f(void) {' '  static int local_state;' '  return ++local_state + ++mutable_state + immutable_state;' '}' 'int caller(void) { return f(); }'
++ printf '%s\n' 'inline int f(void) { static int state; return ++state; }' 'extern int f(void);' 'int caller(void) { return f(); }'
++ printf '%s\n' 'extern int f(void);' 'inline int f(void) { static int state; return ++state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'inline __attribute__((weak)) int f(void) {' '  static int state;' '  return ++state;' '}' 'int caller(void) { return f(); }'
++ printf '%s\n' 'inline int f(void) { static int state; return ++state; }' 'int (*address)(void) = f;' 'int caller(void) { return f(); }'
++ printf '%s\n' 'inline __attribute__((used)) int f(void) {' '  static int state;' '  return ++state;' '}' 'int (*address)(void) = f;'
++ printf '%s\n' 'inline int f(void) { static int state; return ++state; }'
++ printf '%s\n' 'static inline int f(void) { static int state; return ++state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'extern inline int f(void) { static int state; return ++state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'extern __inline __attribute__((__gnu_inline__)) int f(void) {' '  static int state;' '  return ++state;' '}' 'int caller(void) { return f(); }'
++ printf '%s\n' 'inline int f(void) { static int state; return ++state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'extern int state;' 'inline int f(void) { extern int state; return state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'extern _Thread_local int state;' 'inline int f(void) { extern _Thread_local int state; return state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'static int state;' 'inline int f(void) { extern int state; return ++state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' 'typedef const int const_int;' 'inline int f(void) {' '  static const int values[] = {1, 2, 3};' '  static const_int scalar = 4;' '  return values[0] + scalar;' '}' 'int caller(void) { return f(); }'
++ printf '%s\n' 'static const int first_state = 1;' 'static const int second_state = 2;' 'inline int first(void) { return first_state; }' 'inline int second(void) { return second_state; }' 'int caller(void) { return first() + second(); }'
++ printf '%s\n' 'inline int f(void) { static int state; return ++state; }'
++ printf '%s\n' 'int caller(void) { return f(); }'
++ printf '%s\n' '#include "pch.h"'
++ printf '%s\n' 'inline int f(void) { static int state; return ++state; }'
++ printf '%s\n' 'int caller() { return f(); }'
++ printf '%s\n' '#pragma clang diagnostic ignored "-Wc99-inline-static"' 'inline int f(void) { static int state; return ++state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' '#pragma clang diagnostic error "-Wc99-inline-static"' 'inline int f(void) { static int state; return ++state; }' 'int caller(void) { return f(); }'
++ printf '%s\n' '#pragma clang diagnostic error "-Wc99-inline-static"' 'static const int state = 7;' 'inline int f(void) { return state; }' 'int caller(void) { return f(); }'
++ common=(-std=c11 -Wno-static-local-in-inline -fsyntax-only)
++ run_command default-off 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ local name=default-off
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/default-off.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/default-off.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/default-off.stdout docs/test_logs/phase_2_diagnostics_final4/work/default-off.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS default-off.rc rc=0
++ local status=PASS
++ local name=default-off.rc
++ local detail=rc=0
++ total=1
++ [[ PASS == PASS ]]
++ passed=1
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS default-off.rc rc=0
++ assert_count default-off.diag 0 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/default-off.stderr
++ local name=default-off.diag
++ local expected=0
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/default-off.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/default-off.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS default-off.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=default-off.diag
++ local 'detail=count=0 pattern=\[-Wc99-inline-static\]'
++ total=2
++ [[ PASS == PASS ]]
++ passed=2
++ detail='count=0 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS default-off.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ run_command mutable-local 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ local name=mutable-local
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.stdout docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS mutable-local.rc rc=0
++ local status=PASS
++ local name=mutable-local.rc
++ local detail=rc=0
++ total=3
++ [[ PASS == PASS ]]
++ passed=3
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS mutable-local.rc rc=0
++ assert_count mutable-local.diag 1 'mutable static or internal state' docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.stderr
++ local name=mutable-local.diag
++ local expected=1
++ local 'pattern=mutable static or internal state'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.stderr
++ local actual
+++ rg -c -- 'mutable static or internal state' docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS mutable-local.diag 'count=1 pattern=mutable static or internal state'
++ local status=PASS
++ local name=mutable-local.diag
++ local 'detail=count=1 pattern=mutable static or internal state'
++ total=4
++ [[ PASS == PASS ]]
++ passed=4
++ detail='count=1 pattern=mutable static or internal state'
++ printf '%s,%s,%s\n' PASS mutable-local.diag 'count=1 pattern=mutable static or internal state'
++ run_command thread-local 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/thread-local.c
++ local name=thread-local
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/thread-local.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/thread-local.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/thread-local.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/thread-local.stdout docs/test_logs/phase_2_diagnostics_final4/work/thread-local.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/thread-local.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS thread-local.rc rc=0
++ local status=PASS
++ local name=thread-local.rc
++ local detail=rc=0
++ total=5
++ [[ PASS == PASS ]]
++ passed=5
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS thread-local.rc rc=0
++ assert_count thread-local.diag 1 'mutable static or internal state' docs/test_logs/phase_2_diagnostics_final4/work/thread-local.stderr
++ local name=thread-local.diag
++ local expected=1
++ local 'pattern=mutable static or internal state'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/thread-local.stderr
++ local actual
+++ rg -c -- 'mutable static or internal state' docs/test_logs/phase_2_diagnostics_final4/work/thread-local.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS thread-local.diag 'count=1 pattern=mutable static or internal state'
++ local status=PASS
++ local name=thread-local.diag
++ local 'detail=count=1 pattern=mutable static or internal state'
++ total=6
++ [[ PASS == PASS ]]
++ passed=6
++ detail='count=1 pattern=mutable static or internal state'
++ printf '%s,%s,%s\n' PASS thread-local.diag 'count=1 pattern=mutable static or internal state'
++ run_command const-local 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-local.c
++ local name=const-local
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/const-local.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/const-local.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-local.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/const-local.stdout docs/test_logs/phase_2_diagnostics_final4/work/const-local.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-local.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS const-local.rc rc=0
++ local status=PASS
++ local name=const-local.rc
++ local detail=rc=0
++ total=7
++ [[ PASS == PASS ]]
++ passed=7
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS const-local.rc rc=0
++ assert_count const-local.diag 0 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/const-local.stderr
++ local name=const-local.diag
++ local expected=0
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/const-local.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/const-local.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS const-local.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=const-local.diag
++ local 'detail=count=0 pattern=\[-Wc99-inline-static\]'
++ total=8
++ [[ PASS == PASS ]]
++ passed=8
++ detail='count=0 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS const-local.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ run_command mutable-internal 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/mutable-internal.c
++ local name=mutable-internal
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/mutable-internal.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/mutable-internal.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/mutable-internal.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/mutable-internal.stdout docs/test_logs/phase_2_diagnostics_final4/work/mutable-internal.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/mutable-internal.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS mutable-internal.rc rc=0
++ local status=PASS
++ local name=mutable-internal.rc
++ local detail=rc=0
++ total=9
++ [[ PASS == PASS ]]
++ passed=9
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS mutable-internal.rc rc=0
++ assert_count mutable-internal.diag 1 'mutable static or internal state' docs/test_logs/phase_2_diagnostics_final4/work/mutable-internal.stderr
++ local name=mutable-internal.diag
++ local expected=1
++ local 'pattern=mutable static or internal state'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/mutable-internal.stderr
++ local actual
+++ rg -c -- 'mutable static or internal state' docs/test_logs/phase_2_diagnostics_final4/work/mutable-internal.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS mutable-internal.diag 'count=1 pattern=mutable static or internal state'
++ local status=PASS
++ local name=mutable-internal.diag
++ local 'detail=count=1 pattern=mutable static or internal state'
++ total=10
++ [[ PASS == PASS ]]
++ passed=10
++ detail='count=1 pattern=mutable static or internal state'
++ printf '%s,%s,%s\n' PASS mutable-internal.diag 'count=1 pattern=mutable static or internal state'
++ run_command const-internal 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-internal.c
++ local name=const-internal
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/const-internal.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/const-internal.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-internal.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/const-internal.stdout docs/test_logs/phase_2_diagnostics_final4/work/const-internal.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-internal.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS const-internal.rc rc=0
++ local status=PASS
++ local name=const-internal.rc
++ local detail=rc=0
++ total=11
++ [[ PASS == PASS ]]
++ passed=11
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS const-internal.rc rc=0
++ assert_count const-internal.diag 1 'transitive state-binding risk' docs/test_logs/phase_2_diagnostics_final4/work/const-internal.stderr
++ local name=const-internal.diag
++ local expected=1
++ local 'pattern=transitive state-binding risk'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/const-internal.stderr
++ local actual
+++ rg -c -- 'transitive state-binding risk' docs/test_logs/phase_2_diagnostics_final4/work/const-internal.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS const-internal.diag 'count=1 pattern=transitive state-binding risk'
++ local status=PASS
++ local name=const-internal.diag
++ local 'detail=count=1 pattern=transitive state-binding risk'
++ total=12
++ [[ PASS == PASS ]]
++ passed=12
++ detail='count=1 pattern=transitive state-binding risk'
++ printf '%s,%s,%s\n' PASS const-internal.diag 'count=1 pattern=transitive state-binding risk'
++ run_command function-internal 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/function-internal.c
++ local name=function-internal
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/function-internal.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/function-internal.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/function-internal.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/function-internal.stdout docs/test_logs/phase_2_diagnostics_final4/work/function-internal.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/function-internal.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS function-internal.rc rc=0
++ local status=PASS
++ local name=function-internal.rc
++ local detail=rc=0
++ total=13
++ [[ PASS == PASS ]]
++ passed=13
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS function-internal.rc rc=0
++ assert_count function-internal.diag 1 'transitive state-binding risk' docs/test_logs/phase_2_diagnostics_final4/work/function-internal.stderr
++ local name=function-internal.diag
++ local expected=1
++ local 'pattern=transitive state-binding risk'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/function-internal.stderr
++ local actual
+++ rg -c -- 'transitive state-binding risk' docs/test_logs/phase_2_diagnostics_final4/work/function-internal.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS function-internal.diag 'count=1 pattern=transitive state-binding risk'
++ local status=PASS
++ local name=function-internal.diag
++ local 'detail=count=1 pattern=transitive state-binding risk'
++ total=14
++ [[ PASS == PASS ]]
++ passed=14
++ detail='count=1 pattern=transitive state-binding risk'
++ printf '%s,%s,%s\n' PASS function-internal.diag 'count=1 pattern=transitive state-binding risk'
++ run_command string-literal 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/string-literal.c
++ local name=string-literal
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/string-literal.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/string-literal.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/string-literal.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/string-literal.stdout docs/test_logs/phase_2_diagnostics_final4/work/string-literal.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/string-literal.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS string-literal.rc rc=0
++ local status=PASS
++ local name=string-literal.rc
++ local detail=rc=0
++ total=15
++ [[ PASS == PASS ]]
++ passed=15
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS string-literal.rc rc=0
++ assert_count string-literal.diag 1 'transitive state-binding risk' docs/test_logs/phase_2_diagnostics_final4/work/string-literal.stderr
++ local name=string-literal.diag
++ local expected=1
++ local 'pattern=transitive state-binding risk'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/string-literal.stderr
++ local actual
+++ rg -c -- 'transitive state-binding risk' docs/test_logs/phase_2_diagnostics_final4/work/string-literal.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS string-literal.diag 'count=1 pattern=transitive state-binding risk'
++ local status=PASS
++ local name=string-literal.diag
++ local 'detail=count=1 pattern=transitive state-binding risk'
++ total=16
++ [[ PASS == PASS ]]
++ passed=16
++ detail='count=1 pattern=transitive state-binding risk'
++ printf '%s,%s,%s\n' PASS string-literal.diag 'count=1 pattern=transitive state-binding risk'
++ run_command external-state 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/external-state.c
++ local name=external-state
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/external-state.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/external-state.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/external-state.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/external-state.stdout docs/test_logs/phase_2_diagnostics_final4/work/external-state.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/external-state.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS external-state.rc rc=0
++ local status=PASS
++ local name=external-state.rc
++ local detail=rc=0
++ total=17
++ [[ PASS == PASS ]]
++ passed=17
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS external-state.rc rc=0
++ assert_count external-state.diag 0 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/external-state.stderr
++ local name=external-state.diag
++ local expected=0
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/external-state.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/external-state.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS external-state.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=external-state.diag
++ local 'detail=count=0 pattern=\[-Wc99-inline-static\]'
++ total=18
++ [[ PASS == PASS ]]
++ passed=18
++ detail='count=0 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS external-state.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ run_command both-state 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/both-state.c
++ local name=both-state
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/both-state.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/both-state.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/both-state.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/both-state.stdout docs/test_logs/phase_2_diagnostics_final4/work/both-state.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/both-state.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS both-state.rc rc=0
++ local status=PASS
++ local name=both-state.rc
++ local detail=rc=0
++ total=19
++ [[ PASS == PASS ]]
++ passed=19
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS both-state.rc rc=0
++ assert_count both-state.diag 2 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/both-state.stderr
++ local name=both-state.diag
++ local expected=2
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/both-state.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/both-state.stderr
++ actual=2
++ actual=2
++ [[ 2 -eq 2 ]]
++ record_result PASS both-state.diag 'count=2 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=both-state.diag
++ local 'detail=count=2 pattern=\[-Wc99-inline-static\]'
++ total=20
++ [[ PASS == PASS ]]
++ passed=20
++ detail='count=2 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS both-state.diag 'count=2 pattern=\[-Wc99-inline-static\]'
++ run_command late-extern 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/late-extern.c
++ local name=late-extern
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/late-extern.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/late-extern.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/late-extern.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/late-extern.stdout docs/test_logs/phase_2_diagnostics_final4/work/late-extern.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/late-extern.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS late-extern.rc rc=0
++ local status=PASS
++ local name=late-extern.rc
++ local detail=rc=0
++ total=21
++ [[ PASS == PASS ]]
++ passed=21
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS late-extern.rc rc=0
++ assert_count late-extern.diag 0 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/late-extern.stderr
++ local name=late-extern.diag
++ local expected=0
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/late-extern.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/late-extern.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS late-extern.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=late-extern.diag
++ local 'detail=count=0 pattern=\[-Wc99-inline-static\]'
++ total=22
++ [[ PASS == PASS ]]
++ passed=22
++ detail='count=0 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS late-extern.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ run_command early-extern 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/early-extern.c
++ local name=early-extern
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/early-extern.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/early-extern.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/early-extern.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/early-extern.stdout docs/test_logs/phase_2_diagnostics_final4/work/early-extern.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/early-extern.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS early-extern.rc rc=0
++ local status=PASS
++ local name=early-extern.rc
++ local detail=rc=0
++ total=23
++ [[ PASS == PASS ]]
++ passed=23
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS early-extern.rc rc=0
++ assert_count early-extern.diag 0 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/early-extern.stderr
++ local name=early-extern.diag
++ local expected=0
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/early-extern.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/early-extern.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS early-extern.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=early-extern.diag
++ local 'detail=count=0 pattern=\[-Wc99-inline-static\]'
++ total=24
++ [[ PASS == PASS ]]
++ passed=24
++ detail='count=0 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS early-extern.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ run_command r8-weak 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/r8-weak.c
++ local name=r8-weak
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/r8-weak.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/r8-weak.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/r8-weak.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/r8-weak.stdout docs/test_logs/phase_2_diagnostics_final4/work/r8-weak.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/r8-weak.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS r8-weak.rc rc=0
++ local status=PASS
++ local name=r8-weak.rc
++ local detail=rc=0
++ total=25
++ [[ PASS == PASS ]]
++ passed=25
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS r8-weak.rc rc=0
++ assert_count r8-weak.diag 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/r8-weak.stderr
++ local name=r8-weak.diag
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/r8-weak.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/r8-weak.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS r8-weak.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=r8-weak.diag
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=26
++ [[ PASS == PASS ]]
++ passed=26
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS r8-weak.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ run_command r9-address 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/r9-address.c
++ local name=r9-address
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/r9-address.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/r9-address.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/r9-address.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/r9-address.stdout docs/test_logs/phase_2_diagnostics_final4/work/r9-address.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/r9-address.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS r9-address.rc rc=0
++ local status=PASS
++ local name=r9-address.rc
++ local detail=rc=0
++ total=27
++ [[ PASS == PASS ]]
++ passed=27
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS r9-address.rc rc=0
++ assert_count r9-address.diag 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/r9-address.stderr
++ local name=r9-address.diag
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/r9-address.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/r9-address.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS r9-address.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=r9-address.diag
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=28
++ [[ PASS == PASS ]]
++ passed=28
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS r9-address.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ run_command r8-r9 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/r8-r9.c
++ local name=r8-r9
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/r8-r9.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/r8-r9.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/r8-r9.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/r8-r9.stdout docs/test_logs/phase_2_diagnostics_final4/work/r8-r9.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/r8-r9.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS r8-r9.rc rc=0
++ local status=PASS
++ local name=r8-r9.rc
++ local detail=rc=0
++ total=29
++ [[ PASS == PASS ]]
++ passed=29
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS r8-r9.rc rc=0
++ assert_count r8-r9.diag 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/r8-r9.stderr
++ local name=r8-r9.diag
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/r8-r9.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/r8-r9.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS r8-r9.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=r8-r9.diag
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=30
++ [[ PASS == PASS ]]
++ passed=30
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS r8-r9.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ run_command unreferenced 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/unreferenced.c
++ local name=unreferenced
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/unreferenced.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/unreferenced.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/unreferenced.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/unreferenced.stdout docs/test_logs/phase_2_diagnostics_final4/work/unreferenced.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/unreferenced.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS unreferenced.rc rc=0
++ local status=PASS
++ local name=unreferenced.rc
++ local detail=rc=0
++ total=31
++ [[ PASS == PASS ]]
++ passed=31
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS unreferenced.rc rc=0
++ assert_count unreferenced.diag 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/unreferenced.stderr
++ local name=unreferenced.diag
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/unreferenced.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/unreferenced.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS unreferenced.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=unreferenced.diag
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=32
++ [[ PASS == PASS ]]
++ passed=32
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS unreferenced.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ run_command static-inline 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/static-inline.c
++ local name=static-inline
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/static-inline.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/static-inline.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/static-inline.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/static-inline.stdout docs/test_logs/phase_2_diagnostics_final4/work/static-inline.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/static-inline.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS static-inline.rc rc=0
++ local status=PASS
++ local name=static-inline.rc
++ local detail=rc=0
++ total=33
++ [[ PASS == PASS ]]
++ passed=33
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS static-inline.rc rc=0
++ assert_count static-inline.diag 0 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/static-inline.stderr
++ local name=static-inline.diag
++ local expected=0
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/static-inline.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/static-inline.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS static-inline.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=static-inline.diag
++ local 'detail=count=0 pattern=\[-Wc99-inline-static\]'
++ total=34
++ [[ PASS == PASS ]]
++ passed=34
++ detail='count=0 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS static-inline.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ run_command extern-inline 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/extern-inline.c
++ local name=extern-inline
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/extern-inline.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/extern-inline.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/extern-inline.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/extern-inline.stdout docs/test_logs/phase_2_diagnostics_final4/work/extern-inline.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/extern-inline.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS extern-inline.rc rc=0
++ local status=PASS
++ local name=extern-inline.rc
++ local detail=rc=0
++ total=35
++ [[ PASS == PASS ]]
++ passed=35
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS extern-inline.rc rc=0
++ assert_count extern-inline.diag 0 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/extern-inline.stderr
++ local name=extern-inline.diag
++ local expected=0
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/extern-inline.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/extern-inline.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS extern-inline.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=extern-inline.diag
++ local 'detail=count=0 pattern=\[-Wc99-inline-static\]'
++ total=36
++ [[ PASS == PASS ]]
++ passed=36
++ detail='count=0 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS extern-inline.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ run_command gnu89 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=gnu89 -Wno-static-local-in-inline -Wc99-inline-static -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ local name=gnu89
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/gnu89.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/gnu89.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=gnu89 -Wno-static-local-in-inline -Wc99-inline-static -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/gnu89.stdout docs/test_logs/phase_2_diagnostics_final4/work/gnu89.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=gnu89 -Wno-static-local-in-inline -Wc99-inline-static -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS gnu89.rc rc=0
++ local status=PASS
++ local name=gnu89.rc
++ local detail=rc=0
++ total=37
++ [[ PASS == PASS ]]
++ passed=37
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS gnu89.rc rc=0
++ assert_count gnu89.diag 0 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/gnu89.stderr
++ local name=gnu89.diag
++ local expected=0
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/gnu89.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/gnu89.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS gnu89.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=gnu89.diag
++ local 'detail=count=0 pattern=\[-Wc99-inline-static\]'
++ total=38
++ [[ PASS == PASS ]]
++ passed=38
++ detail='count=0 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS gnu89.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ run_command gnu-attr 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/gnu-attr.c
++ local name=gnu-attr
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/gnu-attr.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/gnu-attr.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/gnu-attr.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/gnu-attr.stdout docs/test_logs/phase_2_diagnostics_final4/work/gnu-attr.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/gnu-attr.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS gnu-attr.rc rc=0
++ local status=PASS
++ local name=gnu-attr.rc
++ local detail=rc=0
++ total=39
++ [[ PASS == PASS ]]
++ passed=39
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS gnu-attr.rc rc=0
++ assert_count gnu-attr.diag 0 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/gnu-attr.stderr
++ local name=gnu-attr.diag
++ local expected=0
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/gnu-attr.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/gnu-attr.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS gnu-attr.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=gnu-attr.diag
++ local 'detail=count=0 pattern=\[-Wc99-inline-static\]'
++ total=40
++ [[ PASS == PASS ]]
++ passed=40
++ detail='count=0 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS gnu-attr.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ run_command cxx 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -Wc99-inline-static -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/cxx.cpp
++ local name=cxx
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/cxx.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/cxx.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -Wc99-inline-static -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/cxx.cpp
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/cxx.stdout docs/test_logs/phase_2_diagnostics_final4/work/cxx.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -Wc99-inline-static -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/cxx.cpp
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS cxx.rc rc=0
++ local status=PASS
++ local name=cxx.rc
++ local detail=rc=0
++ total=41
++ [[ PASS == PASS ]]
++ passed=41
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS cxx.rc rc=0
++ assert_count cxx.diag 0 'c99-inline-static|unknown-warning-option' docs/test_logs/phase_2_diagnostics_final4/work/cxx.stderr
++ local name=cxx.diag
++ local expected=0
++ local 'pattern=c99-inline-static|unknown-warning-option'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/cxx.stderr
++ local actual
+++ rg -c -- 'c99-inline-static|unknown-warning-option' docs/test_logs/phase_2_diagnostics_final4/work/cxx.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS cxx.diag 'count=0 pattern=c99-inline-static|unknown-warning-option'
++ local status=PASS
++ local name=cxx.diag
++ local 'detail=count=0 pattern=c99-inline-static|unknown-warning-option'
++ total=42
++ [[ PASS == PASS ]]
++ passed=42
++ detail='count=0 pattern=c99-inline-static|unknown-warning-option'
++ printf '%s,%s,%s\n' PASS cxx.diag 'count=0 pattern=c99-inline-static|unknown-warning-option'
++ run_command cxx-all-options 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/cxx.cpp
++ local name=cxx-all-options
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/cxx-all-options.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/cxx-all-options.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/cxx.cpp
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/cxx-all-options.stdout docs/test_logs/phase_2_diagnostics_final4/work/cxx-all-options.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/cxx.cpp
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS cxx-all-options.rc rc=0
++ local status=PASS
++ local name=cxx-all-options.rc
++ local detail=rc=0
++ total=43
++ [[ PASS == PASS ]]
++ passed=43
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS cxx-all-options.rc rc=0
++ assert_count cxx-all-options.diag 0 'c99-inline|unknown-warning-option|argument unused' docs/test_logs/phase_2_diagnostics_final4/work/cxx-all-options.stderr
++ local name=cxx-all-options.diag
++ local expected=0
++ local 'pattern=c99-inline|unknown-warning-option|argument unused'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/cxx-all-options.stderr
++ local actual
+++ rg -c -- 'c99-inline|unknown-warning-option|argument unused' docs/test_logs/phase_2_diagnostics_final4/work/cxx-all-options.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS cxx-all-options.diag 'count=0 pattern=c99-inline|unknown-warning-option|argument unused'
++ local status=PASS
++ local name=cxx-all-options.diag
++ local 'detail=count=0 pattern=c99-inline|unknown-warning-option|argument unused'
++ total=44
++ [[ PASS == PASS ]]
++ passed=44
++ detail='count=0 pattern=c99-inline|unknown-warning-option|argument unused'
++ printf '%s,%s,%s\n' PASS cxx-all-options.diag 'count=0 pattern=c99-inline|unknown-warning-option|argument unused'
++ run_command block-extern 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/block-extern.c
++ local name=block-extern
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/block-extern.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/block-extern.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/block-extern.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/block-extern.stdout docs/test_logs/phase_2_diagnostics_final4/work/block-extern.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/block-extern.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS block-extern.rc rc=0
++ local status=PASS
++ local name=block-extern.rc
++ local detail=rc=0
++ total=45
++ [[ PASS == PASS ]]
++ passed=45
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS block-extern.rc rc=0
++ assert_count block-extern.diag 0 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/block-extern.stderr
++ local name=block-extern.diag
++ local expected=0
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/block-extern.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/block-extern.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS block-extern.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=block-extern.diag
++ local 'detail=count=0 pattern=\[-Wc99-inline-static\]'
++ total=46
++ [[ PASS == PASS ]]
++ passed=46
++ detail='count=0 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS block-extern.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ run_command block-extern-thread 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/block-extern-thread.c
++ local name=block-extern-thread
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/block-extern-thread.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/block-extern-thread.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/block-extern-thread.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/block-extern-thread.stdout docs/test_logs/phase_2_diagnostics_final4/work/block-extern-thread.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/block-extern-thread.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS block-extern-thread.rc rc=0
++ local status=PASS
++ local name=block-extern-thread.rc
++ local detail=rc=0
++ total=47
++ [[ PASS == PASS ]]
++ passed=47
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS block-extern-thread.rc rc=0
++ assert_count block-extern-thread.diag 0 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/block-extern-thread.stderr
++ local name=block-extern-thread.diag
++ local expected=0
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/block-extern-thread.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/block-extern-thread.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS block-extern-thread.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=block-extern-thread.diag
++ local 'detail=count=0 pattern=\[-Wc99-inline-static\]'
++ total=48
++ [[ PASS == PASS ]]
++ passed=48
++ detail='count=0 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS block-extern-thread.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ run_command block-redecl-internal 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/block-redecl-internal.c
++ local name=block-redecl-internal
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/block-redecl-internal.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/block-redecl-internal.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/block-redecl-internal.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/block-redecl-internal.stdout docs/test_logs/phase_2_diagnostics_final4/work/block-redecl-internal.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/block-redecl-internal.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS block-redecl-internal.rc rc=0
++ local status=PASS
++ local name=block-redecl-internal.rc
++ local detail=rc=0
++ total=49
++ [[ PASS == PASS ]]
++ passed=49
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS block-redecl-internal.rc rc=0
++ assert_count block-redecl-internal.diag 1 'mutable static or internal state' docs/test_logs/phase_2_diagnostics_final4/work/block-redecl-internal.stderr
++ local name=block-redecl-internal.diag
++ local expected=1
++ local 'pattern=mutable static or internal state'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/block-redecl-internal.stderr
++ local actual
+++ rg -c -- 'mutable static or internal state' docs/test_logs/phase_2_diagnostics_final4/work/block-redecl-internal.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS block-redecl-internal.diag 'count=1 pattern=mutable static or internal state'
++ local status=PASS
++ local name=block-redecl-internal.diag
++ local 'detail=count=1 pattern=mutable static or internal state'
++ total=50
++ [[ PASS == PASS ]]
++ passed=50
++ detail='count=1 pattern=mutable static or internal state'
++ printf '%s,%s,%s\n' PASS block-redecl-internal.diag 'count=1 pattern=mutable static or internal state'
++ run_command local-immutable-forms 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/local-immutable-forms.c
++ local name=local-immutable-forms
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/local-immutable-forms.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/local-immutable-forms.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/local-immutable-forms.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/local-immutable-forms.stdout docs/test_logs/phase_2_diagnostics_final4/work/local-immutable-forms.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/local-immutable-forms.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS local-immutable-forms.rc rc=0
++ local status=PASS
++ local name=local-immutable-forms.rc
++ local detail=rc=0
++ total=51
++ [[ PASS == PASS ]]
++ passed=51
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS local-immutable-forms.rc rc=0
++ assert_count local-immutable-forms.diag 0 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/local-immutable-forms.stderr
++ local name=local-immutable-forms.diag
++ local expected=0
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/local-immutable-forms.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/local-immutable-forms.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS local-immutable-forms.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=local-immutable-forms.diag
++ local 'detail=count=0 pattern=\[-Wc99-inline-static\]'
++ total=52
++ [[ PASS == PASS ]]
++ passed=52
++ detail='count=0 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS local-immutable-forms.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ run_command multiple-functions 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/multiple-functions.c
++ local name=multiple-functions
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/multiple-functions.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/multiple-functions.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/multiple-functions.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/multiple-functions.stdout docs/test_logs/phase_2_diagnostics_final4/work/multiple-functions.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/multiple-functions.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS multiple-functions.rc rc=0
++ local status=PASS
++ local name=multiple-functions.rc
++ local detail=rc=0
++ total=53
++ [[ PASS == PASS ]]
++ passed=53
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS multiple-functions.rc rc=0
++ assert_count multiple-functions.diag 2 'transitive state-binding risk' docs/test_logs/phase_2_diagnostics_final4/work/multiple-functions.stderr
++ local name=multiple-functions.diag
++ local expected=2
++ local 'pattern=transitive state-binding risk'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/multiple-functions.stderr
++ local actual
+++ rg -c -- 'transitive state-binding risk' docs/test_logs/phase_2_diagnostics_final4/work/multiple-functions.stderr
++ actual=2
++ actual=2
++ [[ 2 -eq 2 ]]
++ record_result PASS multiple-functions.diag 'count=2 pattern=transitive state-binding risk'
++ local status=PASS
++ local name=multiple-functions.diag
++ local 'detail=count=2 pattern=transitive state-binding risk'
++ total=54
++ [[ PASS == PASS ]]
++ passed=54
++ detail='count=2 pattern=transitive state-binding risk'
++ printf '%s,%s,%s\n' PASS multiple-functions.diag 'count=2 pattern=transitive state-binding risk'
++ run_command c23 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c23 -Wno-static-local-in-inline -Wc99-inline-static -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ local name=c23
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/c23.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/c23.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c23 -Wno-static-local-in-inline -Wc99-inline-static -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/c23.stdout docs/test_logs/phase_2_diagnostics_final4/work/c23.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c23 -Wno-static-local-in-inline -Wc99-inline-static -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS c23.rc rc=0
++ local status=PASS
++ local name=c23.rc
++ local detail=rc=0
++ total=55
++ [[ PASS == PASS ]]
++ passed=55
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS c23.rc rc=0
++ assert_count c23.diag 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/c23.stderr
++ local name=c23.diag
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/c23.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/c23.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS c23.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=c23.diag
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=56
++ [[ PASS == PASS ]]
++ passed=56
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS c23.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ run_command o0 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -O0 -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ local name=o0
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/o0.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/o0.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -O0 -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/o0.stdout docs/test_logs/phase_2_diagnostics_final4/work/o0.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -O0 -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS o0.rc rc=0
++ local status=PASS
++ local name=o0.rc
++ local detail=rc=0
++ total=57
++ [[ PASS == PASS ]]
++ passed=57
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS o0.rc rc=0
++ assert_count o0.diag 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/o0.stderr
++ local name=o0.diag
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/o0.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/o0.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS o0.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=o0.diag
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=58
++ [[ PASS == PASS ]]
++ passed=58
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS o0.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ rm -f docs/test_logs/phase_2_diagnostics_final4/work/werror.o
++ run_command werror 1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -Werror=c99-inline-static -c docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c -o docs/test_logs/phase_2_diagnostics_final4/work/werror.o
++ local name=werror
++ local expected_rc=1
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/werror.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/werror.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -Werror=c99-inline-static -c docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c -o docs/test_logs/phase_2_diagnostics_final4/work/werror.o
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/werror.stdout docs/test_logs/phase_2_diagnostics_final4/work/werror.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -Werror=c99-inline-static -c docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c -o docs/test_logs/phase_2_diagnostics_final4/work/werror.o
++ last_rc=1
++ set -e
++ [[ 1 -eq 1 ]]
++ record_result PASS werror.rc rc=1
++ local status=PASS
++ local name=werror.rc
++ local detail=rc=1
++ total=59
++ [[ PASS == PASS ]]
++ passed=59
++ detail=rc=1
++ printf '%s,%s,%s\n' PASS werror.rc rc=1
++ assert_count werror.diag 1 '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/werror.stderr
++ local name=werror.diag
++ local expected=1
++ local 'pattern=\[-Werror,-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/werror.stderr
++ local actual
+++ rg -c -- '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/werror.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS werror.diag 'count=1 pattern=\[-Werror,-Wc99-inline-static\]'
++ local status=PASS
++ local name=werror.diag
++ local 'detail=count=1 pattern=\[-Werror,-Wc99-inline-static\]'
++ total=60
++ [[ PASS == PASS ]]
++ passed=60
++ detail='count=1 pattern=\[-Werror;-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS werror.diag 'count=1 pattern=\[-Werror;-Wc99-inline-static\]'
++ assert_absent werror.no-object docs/test_logs/phase_2_diagnostics_final4/work/werror.o
++ local name=werror.no-object
++ local path=docs/test_logs/phase_2_diagnostics_final4/work/werror.o
++ [[ ! -e docs/test_logs/phase_2_diagnostics_final4/work/werror.o ]]
++ record_result PASS werror.no-object absent=docs/test_logs/phase_2_diagnostics_final4/work/werror.o
++ local status=PASS
++ local name=werror.no-object
++ local detail=absent=docs/test_logs/phase_2_diagnostics_final4/work/werror.o
++ total=61
++ [[ PASS == PASS ]]
++ passed=61
++ detail=absent=docs/test_logs/phase_2_diagnostics_final4/work/werror.o
++ printf '%s,%s,%s\n' PASS werror.no-object absent=docs/test_logs/phase_2_diagnostics_final4/work/werror.o
++ rm -f docs/test_logs/phase_2_diagnostics_final4/work/noerror.o
++ run_command noerror 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -Werror=c99-inline-static -Wno-error=c99-inline-static -c docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c -o docs/test_logs/phase_2_diagnostics_final4/work/noerror.o
++ local name=noerror
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/noerror.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/noerror.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -Werror=c99-inline-static -Wno-error=c99-inline-static -c docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c -o docs/test_logs/phase_2_diagnostics_final4/work/noerror.o
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/noerror.stdout docs/test_logs/phase_2_diagnostics_final4/work/noerror.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -Werror=c99-inline-static -Wno-error=c99-inline-static -c docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c -o docs/test_logs/phase_2_diagnostics_final4/work/noerror.o
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS noerror.rc rc=0
++ local status=PASS
++ local name=noerror.rc
++ local detail=rc=0
++ total=62
++ [[ PASS == PASS ]]
++ passed=62
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS noerror.rc rc=0
++ assert_count noerror.diag 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/noerror.stderr
++ local name=noerror.diag
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/noerror.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/noerror.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS noerror.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=noerror.diag
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=63
++ [[ PASS == PASS ]]
++ passed=63
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS noerror.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ assert_exists noerror.object docs/test_logs/phase_2_diagnostics_final4/work/noerror.o
++ local name=noerror.object
++ local path=docs/test_logs/phase_2_diagnostics_final4/work/noerror.o
++ [[ -e docs/test_logs/phase_2_diagnostics_final4/work/noerror.o ]]
++ record_result PASS noerror.object exists=docs/test_logs/phase_2_diagnostics_final4/work/noerror.o
++ local status=PASS
++ local name=noerror.object
++ local detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/noerror.o
++ total=64
++ [[ PASS == PASS ]]
++ passed=64
++ detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/noerror.o
++ printf '%s,%s,%s\n' PASS noerror.object exists=docs/test_logs/phase_2_diagnostics_final4/work/noerror.o
++ for immutable_case in const-internal function-internal string-literal
++ run_command immutable-werror-const-internal 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror=c99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-internal.c
++ local name=immutable-werror-const-internal
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-const-internal.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-const-internal.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror=c99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-internal.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-const-internal.stdout docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-const-internal.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror=c99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-internal.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS immutable-werror-const-internal.rc rc=0
++ local status=PASS
++ local name=immutable-werror-const-internal.rc
++ local detail=rc=0
++ total=65
++ [[ PASS == PASS ]]
++ passed=65
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS immutable-werror-const-internal.rc rc=0
++ assert_count immutable-werror-const-internal.warning 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-const-internal.stderr
++ local name=immutable-werror-const-internal.warning
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-const-internal.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-const-internal.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS immutable-werror-const-internal.warning 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=immutable-werror-const-internal.warning
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=66
++ [[ PASS == PASS ]]
++ passed=66
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS immutable-werror-const-internal.warning 'count=1 pattern=\[-Wc99-inline-static\]'
++ assert_count immutable-werror-const-internal.not-error 0 '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-const-internal.stderr
++ local name=immutable-werror-const-internal.not-error
++ local expected=0
++ local 'pattern=\[-Werror,-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-const-internal.stderr
++ local actual
+++ rg -c -- '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-const-internal.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS immutable-werror-const-internal.not-error 'count=0 pattern=\[-Werror,-Wc99-inline-static\]'
++ local status=PASS
++ local name=immutable-werror-const-internal.not-error
++ local 'detail=count=0 pattern=\[-Werror,-Wc99-inline-static\]'
++ total=67
++ [[ PASS == PASS ]]
++ passed=67
++ detail='count=0 pattern=\[-Werror;-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS immutable-werror-const-internal.not-error 'count=0 pattern=\[-Werror;-Wc99-inline-static\]'
++ for immutable_case in const-internal function-internal string-literal
++ run_command immutable-werror-function-internal 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror=c99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/function-internal.c
++ local name=immutable-werror-function-internal
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-function-internal.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-function-internal.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror=c99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/function-internal.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-function-internal.stdout docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-function-internal.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror=c99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/function-internal.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS immutable-werror-function-internal.rc rc=0
++ local status=PASS
++ local name=immutable-werror-function-internal.rc
++ local detail=rc=0
++ total=68
++ [[ PASS == PASS ]]
++ passed=68
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS immutable-werror-function-internal.rc rc=0
++ assert_count immutable-werror-function-internal.warning 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-function-internal.stderr
++ local name=immutable-werror-function-internal.warning
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-function-internal.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-function-internal.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS immutable-werror-function-internal.warning 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=immutable-werror-function-internal.warning
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=69
++ [[ PASS == PASS ]]
++ passed=69
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS immutable-werror-function-internal.warning 'count=1 pattern=\[-Wc99-inline-static\]'
++ assert_count immutable-werror-function-internal.not-error 0 '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-function-internal.stderr
++ local name=immutable-werror-function-internal.not-error
++ local expected=0
++ local 'pattern=\[-Werror,-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-function-internal.stderr
++ local actual
+++ rg -c -- '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-function-internal.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS immutable-werror-function-internal.not-error 'count=0 pattern=\[-Werror,-Wc99-inline-static\]'
++ local status=PASS
++ local name=immutable-werror-function-internal.not-error
++ local 'detail=count=0 pattern=\[-Werror,-Wc99-inline-static\]'
++ total=70
++ [[ PASS == PASS ]]
++ passed=70
++ detail='count=0 pattern=\[-Werror;-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS immutable-werror-function-internal.not-error 'count=0 pattern=\[-Werror;-Wc99-inline-static\]'
++ for immutable_case in const-internal function-internal string-literal
++ run_command immutable-werror-string-literal 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror=c99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/string-literal.c
++ local name=immutable-werror-string-literal
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-string-literal.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-string-literal.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror=c99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/string-literal.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-string-literal.stdout docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-string-literal.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror=c99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/string-literal.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS immutable-werror-string-literal.rc rc=0
++ local status=PASS
++ local name=immutable-werror-string-literal.rc
++ local detail=rc=0
++ total=71
++ [[ PASS == PASS ]]
++ passed=71
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS immutable-werror-string-literal.rc rc=0
++ assert_count immutable-werror-string-literal.warning 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-string-literal.stderr
++ local name=immutable-werror-string-literal.warning
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-string-literal.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-string-literal.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS immutable-werror-string-literal.warning 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=immutable-werror-string-literal.warning
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=72
++ [[ PASS == PASS ]]
++ passed=72
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS immutable-werror-string-literal.warning 'count=1 pattern=\[-Wc99-inline-static\]'
++ assert_count immutable-werror-string-literal.not-error 0 '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-string-literal.stderr
++ local name=immutable-werror-string-literal.not-error
++ local expected=0
++ local 'pattern=\[-Werror,-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-string-literal.stderr
++ local actual
+++ rg -c -- '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-werror-string-literal.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS immutable-werror-string-literal.not-error 'count=0 pattern=\[-Werror,-Wc99-inline-static\]'
++ local status=PASS
++ local name=immutable-werror-string-literal.not-error
++ local 'detail=count=0 pattern=\[-Werror,-Wc99-inline-static\]'
++ total=73
++ [[ PASS == PASS ]]
++ passed=73
++ detail='count=0 pattern=\[-Werror;-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS immutable-werror-string-literal.not-error 'count=0 pattern=\[-Werror;-Wc99-inline-static\]'
++ run_command mutable-global-werror 1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ local name=mutable-global-werror
++ local expected_rc=1
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/mutable-global-werror.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/mutable-global-werror.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/mutable-global-werror.stdout docs/test_logs/phase_2_diagnostics_final4/work/mutable-global-werror.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c
++ last_rc=1
++ set -e
++ [[ 1 -eq 1 ]]
++ record_result PASS mutable-global-werror.rc rc=1
++ local status=PASS
++ local name=mutable-global-werror.rc
++ local detail=rc=1
++ total=74
++ [[ PASS == PASS ]]
++ passed=74
++ detail=rc=1
++ printf '%s,%s,%s\n' PASS mutable-global-werror.rc rc=1
++ assert_count mutable-global-werror.diag 1 '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/mutable-global-werror.stderr
++ local name=mutable-global-werror.diag
++ local expected=1
++ local 'pattern=\[-Werror,-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/mutable-global-werror.stderr
++ local actual
+++ rg -c -- '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/mutable-global-werror.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS mutable-global-werror.diag 'count=1 pattern=\[-Werror,-Wc99-inline-static\]'
++ local status=PASS
++ local name=mutable-global-werror.diag
++ local 'detail=count=1 pattern=\[-Werror,-Wc99-inline-static\]'
++ total=75
++ [[ PASS == PASS ]]
++ passed=75
++ detail='count=1 pattern=\[-Werror;-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS mutable-global-werror.diag 'count=1 pattern=\[-Werror;-Wc99-inline-static\]'
++ run_command immutable-global-werror 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-internal.c
++ local name=immutable-global-werror
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/immutable-global-werror.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/immutable-global-werror.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-internal.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/immutable-global-werror.stdout docs/test_logs/phase_2_diagnostics_final4/work/immutable-global-werror.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-internal.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS immutable-global-werror.rc rc=0
++ local status=PASS
++ local name=immutable-global-werror.rc
++ local detail=rc=0
++ total=76
++ [[ PASS == PASS ]]
++ passed=76
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS immutable-global-werror.rc rc=0
++ assert_count immutable-global-werror.warning 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-global-werror.stderr
++ local name=immutable-global-werror.warning
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/immutable-global-werror.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-global-werror.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS immutable-global-werror.warning 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=immutable-global-werror.warning
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=77
++ [[ PASS == PASS ]]
++ passed=77
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS immutable-global-werror.warning 'count=1 pattern=\[-Wc99-inline-static\]'
++ assert_count immutable-global-werror.not-error 0 '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-global-werror.stderr
++ local name=immutable-global-werror.not-error
++ local expected=0
++ local 'pattern=\[-Werror,-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/immutable-global-werror.stderr
++ local actual
+++ rg -c -- '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-global-werror.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS immutable-global-werror.not-error 'count=0 pattern=\[-Werror,-Wc99-inline-static\]'
++ local status=PASS
++ local name=immutable-global-werror.not-error
++ local 'detail=count=0 pattern=\[-Werror,-Wc99-inline-static\]'
++ total=78
++ [[ PASS == PASS ]]
++ passed=78
++ detail='count=0 pattern=\[-Werror;-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS immutable-global-werror.not-error 'count=0 pattern=\[-Werror;-Wc99-inline-static\]'
++ run_command immutable-noerror 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror=c99-inline-static -Wno-error=c99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-internal.c
++ local name=immutable-noerror
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/immutable-noerror.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/immutable-noerror.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror=c99-inline-static -Wno-error=c99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-internal.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/immutable-noerror.stdout docs/test_logs/phase_2_diagnostics_final4/work/immutable-noerror.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Werror=c99-inline-static -Wno-error=c99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/const-internal.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS immutable-noerror.rc rc=0
++ local status=PASS
++ local name=immutable-noerror.rc
++ local detail=rc=0
++ total=79
++ [[ PASS == PASS ]]
++ passed=79
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS immutable-noerror.rc rc=0
++ assert_count immutable-noerror.warning 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-noerror.stderr
++ local name=immutable-noerror.warning
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/immutable-noerror.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/immutable-noerror.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS immutable-noerror.warning 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=immutable-noerror.warning
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=80
++ [[ PASS == PASS ]]
++ passed=80
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS immutable-noerror.warning 'count=1 pattern=\[-Wc99-inline-static\]'
++ run_command pragma-ignore 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/pragma-ignore.c
++ local name=pragma-ignore
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pragma-ignore.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pragma-ignore.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/pragma-ignore.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pragma-ignore.stdout docs/test_logs/phase_2_diagnostics_final4/work/pragma-ignore.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/pragma-ignore.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS pragma-ignore.rc rc=0
++ local status=PASS
++ local name=pragma-ignore.rc
++ local detail=rc=0
++ total=81
++ [[ PASS == PASS ]]
++ passed=81
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS pragma-ignore.rc rc=0
++ assert_count pragma-ignore.diag 0 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/pragma-ignore.stderr
++ local name=pragma-ignore.diag
++ local expected=0
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/pragma-ignore.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/pragma-ignore.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS pragma-ignore.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=pragma-ignore.diag
++ local 'detail=count=0 pattern=\[-Wc99-inline-static\]'
++ total=82
++ [[ PASS == PASS ]]
++ passed=82
++ detail='count=0 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS pragma-ignore.diag 'count=0 pattern=\[-Wc99-inline-static\]'
++ run_command pragma-error 1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/pragma-error.c
++ local name=pragma-error
++ local expected_rc=1
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pragma-error.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pragma-error.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/pragma-error.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pragma-error.stdout docs/test_logs/phase_2_diagnostics_final4/work/pragma-error.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/pragma-error.c
++ last_rc=1
++ set -e
++ [[ 1 -eq 1 ]]
++ record_result PASS pragma-error.rc rc=1
++ local status=PASS
++ local name=pragma-error.rc
++ local detail=rc=1
++ total=83
++ [[ PASS == PASS ]]
++ passed=83
++ detail=rc=1
++ printf '%s,%s,%s\n' PASS pragma-error.rc rc=1
++ assert_count pragma-error.diag 1 '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/pragma-error.stderr
++ local name=pragma-error.diag
++ local expected=1
++ local 'pattern=\[-Werror,-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/pragma-error.stderr
++ local actual
+++ rg -c -- '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/pragma-error.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS pragma-error.diag 'count=1 pattern=\[-Werror,-Wc99-inline-static\]'
++ local status=PASS
++ local name=pragma-error.diag
++ local 'detail=count=1 pattern=\[-Werror,-Wc99-inline-static\]'
++ total=84
++ [[ PASS == PASS ]]
++ passed=84
++ detail='count=1 pattern=\[-Werror;-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS pragma-error.diag 'count=1 pattern=\[-Werror;-Wc99-inline-static\]'
++ run_command pragma-error-immutable 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/pragma-error-immutable.c
++ local name=pragma-error-immutable
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pragma-error-immutable.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pragma-error-immutable.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/pragma-error-immutable.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pragma-error-immutable.stdout docs/test_logs/phase_2_diagnostics_final4/work/pragma-error-immutable.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fsyntax-only -Wc99-inline-static docs/test_logs/phase_2_diagnostics_final4/work/pragma-error-immutable.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS pragma-error-immutable.rc rc=0
++ local status=PASS
++ local name=pragma-error-immutable.rc
++ local detail=rc=0
++ total=85
++ [[ PASS == PASS ]]
++ passed=85
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS pragma-error-immutable.rc rc=0
++ assert_count pragma-error-immutable.warning 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/pragma-error-immutable.stderr
++ local name=pragma-error-immutable.warning
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/pragma-error-immutable.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/pragma-error-immutable.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS pragma-error-immutable.warning 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=pragma-error-immutable.warning
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=86
++ [[ PASS == PASS ]]
++ passed=86
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS pragma-error-immutable.warning 'count=1 pattern=\[-Wc99-inline-static\]'
++ assert_count pragma-error-immutable.not-error 0 '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/pragma-error-immutable.stderr
++ local name=pragma-error-immutable.not-error
++ local expected=0
++ local 'pattern=\[-Werror,-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/pragma-error-immutable.stderr
++ local actual
+++ rg -c -- '\[-Werror,-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/pragma-error-immutable.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS pragma-error-immutable.not-error 'count=0 pattern=\[-Werror,-Wc99-inline-static\]'
++ local status=PASS
++ local name=pragma-error-immutable.not-error
++ local 'detail=count=0 pattern=\[-Werror,-Wc99-inline-static\]'
++ total=87
++ [[ PASS == PASS ]]
++ passed=87
++ detail='count=0 pattern=\[-Werror;-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS pragma-error-immutable.not-error 'count=0 pattern=\[-Werror;-Wc99-inline-static\]'
++ rm -f docs/test_logs/phase_2_diagnostics_final4/work/blocked.pch
++ run_command pch-generate-blocked 1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -fc99-inline-fallback -x c-header docs/test_logs/phase_2_diagnostics_final4/work/pch.h -o docs/test_logs/phase_2_diagnostics_final4/work/blocked.pch
++ local name=pch-generate-blocked
++ local expected_rc=1
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pch-generate-blocked.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pch-generate-blocked.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -fc99-inline-fallback -x c-header docs/test_logs/phase_2_diagnostics_final4/work/pch.h -o docs/test_logs/phase_2_diagnostics_final4/work/blocked.pch
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pch-generate-blocked.stdout docs/test_logs/phase_2_diagnostics_final4/work/pch-generate-blocked.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -fc99-inline-fallback -x c-header docs/test_logs/phase_2_diagnostics_final4/work/pch.h -o docs/test_logs/phase_2_diagnostics_final4/work/blocked.pch
++ last_rc=1
++ set -e
++ [[ 1 -eq 1 ]]
++ record_result PASS pch-generate-blocked.rc rc=1
++ local status=PASS
++ local name=pch-generate-blocked.rc
++ local detail=rc=1
++ total=88
++ [[ PASS == PASS ]]
++ passed=88
++ detail=rc=1
++ printf '%s,%s,%s\n' PASS pch-generate-blocked.rc rc=1
++ assert_count pch-generate-blocked.diag 1 'not supported when generating or consuming a precompiled header' docs/test_logs/phase_2_diagnostics_final4/work/pch-generate-blocked.stderr
++ local name=pch-generate-blocked.diag
++ local expected=1
++ local 'pattern=not supported when generating or consuming a precompiled header'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/pch-generate-blocked.stderr
++ local actual
+++ rg -c -- 'not supported when generating or consuming a precompiled header' docs/test_logs/phase_2_diagnostics_final4/work/pch-generate-blocked.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS pch-generate-blocked.diag 'count=1 pattern=not supported when generating or consuming a precompiled header'
++ local status=PASS
++ local name=pch-generate-blocked.diag
++ local 'detail=count=1 pattern=not supported when generating or consuming a precompiled header'
++ total=89
++ [[ PASS == PASS ]]
++ passed=89
++ detail='count=1 pattern=not supported when generating or consuming a precompiled header'
++ printf '%s,%s,%s\n' PASS pch-generate-blocked.diag 'count=1 pattern=not supported when generating or consuming a precompiled header'
++ assert_absent pch-generate-blocked.no-pch docs/test_logs/phase_2_diagnostics_final4/work/blocked.pch
++ local name=pch-generate-blocked.no-pch
++ local path=docs/test_logs/phase_2_diagnostics_final4/work/blocked.pch
++ [[ ! -e docs/test_logs/phase_2_diagnostics_final4/work/blocked.pch ]]
++ record_result PASS pch-generate-blocked.no-pch absent=docs/test_logs/phase_2_diagnostics_final4/work/blocked.pch
++ local status=PASS
++ local name=pch-generate-blocked.no-pch
++ local detail=absent=docs/test_logs/phase_2_diagnostics_final4/work/blocked.pch
++ total=90
++ [[ PASS == PASS ]]
++ passed=90
++ detail=absent=docs/test_logs/phase_2_diagnostics_final4/work/blocked.pch
++ printf '%s,%s,%s\n' PASS pch-generate-blocked.no-pch absent=docs/test_logs/phase_2_diagnostics_final4/work/blocked.pch
++ rm -f docs/test_logs/phase_2_diagnostics_final4/work/base.pch
++ run_command pch-generate-baseline 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -x c-header docs/test_logs/phase_2_diagnostics_final4/work/pch.h -o docs/test_logs/phase_2_diagnostics_final4/work/base.pch
++ local name=pch-generate-baseline
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pch-generate-baseline.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pch-generate-baseline.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -x c-header docs/test_logs/phase_2_diagnostics_final4/work/pch.h -o docs/test_logs/phase_2_diagnostics_final4/work/base.pch
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pch-generate-baseline.stdout docs/test_logs/phase_2_diagnostics_final4/work/pch-generate-baseline.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -x c-header docs/test_logs/phase_2_diagnostics_final4/work/pch.h -o docs/test_logs/phase_2_diagnostics_final4/work/base.pch
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS pch-generate-baseline.rc rc=0
++ local status=PASS
++ local name=pch-generate-baseline.rc
++ local detail=rc=0
++ total=91
++ [[ PASS == PASS ]]
++ passed=91
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS pch-generate-baseline.rc rc=0
++ assert_exists pch-generate-baseline.pch docs/test_logs/phase_2_diagnostics_final4/work/base.pch
++ local name=pch-generate-baseline.pch
++ local path=docs/test_logs/phase_2_diagnostics_final4/work/base.pch
++ [[ -e docs/test_logs/phase_2_diagnostics_final4/work/base.pch ]]
++ record_result PASS pch-generate-baseline.pch exists=docs/test_logs/phase_2_diagnostics_final4/work/base.pch
++ local status=PASS
++ local name=pch-generate-baseline.pch
++ local detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/base.pch
++ total=92
++ [[ PASS == PASS ]]
++ passed=92
++ detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/base.pch
++ printf '%s,%s,%s\n' PASS pch-generate-baseline.pch exists=docs/test_logs/phase_2_diagnostics_final4/work/base.pch
++ rm -f docs/test_logs/phase_2_diagnostics_final4/work/pch-use.o
++ run_command pch-consume-blocked 1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -fc99-inline-fallback -include-pch docs/test_logs/phase_2_diagnostics_final4/work/base.pch -c docs/test_logs/phase_2_diagnostics_final4/work/pch-use.c -o docs/test_logs/phase_2_diagnostics_final4/work/pch-use.o
++ local name=pch-consume-blocked
++ local expected_rc=1
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-blocked.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-blocked.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -fc99-inline-fallback -include-pch docs/test_logs/phase_2_diagnostics_final4/work/base.pch -c docs/test_logs/phase_2_diagnostics_final4/work/pch-use.c -o docs/test_logs/phase_2_diagnostics_final4/work/pch-use.o
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-blocked.stdout docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-blocked.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -fc99-inline-fallback -include-pch docs/test_logs/phase_2_diagnostics_final4/work/base.pch -c docs/test_logs/phase_2_diagnostics_final4/work/pch-use.c -o docs/test_logs/phase_2_diagnostics_final4/work/pch-use.o
++ last_rc=1
++ set -e
++ [[ 1 -eq 1 ]]
++ record_result PASS pch-consume-blocked.rc rc=1
++ local status=PASS
++ local name=pch-consume-blocked.rc
++ local detail=rc=1
++ total=93
++ [[ PASS == PASS ]]
++ passed=93
++ detail=rc=1
++ printf '%s,%s,%s\n' PASS pch-consume-blocked.rc rc=1
++ assert_count pch-consume-blocked.diag 1 'not supported when generating or consuming a precompiled header' docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-blocked.stderr
++ local name=pch-consume-blocked.diag
++ local expected=1
++ local 'pattern=not supported when generating or consuming a precompiled header'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-blocked.stderr
++ local actual
+++ rg -c -- 'not supported when generating or consuming a precompiled header' docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-blocked.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS pch-consume-blocked.diag 'count=1 pattern=not supported when generating or consuming a precompiled header'
++ local status=PASS
++ local name=pch-consume-blocked.diag
++ local 'detail=count=1 pattern=not supported when generating or consuming a precompiled header'
++ total=94
++ [[ PASS == PASS ]]
++ passed=94
++ detail='count=1 pattern=not supported when generating or consuming a precompiled header'
++ printf '%s,%s,%s\n' PASS pch-consume-blocked.diag 'count=1 pattern=not supported when generating or consuming a precompiled header'
++ assert_absent pch-consume-blocked.no-object docs/test_logs/phase_2_diagnostics_final4/work/pch-use.o
++ local name=pch-consume-blocked.no-object
++ local path=docs/test_logs/phase_2_diagnostics_final4/work/pch-use.o
++ [[ ! -e docs/test_logs/phase_2_diagnostics_final4/work/pch-use.o ]]
++ record_result PASS pch-consume-blocked.no-object absent=docs/test_logs/phase_2_diagnostics_final4/work/pch-use.o
++ local status=PASS
++ local name=pch-consume-blocked.no-object
++ local detail=absent=docs/test_logs/phase_2_diagnostics_final4/work/pch-use.o
++ total=95
++ [[ PASS == PASS ]]
++ passed=95
++ detail=absent=docs/test_logs/phase_2_diagnostics_final4/work/pch-use.o
++ printf '%s,%s,%s\n' PASS pch-consume-blocked.no-object absent=docs/test_logs/phase_2_diagnostics_final4/work/pch-use.o
++ rm -f docs/test_logs/phase_2_diagnostics_final4/work/pch-chain.pch
++ run_command pch-chain-blocked 1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -std=c11 -fc99-inline-fallback -chain-include docs/test_logs/phase_2_diagnostics_final4/work/pch-chain.h -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/pch-use.c
++ local name=pch-chain-blocked
++ local expected_rc=1
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pch-chain-blocked.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pch-chain-blocked.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -std=c11 -fc99-inline-fallback -chain-include docs/test_logs/phase_2_diagnostics_final4/work/pch-chain.h -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/pch-use.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pch-chain-blocked.stdout docs/test_logs/phase_2_diagnostics_final4/work/pch-chain-blocked.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -std=c11 -fc99-inline-fallback -chain-include docs/test_logs/phase_2_diagnostics_final4/work/pch-chain.h -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/pch-use.c
++ last_rc=1
++ set -e
++ [[ 1 -eq 1 ]]
++ record_result PASS pch-chain-blocked.rc rc=1
++ local status=PASS
++ local name=pch-chain-blocked.rc
++ local detail=rc=1
++ total=96
++ [[ PASS == PASS ]]
++ passed=96
++ detail=rc=1
++ printf '%s,%s,%s\n' PASS pch-chain-blocked.rc rc=1
++ assert_count pch-chain-blocked.diag 1 'not supported when generating or consuming a precompiled header' docs/test_logs/phase_2_diagnostics_final4/work/pch-chain-blocked.stderr
++ local name=pch-chain-blocked.diag
++ local expected=1
++ local 'pattern=not supported when generating or consuming a precompiled header'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/pch-chain-blocked.stderr
++ local actual
+++ rg -c -- 'not supported when generating or consuming a precompiled header' docs/test_logs/phase_2_diagnostics_final4/work/pch-chain-blocked.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS pch-chain-blocked.diag 'count=1 pattern=not supported when generating or consuming a precompiled header'
++ local status=PASS
++ local name=pch-chain-blocked.diag
++ local 'detail=count=1 pattern=not supported when generating or consuming a precompiled header'
++ total=97
++ [[ PASS == PASS ]]
++ passed=97
++ detail='count=1 pattern=not supported when generating or consuming a precompiled header'
++ printf '%s,%s,%s\n' PASS pch-chain-blocked.diag 'count=1 pattern=not supported when generating or consuming a precompiled header'
++ run_command pch-direct-ast-blocked 1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -x ast docs/test_logs/phase_2_diagnostics_final4/work/base.pch -fc99-inline-fallback -fsyntax-only
++ local name=pch-direct-ast-blocked
++ local expected_rc=1
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pch-direct-ast-blocked.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pch-direct-ast-blocked.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -x ast docs/test_logs/phase_2_diagnostics_final4/work/base.pch -fc99-inline-fallback -fsyntax-only
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pch-direct-ast-blocked.stdout docs/test_logs/phase_2_diagnostics_final4/work/pch-direct-ast-blocked.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -x ast docs/test_logs/phase_2_diagnostics_final4/work/base.pch -fc99-inline-fallback -fsyntax-only
++ last_rc=0
++ set -e
++ [[ 0 -eq 1 ]]
++ record_result FAIL pch-direct-ast-blocked.rc 'expected=1 actual=0'
++ local status=FAIL
++ local name=pch-direct-ast-blocked.rc
++ local 'detail=expected=1 actual=0'
++ total=98
++ [[ FAIL == PASS ]]
++ failed=1
++ detail='expected=1 actual=0'
++ printf '%s,%s,%s\n' FAIL pch-direct-ast-blocked.rc 'expected=1 actual=0'
++ assert_count pch-direct-ast-blocked.diag 1 'not supported when generating or consuming a precompiled header' docs/test_logs/phase_2_diagnostics_final4/work/pch-direct-ast-blocked.stderr
++ local name=pch-direct-ast-blocked.diag
++ local expected=1
++ local 'pattern=not supported when generating or consuming a precompiled header'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/pch-direct-ast-blocked.stderr
++ local actual
+++ rg -c -- 'not supported when generating or consuming a precompiled header' docs/test_logs/phase_2_diagnostics_final4/work/pch-direct-ast-blocked.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 1 ]]
++ record_result FAIL pch-direct-ast-blocked.diag 'expected=1 actual=0 pattern=not supported when generating or consuming a precompiled header file=docs/test_logs/phase_2_diagnostics_final4/work/pch-direct-ast-blocked.stderr'
++ local status=FAIL
++ local name=pch-direct-ast-blocked.diag
++ local 'detail=expected=1 actual=0 pattern=not supported when generating or consuming a precompiled header file=docs/test_logs/phase_2_diagnostics_final4/work/pch-direct-ast-blocked.stderr'
++ total=99
++ [[ FAIL == PASS ]]
++ failed=2
++ detail='expected=1 actual=0 pattern=not supported when generating or consuming a precompiled header file=docs/test_logs/phase_2_diagnostics_final4/work/pch-direct-ast-blocked.stderr'
++ printf '%s,%s,%s\n' FAIL pch-direct-ast-blocked.diag 'expected=1 actual=0 pattern=not supported when generating or consuming a precompiled header file=docs/test_logs/phase_2_diagnostics_final4/work/pch-direct-ast-blocked.stderr'
++ run_command pch-consume-fno-allowed 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -fno-c99-inline-fallback -include-pch docs/test_logs/phase_2_diagnostics_final4/work/base.pch -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/pch-use.c
++ local name=pch-consume-fno-allowed
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-fno-allowed.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-fno-allowed.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -fno-c99-inline-fallback -include-pch docs/test_logs/phase_2_diagnostics_final4/work/base.pch -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/pch-use.c
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-fno-allowed.stdout docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-fno-allowed.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -fno-c99-inline-fallback -include-pch docs/test_logs/phase_2_diagnostics_final4/work/base.pch -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/pch-use.c
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS pch-consume-fno-allowed.rc rc=0
++ local status=PASS
++ local name=pch-consume-fno-allowed.rc
++ local detail=rc=0
++ total=100
++ [[ PASS == PASS ]]
++ passed=98
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS pch-consume-fno-allowed.rc rc=0
++ assert_count pch-consume-fno-allowed.diag 0 'not supported when generating or consuming a precompiled header' docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-fno-allowed.stderr
++ local name=pch-consume-fno-allowed.diag
++ local expected=0
++ local 'pattern=not supported when generating or consuming a precompiled header'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-fno-allowed.stderr
++ local actual
+++ rg -c -- 'not supported when generating or consuming a precompiled header' docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-fno-allowed.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS pch-consume-fno-allowed.diag 'count=0 pattern=not supported when generating or consuming a precompiled header'
++ local status=PASS
++ local name=pch-consume-fno-allowed.diag
++ local 'detail=count=0 pattern=not supported when generating or consuming a precompiled header'
++ total=101
++ [[ PASS == PASS ]]
++ passed=99
++ detail='count=0 pattern=not supported when generating or consuming a precompiled header'
++ printf '%s,%s,%s\n' PASS pch-consume-fno-allowed.diag 'count=0 pattern=not supported when generating or consuming a precompiled header'
++ rm -f docs/test_logs/phase_2_diagnostics_final4/work/pch-baseline-use.o
++ run_command pch-consume-baseline 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -include-pch docs/test_logs/phase_2_diagnostics_final4/work/base.pch -c docs/test_logs/phase_2_diagnostics_final4/work/pch-use.c -o docs/test_logs/phase_2_diagnostics_final4/work/pch-baseline-use.o
++ local name=pch-consume-baseline
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-baseline.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-baseline.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -include-pch docs/test_logs/phase_2_diagnostics_final4/work/base.pch -c docs/test_logs/phase_2_diagnostics_final4/work/pch-use.c -o docs/test_logs/phase_2_diagnostics_final4/work/pch-baseline-use.o
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-baseline.stdout docs/test_logs/phase_2_diagnostics_final4/work/pch-consume-baseline.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -include-pch docs/test_logs/phase_2_diagnostics_final4/work/base.pch -c docs/test_logs/phase_2_diagnostics_final4/work/pch-use.c -o docs/test_logs/phase_2_diagnostics_final4/work/pch-baseline-use.o
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS pch-consume-baseline.rc rc=0
++ local status=PASS
++ local name=pch-consume-baseline.rc
++ local detail=rc=0
++ total=102
++ [[ PASS == PASS ]]
++ passed=100
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS pch-consume-baseline.rc rc=0
++ assert_exists pch-consume-baseline.object docs/test_logs/phase_2_diagnostics_final4/work/pch-baseline-use.o
++ local name=pch-consume-baseline.object
++ local path=docs/test_logs/phase_2_diagnostics_final4/work/pch-baseline-use.o
++ [[ -e docs/test_logs/phase_2_diagnostics_final4/work/pch-baseline-use.o ]]
++ record_result PASS pch-consume-baseline.object exists=docs/test_logs/phase_2_diagnostics_final4/work/pch-baseline-use.o
++ local status=PASS
++ local name=pch-consume-baseline.object
++ local detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/pch-baseline-use.o
++ total=103
++ [[ PASS == PASS ]]
++ passed=101
++ detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/pch-baseline-use.o
++ printf '%s,%s,%s\n' PASS pch-consume-baseline.object exists=docs/test_logs/phase_2_diagnostics_final4/work/pch-baseline-use.o
++ rm -f docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch
++ run_command pch-cxx-generate-options 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -x c++-header docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx.hpp -o docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch
++ local name=pch-cxx-generate-options
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-generate-options.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-generate-options.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -x c++-header docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx.hpp -o docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-generate-options.stdout docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-generate-options.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -x c++-header docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx.hpp -o docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS pch-cxx-generate-options.rc rc=0
++ local status=PASS
++ local name=pch-cxx-generate-options.rc
++ local detail=rc=0
++ total=104
++ [[ PASS == PASS ]]
++ passed=102
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS pch-cxx-generate-options.rc rc=0
++ assert_count pch-cxx-generate-options.diag 0 'c99-inline|unknown-warning-option|argument unused' docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-generate-options.stderr
++ local name=pch-cxx-generate-options.diag
++ local expected=0
++ local 'pattern=c99-inline|unknown-warning-option|argument unused'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-generate-options.stderr
++ local actual
+++ rg -c -- 'c99-inline|unknown-warning-option|argument unused' docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-generate-options.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS pch-cxx-generate-options.diag 'count=0 pattern=c99-inline|unknown-warning-option|argument unused'
++ local status=PASS
++ local name=pch-cxx-generate-options.diag
++ local 'detail=count=0 pattern=c99-inline|unknown-warning-option|argument unused'
++ total=105
++ [[ PASS == PASS ]]
++ passed=103
++ detail='count=0 pattern=c99-inline|unknown-warning-option|argument unused'
++ printf '%s,%s,%s\n' PASS pch-cxx-generate-options.diag 'count=0 pattern=c99-inline|unknown-warning-option|argument unused'
++ assert_exists pch-cxx-generate-options.pch docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch
++ local name=pch-cxx-generate-options.pch
++ local path=docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch
++ [[ -e docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch ]]
++ record_result PASS pch-cxx-generate-options.pch exists=docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch
++ local status=PASS
++ local name=pch-cxx-generate-options.pch
++ local detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch
++ total=106
++ [[ PASS == PASS ]]
++ passed=104
++ detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch
++ printf '%s,%s,%s\n' PASS pch-cxx-generate-options.pch exists=docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch
++ rm -f docs/test_logs/phase_2_diagnostics_final4/work/cxx-pch-use.o
++ run_command pch-cxx-consume-options 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -include-pch docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch -c docs/test_logs/phase_2_diagnostics_final4/work/pch-use.cpp -o docs/test_logs/phase_2_diagnostics_final4/work/cxx-pch-use.o
++ local name=pch-cxx-consume-options
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-consume-options.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-consume-options.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -include-pch docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch -c docs/test_logs/phase_2_diagnostics_final4/work/pch-use.cpp -o docs/test_logs/phase_2_diagnostics_final4/work/cxx-pch-use.o
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-consume-options.stdout docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-consume-options.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -include-pch docs/test_logs/phase_2_diagnostics_final4/work/cxx-base.pch -c docs/test_logs/phase_2_diagnostics_final4/work/pch-use.cpp -o docs/test_logs/phase_2_diagnostics_final4/work/cxx-pch-use.o
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS pch-cxx-consume-options.rc rc=0
++ local status=PASS
++ local name=pch-cxx-consume-options.rc
++ local detail=rc=0
++ total=107
++ [[ PASS == PASS ]]
++ passed=105
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS pch-cxx-consume-options.rc rc=0
++ assert_count pch-cxx-consume-options.diag 0 'c99-inline|unknown-warning-option|argument unused|mismatch' docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-consume-options.stderr
++ local name=pch-cxx-consume-options.diag
++ local expected=0
++ local 'pattern=c99-inline|unknown-warning-option|argument unused|mismatch'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-consume-options.stderr
++ local actual
+++ rg -c -- 'c99-inline|unknown-warning-option|argument unused|mismatch' docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-consume-options.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS pch-cxx-consume-options.diag 'count=0 pattern=c99-inline|unknown-warning-option|argument unused|mismatch'
++ local status=PASS
++ local name=pch-cxx-consume-options.diag
++ local 'detail=count=0 pattern=c99-inline|unknown-warning-option|argument unused|mismatch'
++ total=108
++ [[ PASS == PASS ]]
++ passed=106
++ detail='count=0 pattern=c99-inline|unknown-warning-option|argument unused|mismatch'
++ printf '%s,%s,%s\n' PASS pch-cxx-consume-options.diag 'count=0 pattern=c99-inline|unknown-warning-option|argument unused|mismatch'
++ assert_exists pch-cxx-consume-options.object docs/test_logs/phase_2_diagnostics_final4/work/cxx-pch-use.o
++ local name=pch-cxx-consume-options.object
++ local path=docs/test_logs/phase_2_diagnostics_final4/work/cxx-pch-use.o
++ [[ -e docs/test_logs/phase_2_diagnostics_final4/work/cxx-pch-use.o ]]
++ record_result PASS pch-cxx-consume-options.object exists=docs/test_logs/phase_2_diagnostics_final4/work/cxx-pch-use.o
++ local status=PASS
++ local name=pch-cxx-consume-options.object
++ local detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/cxx-pch-use.o
++ total=109
++ [[ PASS == PASS ]]
++ passed=107
++ detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/cxx-pch-use.o
++ printf '%s,%s,%s\n' PASS pch-cxx-consume-options.object exists=docs/test_logs/phase_2_diagnostics_final4/work/cxx-pch-use.o
++ rm -f docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch
++ run_command pch-cxx-generate-plain 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -x c++-header docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx.hpp -o docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch
++ local name=pch-cxx-generate-plain
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-generate-plain.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-generate-plain.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -x c++-header docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx.hpp -o docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-generate-plain.stdout docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-generate-plain.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -x c++-header docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx.hpp -o docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS pch-cxx-generate-plain.rc rc=0
++ local status=PASS
++ local name=pch-cxx-generate-plain.rc
++ local detail=rc=0
++ total=110
++ [[ PASS == PASS ]]
++ passed=108
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS pch-cxx-generate-plain.rc rc=0
++ assert_exists pch-cxx-generate-plain.pch docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch
++ local name=pch-cxx-generate-plain.pch
++ local path=docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch
++ [[ -e docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch ]]
++ record_result PASS pch-cxx-generate-plain.pch exists=docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch
++ local status=PASS
++ local name=pch-cxx-generate-plain.pch
++ local detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch
++ total=111
++ [[ PASS == PASS ]]
++ passed=109
++ detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch
++ printf '%s,%s,%s\n' PASS pch-cxx-generate-plain.pch exists=docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch
++ run_command pch-cxx-plain-consume-options 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -include-pch docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/pch-use.cpp
++ local name=pch-cxx-plain-consume-options
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-plain-consume-options.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-plain-consume-options.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -include-pch docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/pch-use.cpp
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-plain-consume-options.stdout docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-plain-consume-options.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c++17 -Werror -fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -include-pch docs/test_logs/phase_2_diagnostics_final4/work/cxx-plain.pch -fsyntax-only docs/test_logs/phase_2_diagnostics_final4/work/pch-use.cpp
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS pch-cxx-plain-consume-options.rc rc=0
++ local status=PASS
++ local name=pch-cxx-plain-consume-options.rc
++ local detail=rc=0
++ total=112
++ [[ PASS == PASS ]]
++ passed=110
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS pch-cxx-plain-consume-options.rc rc=0
++ assert_count pch-cxx-plain-consume-options.diag 0 'c99-inline|unknown-warning-option|argument unused|mismatch' docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-plain-consume-options.stderr
++ local name=pch-cxx-plain-consume-options.diag
++ local expected=0
++ local 'pattern=c99-inline|unknown-warning-option|argument unused|mismatch'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-plain-consume-options.stderr
++ local actual
+++ rg -c -- 'c99-inline|unknown-warning-option|argument unused|mismatch' docs/test_logs/phase_2_diagnostics_final4/work/pch-cxx-plain-consume-options.stderr
+++ true
++ actual=
++ actual=0
++ [[ 0 -eq 0 ]]
++ record_result PASS pch-cxx-plain-consume-options.diag 'count=0 pattern=c99-inline|unknown-warning-option|argument unused|mismatch'
++ local status=PASS
++ local name=pch-cxx-plain-consume-options.diag
++ local 'detail=count=0 pattern=c99-inline|unknown-warning-option|argument unused|mismatch'
++ total=113
++ [[ PASS == PASS ]]
++ passed=111
++ detail='count=0 pattern=c99-inline|unknown-warning-option|argument unused|mismatch'
++ printf '%s,%s,%s\n' PASS pch-cxx-plain-consume-options.diag 'count=0 pattern=c99-inline|unknown-warning-option|argument unused|mismatch'
++ rm -f docs/test_logs/phase_2_diagnostics_final4/work/fallback.o
++ run_command fallback-plus-static 0 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fc99-inline-fallback -Wc99-inline-static -c docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c -o docs/test_logs/phase_2_diagnostics_final4/work/fallback.o
++ local name=fallback-plus-static
++ local expected_rc=0
++ shift 2
++ last_stdout=docs/test_logs/phase_2_diagnostics_final4/work/fallback-plus-static.stdout
++ last_stderr=docs/test_logs/phase_2_diagnostics_final4/work/fallback-plus-static.stderr
++ printf '%q ' /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fc99-inline-fallback -Wc99-inline-static -c docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c -o docs/test_logs/phase_2_diagnostics_final4/work/fallback.o
++ printf '> %q 2> %q\n' docs/test_logs/phase_2_diagnostics_final4/work/fallback-plus-static.stdout docs/test_logs/phase_2_diagnostics_final4/work/fallback-plus-static.stderr
++ set +e
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline -fc99-inline-fallback -Wc99-inline-static -c docs/test_logs/phase_2_diagnostics_final4/work/mutable-local.c -o docs/test_logs/phase_2_diagnostics_final4/work/fallback.o
++ last_rc=0
++ set -e
++ [[ 0 -eq 0 ]]
++ record_result PASS fallback-plus-static.rc rc=0
++ local status=PASS
++ local name=fallback-plus-static.rc
++ local detail=rc=0
++ total=114
++ [[ PASS == PASS ]]
++ passed=112
++ detail=rc=0
++ printf '%s,%s,%s\n' PASS fallback-plus-static.rc rc=0
++ assert_count fallback-plus-static.diag 1 '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/fallback-plus-static.stderr
++ local name=fallback-plus-static.diag
++ local expected=1
++ local 'pattern=\[-Wc99-inline-static\]'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/fallback-plus-static.stderr
++ local actual
+++ rg -c -- '\[-Wc99-inline-static\]' docs/test_logs/phase_2_diagnostics_final4/work/fallback-plus-static.stderr
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS fallback-plus-static.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ local status=PASS
++ local name=fallback-plus-static.diag
++ local 'detail=count=1 pattern=\[-Wc99-inline-static\]'
++ total=115
++ [[ PASS == PASS ]]
++ passed=113
++ detail='count=1 pattern=\[-Wc99-inline-static\]'
++ printf '%s,%s,%s\n' PASS fallback-plus-static.diag 'count=1 pattern=\[-Wc99-inline-static\]'
++ assert_exists fallback-plus-static.object docs/test_logs/phase_2_diagnostics_final4/work/fallback.o
++ local name=fallback-plus-static.object
++ local path=docs/test_logs/phase_2_diagnostics_final4/work/fallback.o
++ [[ -e docs/test_logs/phase_2_diagnostics_final4/work/fallback.o ]]
++ record_result PASS fallback-plus-static.object exists=docs/test_logs/phase_2_diagnostics_final4/work/fallback.o
++ local status=PASS
++ local name=fallback-plus-static.object
++ local detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/fallback.o
++ total=116
++ [[ PASS == PASS ]]
++ passed=114
++ detail=exists=docs/test_logs/phase_2_diagnostics_final4/work/fallback.o
++ printf '%s,%s,%s\n' PASS fallback-plus-static.object exists=docs/test_logs/phase_2_diagnostics_final4/work/fallback.o
++ printf '%q ' readelf -Ws docs/test_logs/phase_2_diagnostics_final4/work/fallback.o
++ printf '> %q 2>&1\n' docs/test_logs/phase_2_diagnostics_final4/work/fallback.readelf
++ readelf -Ws docs/test_logs/phase_2_diagnostics_final4/work/fallback.o
++ assert_count fallback-plus-static.symbol 1 'FUNC +WEAK +HIDDEN.*f\.c99if$' docs/test_logs/phase_2_diagnostics_final4/work/fallback.readelf
++ local name=fallback-plus-static.symbol
++ local expected=1
++ local 'pattern=FUNC +WEAK +HIDDEN.*f\.c99if$'
++ local file=docs/test_logs/phase_2_diagnostics_final4/work/fallback.readelf
++ local actual
+++ rg -c -- 'FUNC +WEAK +HIDDEN.*f\.c99if$' docs/test_logs/phase_2_diagnostics_final4/work/fallback.readelf
++ actual=1
++ actual=1
++ [[ 1 -eq 1 ]]
++ record_result PASS fallback-plus-static.symbol 'count=1 pattern=FUNC +WEAK +HIDDEN.*f\.c99if$'
++ local status=PASS
++ local name=fallback-plus-static.symbol
++ local 'detail=count=1 pattern=FUNC +WEAK +HIDDEN.*f\.c99if$'
++ total=117
++ [[ PASS == PASS ]]
++ passed=115
++ detail='count=1 pattern=FUNC +WEAK +HIDDEN.*f\.c99if$'
++ printf '%s,%s,%s\n' PASS fallback-plus-static.symbol 'count=1 pattern=FUNC +WEAK +HIDDEN.*f\.c99if$'
++ printf 'PHASE_2_DIAGNOSTICS_TOTAL=%d\n' 117
++ printf 'PHASE_2_DIAGNOSTICS_PASS=%d\n' 115
++ printf 'PHASE_2_DIAGNOSTICS_FAIL=%d\n' 2
++ tee docs/test_logs/phase_2_diagnostics_final4/summary.txt
++ [[ 2 -ne 0 ]]
++ exit 1

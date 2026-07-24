@@ -1,0 +1,4 @@
+docs/test_logs/phase_2_resident/cases/attr_weak.c:1:34: warning: inline function 'f' declared weak [-Wattributes]
+    1 | __attribute__((weak)) inline int f(void) { return 7; }
+      |                                  ^
+docs/test_logs/phase_2_resident/cases/attr_weak.c:1:34: warning: emitting hidden COMDAT fallback definition for C99 inline function 'f' [-Wc99-inline-fallback]

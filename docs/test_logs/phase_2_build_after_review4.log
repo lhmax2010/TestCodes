@@ -1,0 +1,6 @@
+[1/4] Building CXX object tools/clang/lib/Frontend/CMakeFiles/obj.clangFrontend.dir/CompilerInvocation.cpp.o
+[2/4] Linking CXX static library lib/libclangFrontend.a
+[3/4] Linking CXX executable bin/clang-21
+[4/4] Creating executable symlink bin/clang
+
+BUILD_AFTER_REVIEW4_EXIT=0

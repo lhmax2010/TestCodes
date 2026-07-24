@@ -1,0 +1,4 @@
+docs/test_logs/phase_2_resident/cases/extra_collision.c:3:12: error: cannot emit C99 inline fallback for 'f' because symbol f.c99if already exists
+    3 | inline int f(void) { return 7; }
+      |            ^
+1 error generated.

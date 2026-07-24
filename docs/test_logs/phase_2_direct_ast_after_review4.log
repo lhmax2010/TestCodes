@@ -1,0 +1,6 @@
+COMMAND=llvm-build/bin/clang -cc1 -x ast docs/test_logs/phase_2_diagnostics_final4/work/base.pch -fc99-inline-fallback -fsyntax-only
+EXIT=1
+STDERR_BEGIN
+error: -fc99-inline-fallback is not supported when generating or consuming a precompiled header
+1 error generated.
+STDERR_END

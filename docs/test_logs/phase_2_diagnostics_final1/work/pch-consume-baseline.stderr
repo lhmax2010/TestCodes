@@ -1,0 +1,7 @@
+docs/test_logs/phase_2_diagnostics_final1/work/pch-use.c:1:5: error: redefinition of 'caller'
+    1 | int caller(void) { return f(); }
+      |     ^
+/home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_2_diagnostics_final1/work/pch.h:2:5: note: previous definition is here
+    2 | int caller(void) { return f(); }
+      |     ^
+1 error generated.

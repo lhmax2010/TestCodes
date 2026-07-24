@@ -1,0 +1,4 @@
+docs/test_logs/phase_2_resident_final2/cases/attr_constructor.c:1:42: warning: not emitting C99 inline fallback for 'f' (excluded: constructor) [-Wc99-inline-fallback]
+    1 | __attribute__((constructor)) inline void f(void) {}
+      |                                          ^
+1 warning generated.

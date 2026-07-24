@@ -1,0 +1,11 @@
+In file included from docs/test_logs/phase_2_diagnostics_final8/work/macro-header-use.c:1:
+docs/test_logs/phase_2_diagnostics_final8/work/macro-header.h:2:1: error: expected identifier or '('
+    2 | DEFINE_MACRO_FUNCTION
+      | ^
+docs/test_logs/phase_2_diagnostics_final8/work/macro-defs.h:1:31: note: expanded from macro 'DEFINE_MACRO_FUNCTION'
+    1 | #define DEFINE_MACRO_FUNCTION \\
+      |                               ^
+docs/test_logs/phase_2_diagnostics_final8/work/macro-header-use.c:2:27: error: call to undeclared function 'macro_function'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+    2 | int caller(void) { return macro_function(); }
+      |                           ^
+2 errors generated.

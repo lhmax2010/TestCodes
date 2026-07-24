@@ -1,0 +1,19 @@
+
+docs/test_logs/phase_2_resident/raw/release_coverage_O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+   0:	48 ff 05 00 00 00 00 	incq   0x0(%rip)        # 7 <g+0x7>
+			3: R_X86_64_PC32	__llvm_prf_cnts-0x4
+   7:	e9 00 00 00 00       	jmp    c <g+0xc>
+			8: R_X86_64_PLT32	f.c99if-0x4
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	48 ff 05 00 00 00 00 	incq   0x0(%rip)        # 7 <f.c99if+0x7>
+			3: R_X86_64_PC32	__profc_f-0x4
+   7:	8d 47 01             	lea    0x1(%rdi),%eax
+   a:	c3                   	ret

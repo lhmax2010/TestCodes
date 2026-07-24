@@ -1,0 +1,4 @@
+docs/test_logs/phase_2_diagnostics_final7/work/pragma-push-pop.c:5:12: warning: C99 inline function 'warned_function' accesses mutable static or internal state; fallback copies may observe different state [-Wc99-inline-static]
+    5 | inline int warned_function(void) { static int s; return ++s; }
+      |            ^
+1 warning generated.

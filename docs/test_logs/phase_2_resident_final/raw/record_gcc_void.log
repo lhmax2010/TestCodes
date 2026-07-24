@@ -1,0 +1,3 @@
+docs/test_logs/phase_2_resident_final/cases/record_void.c:1:12: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken) [-Wc99-inline-fallback]
+    1 | inline int f(void) { return 7; }
+      |            ^

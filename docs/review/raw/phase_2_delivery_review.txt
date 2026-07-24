@@ -1,0 +1,102 @@
+## Phase 2 交付/证据审查 Prompt 原文
+
+```text
+你现在担任 Phase 2 独立交付/证据审查 subagent。只读，不修改文件。工作区 /home/toolchain/development/AI_Comparision/Codex_Workspace。对照 docs/benchmark-full-autonomy-prompt.md、docs/design.md Phase 2、m1-workorder-v2 PR-2，检查当前 Phase 2：构建日志、70 项专项 final3、284 resident、机械扫描、失败弯路保留、R13 commands/assertion_trace、patch SHA 与真正 R6（original+r5-full+r5-to-r6）clean apply/字节比对、Phase 1 基线误探日志的诚实解释、禁传目录与待收口 manifest/commit/tag/push。区分实现门禁问题与审查输出后才能做的例行收口。输出可原样归档的中文报告，逐项 [BLOCKER]/[MAJOR]/[MINOR]/[INFO]，给证据路径与 GO/NO-GO；不要写文件。
+```
+
+## Phase 2 交付/证据审查完整原始报告
+
+# Phase 2 独立交付/证据审查报告
+
+审查快照：2026-07-24，主仓库 HEAD `bece3dc`（`checkpoint/phase_1`）。本审查只读，未修改文件。
+
+## 结论
+
+- 实现与测试结果：**GO**
+- 当前 Phase 2 收口/进入 Phase 3：**NO-GO**
+- 原因：存在 1 项 `[MAJOR]` 机械扫描证据缺口；此外 manifest、review 处置、commit/tag/push 属审查完成后才能执行的例行收口。
+
+## 发现
+
+### [MAJOR][证据门禁，非实现缺陷] Phase 2 机械扫描仍使用 Phase 1 范围
+
+证据：
+
+- `tests/resident/run_phase_mechanical_scan.sh:42-43` 检查的是 `design-phase-1-exists`，未检查 Phase 2。
+- `tests/resident/run_phase_mechanical_scan.sh:48-52` 的新增实现扫描范围漏掉 Phase 2 核心文件：
+  - `clang/lib/Frontend/FrontendAction.cpp`
+  - `clang/lib/Sema/Sema.cpp`
+- `tests/resident/run_phase_mechanical_scan.sh:66-76` 的测试表清单漏掉：
+  - `extra_contracts=25`
+  - `attribute_matrix=32`
+  - `targeted_matrix=16`
+  - `t21_scan=5`
+- 因此 `docs/test_logs/phase_2_mechanical_scan.log` 的 `TOTAL_FAILURES=0`、`MECHANICAL_SCAN_EXIT=0` 只证明旧扫描范围全绿，不能证明 Phase 2 的 P4 四类扫描完整覆盖。
+
+处置要求：更新扫描范围和 Phase 号，纳入全部 13 张 resident 表并重跑；用新日志替换当前 Phase 2 mechanical evidence，同时修正 `docs/dev_memory/phase_2.md` 中“机械扫描已通过”的表述。该项不表明编译器实现失败，但在修复前阻断 Phase 3。
+
+### [INFO] 构建证据通过
+
+- `docs/test_logs/phase_2_build.log` 完整保留 850 个 build action，结尾为 `BUILD_EXIT=0`。
+- `llvm-build/bin/clang-21` 时间晚于所有 Phase 2 源码修改；专项和 resident 又晚于构建完成，未见“旧二进制跑新测试”问题。
+- 日志中的编译器自身警告来自既有 LLVM 源码，未出现 `FAILED:` 或 ninja 失败。
+
+### [INFO] 70 项专项及失败弯路保留有效
+
+- `docs/test_logs/phase_2_diagnostics_final3/results.csv`：精确 70 行结果，70 PASS、0 FAIL。
+- `summary.txt` 与 `phase_2_diagnostics_final3_console.log` 均确认 exit 0。
+- `commands.log` 有 33 条实际命令；`assertion_trace.log` 有 1,440 行，包含真实返回码、计数、文件存在性和 ELF 符号断言。
+- final1 的 56/70、final2 的 69/70 均原样保留，失败行与 console exit 1 可复核；final3 修正的是断言转义、PCH fixture 和 readelf 精确匹配，没有删除失败历史。
+- PCH 生成/消费阻断、普通 PCH 基线、`-Werror=`/`-Wno-error=`、R8/R9、TU-final、`.c99if` 符号均有原始证据。
+
+### [INFO] 284 项 resident 与 R13 闭合
+
+`docs/test_logs/phase_2_resident/summary.txt` 的 13 张表合计 284：
+
+- 地址 44、VLA 48、warning 76、Release 12、记录格 4；
+- extra 25、T16c 4、parity 6、GNU inline 6、attribute 32、targeted 16、reason 6、T21 5；
+- 全部 `failed=0`，console 为 `PHASE_2_RESIDENT_RUN_EXIT=0`。
+- `commands.log` 700 行，`assertion_trace.log` 28,021 行；trace 可见实际 Clang 路径以及 GCC `xgcc` 展开命令，不是仅写汇总表。
+- 原因顺序包含 `weak,visibility,used,section,address-taken` 等逐字断言。
+
+### [INFO] Patch SHA、真正 R6 clean apply 与字节比对通过
+
+- 当前 `patches/Codex-clang-phase2.patch` SHA-256：
+  `860fc1931b02af047116db942842f824a793471599431c7e9f5db37814021864`
+- 与 `docs/test_logs/phase_2_patch_clean_apply.log` 内记录一致。
+- 日志明确从 original commit `157ff194...` 开始，依次应用：
+  `r5-full → r5-to-r6`。
+- 随后执行 Phase 1 R6 precheck、Phase 2 `git apply --check`、实际 apply、`diff --check`，并对 9 个当前状态文件逐一 `cmp`。
+- 终态为：
+  - `R6_BASE_SEQUENCE=original+r5-full+r5-to-r6`
+  - `PHASE1_R6_PRECHECK=PASS`
+  - `PHASE2_R6_CLEAN_APPLY_CHECK=PASS`
+  - `PHASE2_STATE_BYTE_COMPARE=PASS`
+  - `CLEAN_APPLY_EXIT=0`
+- Phase 2 patch 是 R6→Phase 2 累积增量；不能拿 LLVM original→当前的普通 `git diff` 哈希与其直接比较。
+
+### [INFO] Phase 1 基线误探已诚实说明
+
+- 原始失败保存在 `docs/test_logs/phase_2_phase1_patch_baseline_probe.log`，可见把 R6 增量错误试到 original 树时的真实 apply 错误。
+- `docs/dev_memory/phase_2.md:137-142` 明确说明这是基线身份误判、不是产品失败，也没有篡改成成功日志。
+- 后续真正 R6 clean-apply 已独立证明 Phase 1、Phase 2 patch 基线正确。
+
+### [INFO] 禁传范围当前受控
+
+- `.gitignore` 已覆盖 `llvm/`、`gcc/`、GBS/build 目录、RPM/tar、`.o/.a/.so/.bc/.pch/.exe`。
+- `git ls-files` 未发现已跟踪的源码树、GBS、构建目录、RPM/tar 或 resident 二进制。
+- `llvm/packaging` 无 Phase 2 改动。
+- `gbs.conf`、`gbs_llvm.conf` 仍是未跟踪输入；收口必须使用明确 staging 白名单，不能执行宽泛 `git add .`。
+
+## 审查后例行收口
+
+以下缺失在当前时点是预期状态，不属于实现缺陷，但全部完成前不得宣告 Phase 2 完成：
+
+1. 修复并重跑上述机械扫描 `[MAJOR]`。
+2. 将三路 subagent 原始反馈及处置逐字归档到 `docs/review/phase_2_review_result.md`。
+3. 生成最终 `docs/manifests/phase_2_manifest.txt`，包含最终文件哈希与命令清单。
+4. 更新 `docs/dev_memory/phase_2.md`、`docs/checkpoints.md`。
+5. 创建 `[Phase 2]` commit 和 `checkpoint/phase_2` tag。
+6. 实际重试 push，并归档成功输出或 `[PR_WORKFLOW_ISSUE]` 原始日志。
+
+**最终裁定：当前为证据门禁 NO-GO；修复机械扫描并完成上述例行收口后，可转 GO。**

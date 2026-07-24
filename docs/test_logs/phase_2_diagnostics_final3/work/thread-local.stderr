@@ -1,0 +1,4 @@
+docs/test_logs/phase_2_diagnostics_final3/work/thread-local.c:1:12: warning: C99 inline function 'f' accesses mutable static or internal state; fallback copies may observe different state [-Wc99-inline-static]
+    1 | inline int f(void) {
+      |            ^
+1 warning generated.

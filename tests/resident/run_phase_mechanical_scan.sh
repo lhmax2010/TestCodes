@@ -39,8 +39,8 @@ check section_reference spec-section-3.2-exists rg -q '^### 3\.2 ' "$SPEC"
 check section_reference spec-section-3.4-exists rg -q '^### 3\.4 ' "$SPEC"
 check section_reference spec-section-3.6-exists rg -q '^### 3\.6 ' "$SPEC"
 check section_reference spec-section-5-exists rg -q '^## 5\.' "$SPEC"
-check section_reference design-phase-1-exists \
-  rg -q '^### Phase 1:' "$ROOT/docs/design.md"
+check section_reference design-phase-2-exists \
+  rg -q '^### Phase 2:' "$ROOT/docs/design.md"
 
 # 3. Old hook/mechanism wording is forbidden only in added implementation
 # lines. Existing unrelated LLVM uses are intentionally outside this scan.
@@ -48,8 +48,12 @@ ADDED="$RESULTS/mechanical_added_implementation_lines.txt"
 git -C "$ROOT/llvm" diff -U0 -- \
   clang/include/clang/Basic \
   clang/include/clang/Driver/Options.td \
+  clang/lib/Basic/Diagnostic.cpp \
   clang/lib/CodeGen/CodeGenModule.cpp \
-  clang/lib/Driver/ToolChains/Clang.cpp |
+  clang/lib/Driver/ToolChains/Clang.cpp \
+  clang/lib/Frontend/CompilerInvocation.cpp \
+  clang/lib/Frontend/FrontendAction.cpp \
+  clang/lib/Sema/Sema.cpp |
   sed -n '/^+++ /d; s/^+//p' >"$ADDED"
 check old_hook no-handle-translation-unit \
   bash -c '! rg -n "HandleTranslationUnit" "$1"' _ "$ADDED"
@@ -61,6 +65,20 @@ check old_hook release-finalizer-present \
   rg -q 'finalizeC99InlineFallbacks\(\*this\)' "$ADDED"
 check old_hook per-use-callee-present \
   rg -q 'isCallee\(&U\)' "$ADDED"
+check phase_2_hook tu-final-static-diagnostic-present \
+  rg -q 'diagnoseC99InlineStaticState\(\*this\)' "$ADDED"
+check phase_2_hook r7a-warning-only-without-state-mutation \
+  rg -q 'setWarningOnly\(\)' "$ADDED"
+check phase_2_hook pch-generation-guard-present \
+  rg -q 'ProgramAction == frontend::GeneratePCH' "$ADDED"
+check phase_2_hook pch-consumption-guard-present \
+  rg -q 'ImplicitPCHInclude\.empty\(\)' "$ADDED"
+check phase_2_hook pch-chain-guard-present \
+  rg -q 'ChainedIncludes\.empty\(\)' "$ADDED"
+check phase_2_hook pch-direct-ast-guard-present \
+  rg -q 'RequestedC99InlineFallback.*getLangOpts\(\)\.CPlusPlus' "$ADDED"
+check phase_2_hook r7a-transitive-risk-wording-present \
+  rg -q 'transitive state-binding risk' "$ADDED"
 
 # 4. Test IDs and frozen minimum row counts must be exact and unique.
 declare -A EXPECTED=(
@@ -69,10 +87,14 @@ declare -A EXPECTED=(
   [warning_matrix]=76
   [release_matrix]=12
   [record_cells]=4
+  [extra_contracts]=25
   [dual_compiler_contracts]=4
   [parity_matrix]=6
   [gnu_inline_matrix]=6
+  [attribute_matrix]=32
+  [targeted_matrix]=16
   [reason_matrix]=6
+  [t21_scan]=5
 )
 for table in "${!EXPECTED[@]}"; do
   csv="$RESULTS/$table.csv"
@@ -85,6 +107,13 @@ for table in "${!EXPECTED[@]}"; do
   check test_id "$table-zero-failures" \
     bash -c '! rg -q ",fail," "$1"' _ "$csv"
 done
+
+check phase_2_test diagnostics-total-159 \
+  rg -q '^PHASE_2_DIAGNOSTICS_TOTAL=159$' \
+  "$ROOT/docs/test_logs/phase_2_diagnostics_final9/summary.txt"
+check phase_2_test diagnostics-zero-failures \
+  rg -q '^PHASE_2_DIAGNOSTICS_FAIL=0$' \
+  "$ROOT/docs/test_logs/phase_2_diagnostics_final9/summary.txt"
 
 printf 'TOTAL_FAILURES=%s\n' "$FAILURES"
 [[ "$FAILURES" -eq 0 ]]

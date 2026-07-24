@@ -1,0 +1,38 @@
+
+docs/test_logs/phase_2_resident/raw/release_coverage_O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   b:	48 8b 05 00 00 00 00 	mov    0x0(%rip),%rax        # 12 <g+0x12>
+			e: R_X86_64_PC32	__llvm_prf_cnts-0x4
+  12:	48 83 c0 01          	add    $0x1,%rax
+  16:	48 89 05 00 00 00 00 	mov    %rax,0x0(%rip)        # 1d <g+0x1d>
+			19: R_X86_64_PC32	__llvm_prf_cnts-0x4
+  1d:	8b 7d fc             	mov    -0x4(%rbp),%edi
+  20:	e8 00 00 00 00       	call   25 <g+0x25>
+			21: R_X86_64_PLT32	f.c99if-0x4
+  25:	48 83 c4 10          	add    $0x10,%rsp
+  29:	5d                   	pop    %rbp
+  2a:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   7:	48 8b 05 00 00 00 00 	mov    0x0(%rip),%rax        # e <f.c99if+0xe>
+			a: R_X86_64_PC32	__profc_f-0x4
+   e:	48 83 c0 01          	add    $0x1,%rax
+  12:	48 89 05 00 00 00 00 	mov    %rax,0x0(%rip)        # 19 <f.c99if+0x19>
+			15: R_X86_64_PC32	__profc_f-0x4
+  19:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  1c:	83 c0 01             	add    $0x1,%eax
+  1f:	5d                   	pop    %rbp
+  20:	c3                   	ret

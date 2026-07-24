@@ -1,0 +1,528 @@
+diff --git a/clang/include/clang/Basic/Diagnostic.h b/clang/include/clang/Basic/Diagnostic.h
+index c7a627600f3ccb81a0d5fcede01cd16d60dcabdd..619aa3114ee2e79b97b297086776104120ca95ef 100644
+--- a/clang/include/clang/Basic/Diagnostic.h
++++ b/clang/include/clang/Basic/Diagnostic.h
+@@ -1254,6 +1254,10 @@ class DiagnosticBuilder : public StreamingDiagnostic {
+   /// call to ForceEmit.
+   mutable bool IsForceEmit = false;
+ 
++  /// Keep this warning at warning severity even when its diagnostic mapping
++  /// was promoted to error. Ignored mappings remain ignored.
++  mutable bool IsWarningOnly = false;
++
+   DiagnosticBuilder() = default;
+ 
+   DiagnosticBuilder(DiagnosticsEngine *DiagObj, SourceLocation DiagLoc,
+@@ -1265,6 +1269,7 @@ protected:
+     DiagObj = nullptr;
+     IsActive = false;
+     IsForceEmit = false;
++    IsWarningOnly = false;
+   }
+ 
+   /// Determine whether this diagnostic is still active.
+@@ -1327,6 +1332,16 @@ public:
+     return *this;
+   }
+ 
++  /// Emit an enabled warning as a warning, never as an error or fatal error.
++  ///
++  /// This does not override an ignored mapping and does not mutate diagnostic
++  /// state. It is intended for diagnostics whose contract explicitly excludes
++  /// promotion by -Werror.
++  const DiagnosticBuilder &setWarningOnly() const {
++    IsWarningOnly = true;
++    return *this;
++  }
++
+   void addFlagValue(StringRef V) const { FlagValue = std::string(V); }
+ };
+ 
+diff --git a/clang/include/clang/Basic/DiagnosticFrontendKinds.td b/clang/include/clang/Basic/DiagnosticFrontendKinds.td
+index 8a8db27490f0677ff6c5d23ce3c4d16cb448c48a..9b13b26c603ee252d2383de4b4d39c13f982c183 100644
+--- a/clang/include/clang/Basic/DiagnosticFrontendKinds.td
++++ b/clang/include/clang/Basic/DiagnosticFrontendKinds.td
+@@ -130,6 +130,9 @@ def warn_fe_unable_to_open_stats_file : Warning<
+     InGroup<DiagGroup<"unable-to-open-stats-file">>;
+ def err_fe_no_pch_in_dir : Error<
+     "no suitable precompiled header file found in directory '%0'">;
++def err_c99_inline_fallback_with_pch : Error<
++  "-fc99-inline-fallback is not supported when generating or consuming a "
++  "precompiled header">;
+ def err_fe_action_not_available : Error<
+     "action %0 not compiled in">;
+ def err_fe_invalid_multiple_actions : Error<
+diff --git a/clang/include/clang/Basic/DiagnosticGroups.td b/clang/include/clang/Basic/DiagnosticGroups.td
+index 138c7a1a5df8a8a1d5ebd8c491f1beec6e0c58b3..82d75afd37be1e3827503ad11c33b6b3ee886b64 100644
+--- a/clang/include/clang/Basic/DiagnosticGroups.td
++++ b/clang/include/clang/Basic/DiagnosticGroups.td
+@@ -805,6 +805,7 @@ def SuspiciousMemaccess : DiagGroup<"suspicious-memaccess",
+ def StaticInInline : DiagGroup<"static-in-inline">;
+ def StaticLocalInInline : DiagGroup<"static-local-in-inline">;
+ def C99InlineFallback : DiagGroup<"c99-inline-fallback">;
++def C99InlineStatic : DiagGroup<"c99-inline-static">;
+ def UniqueObjectDuplication : DiagGroup<"unique-object-duplication"> {
+   code Documentation = [{
+ Warns when objects which are supposed to be globally unique might get duplicated
+diff --git a/clang/include/clang/Basic/DiagnosticSemaKinds.td b/clang/include/clang/Basic/DiagnosticSemaKinds.td
+index ef7a4750e3b2c23535c43999b81856a0dc4be184..c77bfc350c238b5c2a31aed812293a67a77f1eca 100644
+--- a/clang/include/clang/Basic/DiagnosticSemaKinds.td
++++ b/clang/include/clang/Basic/DiagnosticSemaKinds.td
+@@ -6279,6 +6279,19 @@ def warn_c99_inline_fallback_excluded : Warning<
+ def warn_c99_inline_fallback_emitted : Warning<
+   "C99 inline function %q0 emitted a renamed fallback external definition">,
+   InGroup<C99InlineFallback>, DefaultIgnore;
++def note_c99_inline_fallback_gnu_inline : Note<
++  "C99 inline fallback is inactive because GNU89 inline semantics apply to "
++  "inline function %q0">;
++def err_c99_inline_fallback_symbol_collision : Error<
++  "cannot emit C99 inline fallback for %q0 because symbol %1 already exists">;
++def warn_c99_inline_static_mutable : Warning<
++  "C99 inline function %q0 accesses mutable static or internal state; "
++  "fallback copies may observe different state">,
++  InGroup<C99InlineStatic>, DefaultIgnore;
++def warn_c99_inline_static_immutable : Warning<
++  "C99 inline function %q0 references immutable internal state; fallback "
++  "COMDAT selection has a transitive state-binding risk">,
++  InGroup<C99InlineStatic>, DefaultIgnore;
+ def err_undefined_inline_var : Error<"inline variable %q0 is not defined">;
+ def note_used_here : Note<"used here">;
+ 
+diff --git a/clang/include/clang/Basic/LangOptions.def b/clang/include/clang/Basic/LangOptions.def
+index 1582cd28062f5dc876cb1d72249462fe4e7d1c6c..7bfde02bf9ddc8bb15e49d8c1e5e3f4e1ee2dc67 100644
+--- a/clang/include/clang/Basic/LangOptions.def
++++ b/clang/include/clang/Basic/LangOptions.def
+@@ -186,7 +186,7 @@ VALUE_LANGOPT(PIE                    , 1, 0, Compatible, "is pie")
+ LANGOPT(ROPI                         , 1, 0, NotCompatible, "Read-only position independence")
+ LANGOPT(RWPI                         , 1, 0, NotCompatible, "Read-write position independence")
+ LANGOPT(GNUInline                    , 1, 0, Compatible, "GNU inline semantics")
+-LANGOPT(C99InlineFallback            , 1, 0, Compatible, "C99 inline fallback emission")
++LANGOPT(C99InlineFallback            , 1, 0, Benign, "C99 inline fallback emission")
+ LANGOPT(NoInlineDefine               , 1, 0, Compatible, "__NO_INLINE__ predefined macro")
+ LANGOPT(Deprecated                   , 1, 0, Compatible, "__DEPRECATED predefined macro")
+ LANGOPT(FastMath                     , 1, 0, Compatible, "fast FP math optimizations, and __FAST_MATH__ predefined macro")
+diff --git a/clang/include/clang/Driver/Options.td b/clang/include/clang/Driver/Options.td
+index 2e2db8f0379b713cab3d3047d12aa9eb822a9613..533b83acb925209640e0cc8cc4d49ef0aa31e339 100644
+--- a/clang/include/clang/Driver/Options.td
++++ b/clang/include/clang/Driver/Options.td
+@@ -2871,7 +2871,7 @@ defm c99_inline_fallback : BoolFOption<"c99-inline-fallback",
+   LangOpts<"C99InlineFallback">, DefaultFalse,
+   PosFlag<SetTrue, [], [ClangOption, CC1Option],
+           "Emit renamed hidden COMDAT fallback definitions for C99 inline definitions">,
+-  NegFlag<SetFalse>>, ShouldParseIf<!strconcat("!", cplusplus.KeyPath)>;
++  NegFlag<SetFalse>>;
+ def fgnu_runtime : Flag<["-"], "fgnu-runtime">, Group<f_Group>,
+   HelpText<"Generate output compatible with the standard GNU Objective-C runtime">;
+ // This used to be a standalone flag but is now mapped to
+diff --git a/clang/lib/Basic/Diagnostic.cpp b/clang/lib/Basic/Diagnostic.cpp
+index e33e843db6a44c52f8db5c421a68741a21a577a8..f14db18eef6aa5b54d3c1732c40b82e00fae8323 100644
+--- a/clang/lib/Basic/Diagnostic.cpp
++++ b/clang/lib/Basic/Diagnostic.cpp
+@@ -681,6 +681,8 @@ bool DiagnosticsEngine::ProcessDiag(const DiagnosticBuilder &DiagBuilder) {
+   // Figure out the diagnostic level of this message.
+   unsigned DiagID = Info.getID();
+   Level DiagLevel = getDiagnosticLevel(DiagID, Info.getLocation());
++  if (DiagBuilder.IsWarningOnly && DiagLevel >= Error)
++    DiagLevel = Warning;
+ 
+   // Update counts for DiagnosticErrorTrap even if a fatal error occurred
+   // or diagnostics are suppressed.
+@@ -758,6 +760,8 @@ bool DiagnosticsEngine::EmitDiagnostic(const DiagnosticBuilder &DB,
+ 
+     // Figure out the diagnostic level of this message.
+     Level DiagLevel = getDiagnosticLevel(Info.getID(), Info.getLocation());
++    if (DB.IsWarningOnly && DiagLevel >= Error)
++      DiagLevel = Warning;
+ 
+     // Emit the diagnostic regardless of suppression level.
+     Emitted = DiagLevel != Ignored;
+@@ -790,6 +794,7 @@ DiagnosticBuilder::DiagnosticBuilder(const DiagnosticBuilder &D)
+   Allocator = D.Allocator;
+   IsActive = D.IsActive;
+   IsForceEmit = D.IsForceEmit;
++  IsWarningOnly = D.IsWarningOnly;
+   D.Clear();
+ }
+ 
+diff --git a/clang/lib/CodeGen/CodeGenModule.cpp b/clang/lib/CodeGen/CodeGenModule.cpp
+index 513b02be5078c5c006dfe771d85f21b3f45911d8..755b91e84498fa4a0f346c8b99054274ee06d85d 100644
+--- a/clang/lib/CodeGen/CodeGenModule.cpp
++++ b/clang/lib/CodeGen/CodeGenModule.cpp
+@@ -2342,10 +2342,33 @@ static bool hasExplicitC99InlineFallbackVisibility(const FunctionDecl *FD) {
+   return false;
+ }
+ 
++// Recognize the source shape that would be a C99 inline definition without
++// consulting the active GNU89-vs-C99 linkage mode.  This is used only for the
++// GNU89 no-op note; the actual rewrite path below continues to use Clang's
++// authoritative GVA classification.
++static bool isPotentialC99InlineFallbackDefinition(const FunctionDecl *FD) {
++  const FunctionDecl *Def = nullptr;
++  if (FD->isMain() || !FD->hasBody(Def) || !Def || Def->isInvalidDecl() ||
++      !Def->isInlineSpecified() || Def->getStorageClass() == SC_Static ||
++      hasC99InlineFallbackAttr<GNUInlineAttr>(FD))
++    return false;
++
++  for (const FunctionDecl *Redecl : FD->redecls()) {
++    if (!Redecl->getLexicalDeclContext()->isTranslationUnit() ||
++        Redecl->isImplicit())
++      continue;
++    if (!Redecl->isInlineSpecified() ||
++        Redecl->getStorageClass() == SC_Extern)
++      return false;
++  }
++  return true;
++}
++
+ static bool isC99InlineFallbackCandidate(CodeGenModule &CGM,
+                                          const FunctionDecl *FD) {
+   const ASTContext &Ctx = CGM.getContext();
+-  if (Ctx.getLangOpts().CPlusPlus || Ctx.getLangOpts().GNUInline ||
++  if (FD->isMain() || Ctx.getLangOpts().CPlusPlus ||
++      Ctx.getLangOpts().GNUInline ||
+       hasC99InlineFallbackAttr<GNUInlineAttr>(FD))
+     return false;
+ 
+@@ -2407,9 +2430,10 @@ static bool hasOnlyC99InlineFallbackDirectCalls(llvm::GlobalValue *GV) {
+     return false;
+ 
+   bool HasDirectCall = false;
+-  for (llvm::User *User : GV->users()) {
++  for (llvm::Use &U : GV->uses()) {
++    llvm::User *User = U.getUser();
+     const auto *Call = dyn_cast<llvm::CallBase>(User);
+-    if (Call && Call->getCalledOperand() == GV) {
++    if (Call && Call->isCallee(&U)) {
+       HasDirectCall = true;
+       continue;
+     }
+@@ -2427,10 +2451,14 @@ static bool isC99InlineFallbackRetentionUse(
+   if (!Visited.insert(User).second)
+     return true;
+ 
+-  if (const auto *GV = dyn_cast<llvm::GlobalVariable>(User))
+-    return GV->getName() == "llvm.used" ||
+-           GV->getName() == "llvm.compiler.used" ||
+-           GV->getName() == "llvm.global.annotations";
++  if (const auto *GV = dyn_cast<llvm::GlobalVariable>(User)) {
++    bool IsKnownRetentionName =
++        GV->getName() == "llvm.used" ||
++        GV->getName() == "llvm.compiler.used" ||
++        GV->getName() == "llvm.global.annotations";
++    return IsKnownRetentionName && GV->hasAppendingLinkage() &&
++           GV->getSection() == "llvm.metadata";
++  }
+ 
+   const auto *C = dyn_cast<llvm::Constant>(User);
+   if (!C || C->use_empty())
+@@ -2445,9 +2473,10 @@ static bool hasC99InlineFallbackRuntimeNonCallUse(llvm::GlobalValue *GV) {
+   if (!GV)
+     return false;
+ 
+-  for (llvm::User *User : GV->users()) {
++  for (llvm::Use &U : GV->uses()) {
++    llvm::User *User = U.getUser();
+     if (const auto *Call = dyn_cast<llvm::CallBase>(User))
+-      if (Call->getCalledOperand() == GV)
++      if (Call->isCallee(&U))
+         continue;
+ 
+     llvm::SmallPtrSet<const llvm::User *, 8> Visited;
+@@ -2468,13 +2497,36 @@ static void finalizeC99InlineFallbacks(CodeGenModule &CGM) {
+   const LangOptions &LangOpts = CGM.getLangOpts();
+   DiagnosticsEngine &Diags = CGM.getDiags();
+   bool EnableFallback = LangOpts.C99InlineFallback;
+-  bool Warn = !Diags.isIgnored(diag::warn_c99_inline_fallback_inventory,
+-                               SourceLocation());
+-  if ((!EnableFallback && !Warn) || LangOpts.CPlusPlus || LangOpts.GNUInline)
++  if (LangOpts.CPlusPlus)
+     return;
+ 
+   llvm::SmallPtrSet<const FunctionDecl *, 32> Seen;
+   TranslationUnitDecl *TU = CGM.getContext().getTranslationUnitDecl();
++  if (LangOpts.GNUInline) {
++    if (!EnableFallback)
++      return;
++    for (Decl *D : TU->decls()) {
++      auto *FD = dyn_cast<FunctionDecl>(D);
++      if (!FD)
++        continue;
++      const FunctionDecl *Def = nullptr;
++      if (FD->hasBody(Def) && Def &&
++          Seen.insert(Def->getCanonicalDecl()).second &&
++          isPotentialC99InlineFallbackDefinition(Def)) {
++        // Notes normally attach to a preceding diagnostic and are suppressed
++        // when there is none.  R2 is deliberately a standalone TU-final note.
++        bool LastDiagnosticWasIgnored = Diags.isLastDiagnosticIgnored();
++        Diags.setLastDiagnosticIgnored(false);
++        Diags.Report(Def->getLocation(),
++                     diag::note_c99_inline_fallback_gnu_inline)
++            << Def;
++        Diags.setLastDiagnosticIgnored(LastDiagnosticWasIgnored);
++        break;
++      }
++    }
++    return;
++  }
++
+   for (Decl *D : TU->decls()) {
+     auto *FD = dyn_cast<FunctionDecl>(D);
+     if (!FD)
+@@ -2488,6 +2540,11 @@ static void finalizeC99InlineFallbacks(CodeGenModule &CGM) {
+         !isC99InlineFallbackCandidate(CGM, Def))
+       continue;
+ 
++    bool WarnAtDefinition =
++        !Diags.isIgnored(diag::warn_c99_inline_fallback_inventory,
++                         Def->getLocation());
++    if (!EnableFallback && !WarnAtDefinition)
++      continue;
+     llvm::GlobalValue *OriginalGV =
+         CGM.GetGlobalValue(CGM.getMangledName(GlobalDecl(Def)));
+ 
+@@ -2504,20 +2561,36 @@ static void finalizeC99InlineFallbacks(CodeGenModule &CGM) {
+     bool Rewrite = EnableFallback && Reasons.empty() && HasOnlyDirectCalls;
+     if (Rewrite) {
+       auto *Fn = dyn_cast<llvm::Function>(OriginalGV);
+-      if (!Fn || Fn->isDeclaration())
++      if (!Fn || Fn->isDeclaration()) {
++        if (WarnAtDefinition) {
++          llvm::SmallVector<StringRef, 1> RewriteReasons;
++          RewriteReasons.push_back(Fn ? "declaration" : "alias");
++          std::string ReasonText =
++              formatC99InlineFallbackExclusions(RewriteReasons);
++          Diags.Report(Def->getLocation(),
++                       diag::warn_c99_inline_fallback_excluded)
++              << Def << ReasonText;
++        }
+         continue;
++      }
+ 
+       std::string FallbackName = (Fn->getName() + ".c99if").str();
++      if (CGM.getModule().getNamedValue(FallbackName)) {
++        Diags.Report(Def->getLocation(),
++                     diag::err_c99_inline_fallback_symbol_collision)
++            << Def << FallbackName;
++        continue;
++      }
+       Fn->setName(FallbackName);
+       applyC99InlineFallbackAttributes(CGM, Fn);
+-      if (Warn)
++      if (WarnAtDefinition)
+         Diags.Report(Def->getLocation(),
+                      diag::warn_c99_inline_fallback_emitted)
+             << Def;
+       continue;
+     }
+ 
+-    if (!Warn || !Referenced)
++    if (!WarnAtDefinition || !Referenced)
+       continue;
+ 
+     std::string ReasonText = formatC99InlineFallbackExclusions(Reasons);
+diff --git a/clang/lib/Frontend/CompilerInvocation.cpp b/clang/lib/Frontend/CompilerInvocation.cpp
+index 08f3b7a7fcc49df262004497c5a3ee70f231b0b4..2ac1e392038b924263336dfbaec51c6c24c30f00 100644
+--- a/clang/lib/Frontend/CompilerInvocation.cpp
++++ b/clang/lib/Frontend/CompilerInvocation.cpp
+@@ -3751,6 +3751,11 @@ void CompilerInvocationBase::GenerateLangArgs(const LangOptions &Opts,
+   if (IK.getFormat() == InputKind::Precompiled ||
+       IK.getLanguage() == Language::LLVM_IR ||
+       IK.getLanguage() == Language::CIR) {
++    // Keep the explicit request through assert-build CC1 argument round-trip.
++    // FrontendAction needs it to reject C precompiled input after inspecting
++    // the serialized language mode.
++    if (Opts.C99InlineFallback)
++      GenerateArg(Consumer, OPT_fc99_inline_fallback);
+     if (Opts.ObjCAutoRefCount)
+       GenerateArg(Consumer, OPT_fobjc_arc);
+     if (Opts.PICLevel != 0)
+@@ -4059,6 +4064,14 @@ bool CompilerInvocation::ParseLangArgs(LangOptions &Opts, ArgList &Args,
+   if (IK.getFormat() == InputKind::Precompiled ||
+       IK.getLanguage() == Language::LLVM_IR ||
+       IK.getLanguage() == Language::CIR) {
++    // Most language options come from a precompiled input.  This option must
++    // also retain its command-line value so FrontendAction can reject the
++    // unsupported C flag + PCH combination before any candidate state is
++    // silently lost.
++    Opts.C99InlineFallback =
++        Args.hasFlag(OPT_fc99_inline_fallback,
++                     OPT_fno_c99_inline_fallback, false);
++
+     // ObjCAAutoRefCount and Sanitize LangOpts are used to setup the
+     // PassManager in BackendUtil.cpp. They need to be initialized no matter
+     // what the input type is.
+diff --git a/clang/lib/Frontend/FrontendAction.cpp b/clang/lib/Frontend/FrontendAction.cpp
+index f5996a8e1e88bf3fd2c1d63b48a59a43ebe1e02f..045121845c8d50d2ad26bc697642e3c5c803c185 100644
+--- a/clang/lib/Frontend/FrontendAction.cpp
++++ b/clang/lib/Frontend/FrontendAction.cpp
+@@ -760,6 +760,15 @@ bool FrontendAction::BeginSourceFile(CompilerInstance &CI,
+   if (!BeginInvocation(CI))
+     return false;
+ 
++  bool RequestedC99InlineFallback = CI.getLangOpts().C99InlineFallback;
++  if (RequestedC99InlineFallback && !CI.getLangOpts().CPlusPlus &&
++      (CI.getFrontendOpts().ProgramAction == frontend::GeneratePCH ||
++       !CI.getPreprocessorOpts().ImplicitPCHInclude.empty() ||
++       !CI.getPreprocessorOpts().ChainedIncludes.empty())) {
++    CI.getDiagnostics().Report(diag::err_c99_inline_fallback_with_pch);
++    return false;
++  }
++
+   // If we're replaying the build of an AST file, import it and set up
+   // the initial state from its build.
+   if (ReplayASTFile) {
+@@ -778,6 +787,10 @@ bool FrontendAction::BeginSourceFile(CompilerInstance &CI,
+         nullptr, ASTDiags, CI.getFileSystemOpts(), CI.getHeaderSearchOpts());
+     if (!AST)
+       return false;
++    if (RequestedC99InlineFallback && !AST->getLangOpts().CPlusPlus) {
++      CI.getDiagnostics().Report(diag::err_c99_inline_fallback_with_pch);
++      return false;
++    }
+ 
+     // Options relating to how we treat the input (but not what we do with it)
+     // are inherited from the AST unit.
+@@ -847,6 +860,10 @@ bool FrontendAction::BeginSourceFile(CompilerInstance &CI,
+ 
+     if (!AST)
+       return false;
++    if (RequestedC99InlineFallback && !AST->getLangOpts().CPlusPlus) {
++      CI.getDiagnostics().Report(diag::err_c99_inline_fallback_with_pch);
++      return false;
++    }
+ 
+     // Inform the diagnostic client we are processing a source file.
+     CI.getDiagnosticClient().BeginSourceFile(CI.getLangOpts(), nullptr);
+diff --git a/clang/lib/Sema/Sema.cpp b/clang/lib/Sema/Sema.cpp
+index 56608e990fd5002eebf3dbf753d98fa5ff280031..6305977255c93c129e06f1a5f9ffad7bbf373af2 100644
+--- a/clang/lib/Sema/Sema.cpp
++++ b/clang/lib/Sema/Sema.cpp
+@@ -14,6 +14,7 @@
+ #include "UsedDeclVisitor.h"
+ #include "clang/AST/ASTContext.h"
+ #include "clang/AST/ASTDiagnostic.h"
++#include "clang/AST/RecursiveASTVisitor.h"
+ #include "clang/AST/Decl.h"
+ #include "clang/AST/DeclCXX.h"
+ #include "clang/AST/DeclFriend.h"
+@@ -1169,6 +1170,111 @@ void Sema::ActOnStartOfTranslationUnit() {
+     HandleStartOfHeaderUnit();
+ }
+ 
++template <typename AttrTy>
++static bool hasC99InlineStaticAttr(const FunctionDecl *FD) {
++  for (const FunctionDecl *Redecl : FD->redecls())
++    if (Redecl->hasAttr<AttrTy>())
++      return true;
++  return false;
++}
++
++static bool isC99InlineStaticCandidate(ASTContext &Context,
++                                       const FunctionDecl *FD) {
++  if (FD->isMain() || Context.getLangOpts().CPlusPlus ||
++      Context.getLangOpts().GNUInline ||
++      hasC99InlineStaticAttr<GNUInlineAttr>(FD))
++    return false;
++
++  const FunctionDecl *Def = nullptr;
++  if (!FD->hasBody(Def) || !Def || !Def->isInlined() ||
++      Def->isInvalidDecl() || !Def->isExternallyVisible() ||
++      Def->isInlineDefinitionExternallyVisible())
++    return false;
++
++  return Context.GetGVALinkageForFunction(Def) == GVA_AvailableExternally;
++}
++
++class C99InlineStaticVisitor
++    : public RecursiveASTVisitor<C99InlineStaticVisitor> {
++public:
++  bool HasMutableState = false;
++  bool HasImmutableInternalState = false;
++
++  bool VisitVarDecl(const VarDecl *VD) {
++    if (VD->isLocalVarDecl() && !VD->hasExternalStorage() &&
++        (VD->getStorageDuration() == SD_Static ||
++         VD->getStorageDuration() == SD_Thread) &&
++        !VD->getType().isConstQualified())
++      HasMutableState = true;
++    return true;
++  }
++
++  bool VisitDeclRefExpr(const DeclRefExpr *DRE) {
++    const auto *ND = dyn_cast<NamedDecl>(DRE->getDecl());
++    if (!ND || ND->getFormalLinkage() != Linkage::Internal)
++      return true;
++
++    if (const auto *VD = dyn_cast<VarDecl>(ND)) {
++      if (VD->getType().isConstQualified())
++        HasImmutableInternalState = true;
++      else
++        HasMutableState = true;
++    } else if (isa<FunctionDecl>(ND)) {
++      HasImmutableInternalState = true;
++    }
++    return true;
++  }
++
++  bool VisitStringLiteral(const StringLiteral *) {
++    HasImmutableInternalState = true;
++    return true;
++  }
++};
++
++static void diagnoseC99InlineStaticState(Sema &S) {
++  if (S.getLangOpts().CPlusPlus || S.getLangOpts().GNUInline)
++    return;
++
++  llvm::SmallPtrSet<const FunctionDecl *, 32> Seen;
++  for (Decl *D : S.getASTContext().getTranslationUnitDecl()->decls()) {
++    const auto *FD = dyn_cast<FunctionDecl>(D);
++    const FunctionDecl *Def = nullptr;
++    if (!FD || !FD->hasBody(Def) || !Def)
++      continue;
++
++    const FunctionDecl *Canonical = Def->getCanonicalDecl();
++    if (!Seen.insert(Canonical).second ||
++        !isC99InlineStaticCandidate(S.getASTContext(), Def))
++      continue;
++
++    SourceLocation Loc = Def->getLocation();
++    bool DiagnoseMutable =
++        !S.getDiagnostics().isIgnored(diag::warn_c99_inline_static_mutable,
++                                     Loc);
++    bool DiagnoseImmutable =
++        !S.getDiagnostics().isIgnored(diag::warn_c99_inline_static_immutable,
++                                     Loc);
++    if (!DiagnoseMutable && !DiagnoseImmutable)
++      continue;
++
++    C99InlineStaticVisitor Visitor;
++    Visitor.TraverseStmt(Def->getBody());
++    if (DiagnoseMutable && Visitor.HasMutableState)
++      S.Diag(Loc, diag::warn_c99_inline_static_mutable) << Def;
++    if (DiagnoseImmutable && Visitor.HasImmutableInternalState) {
++      // D2 deliberately keeps the R7a transitive-state diagnostic a warning
++      // even when the shared -Wc99-inline-static group is promoted for
++      // R6/R7b deployment. The per-emission severity cap preserves the
++      // definition location's ignored/enabled state without appending a
++      // retroactive diagnostic state transition at TU end.
++      S.getDiagnostics()
++          .Report(Loc, diag::warn_c99_inline_static_immutable)
++          .setWarningOnly()
++          << Def;
++    }
++  }
++}
++
+ void Sema::ActOnEndOfTranslationUnitFragment(TUFragmentKind Kind) {
+   if (Kind == TUFragmentKind::Global) {
+     // Perform Pending Instantiations at the end of global module fragment so
+@@ -1495,6 +1601,8 @@ void Sema::ActOnEndOfTranslationUnit() {
+   if (LangOpts.HLSL)
+     HLSL().ActOnEndOfTranslationUnit(getASTContext().getTranslationUnitDecl());
+ 
++  diagnoseC99InlineStaticState(*this);
++
+   // If there were errors, disable 'unused' warnings since they will mostly be
+   // noise. Don't warn for a use from a module: either we should warn on all
+   // file-scope declarations in modules or not at all, but whether the

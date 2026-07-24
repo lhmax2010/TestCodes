@@ -1,0 +1,68 @@
+COMMAND=Phase 2 delivery scope and forbidden-file audit
+HEAD=bece3dcf300fabd1056c19eb92e3a9d7767a7b23
+BRANCH=bench/Codex
+REMOTE=git@github.com:lhmax2010/TestCodes.git
+FORBIDDEN_TRACKED_BEGIN
+FORBIDDEN_TRACKED_END
+FORBIDDEN_TRACKED_COUNT=0
+MLGO_PACKAGING_DIFF_BEGIN
+MLGO_PACKAGING_DIFF_END
+ROOT_STATUS_BEGIN
+ M .gitignore
+ M docs/design_changes/conflict_log.md
+ M tests/resident/run_phase_mechanical_scan.sh
+?? docs/dev_memory/phase_2.md
+?? docs/review/phase_2_review_result.md
+?? docs/review/raw/
+?? docs/test_logs/phase_2_build.log
+?? docs/test_logs/phase_2_build_after_review1.log
+?? docs/test_logs/phase_2_build_after_review2.log
+?? docs/test_logs/phase_2_build_after_review3.log
+?? docs/test_logs/phase_2_build_after_review4.log
+?? docs/test_logs/phase_2_build_after_review5.log
+?? docs/test_logs/phase_2_delivery_audit.log
+?? docs/test_logs/phase_2_diagnostics_console.log
+?? docs/test_logs/phase_2_diagnostics_final1/
+?? docs/test_logs/phase_2_diagnostics_final2/
+?? docs/test_logs/phase_2_diagnostics_final2_console.log
+?? docs/test_logs/phase_2_diagnostics_final3/
+?? docs/test_logs/phase_2_diagnostics_final3_console.log
+?? docs/test_logs/phase_2_diagnostics_final4/
+?? docs/test_logs/phase_2_diagnostics_final4_console.log
+?? docs/test_logs/phase_2_diagnostics_final5/
+?? docs/test_logs/phase_2_diagnostics_final5_console.log
+?? docs/test_logs/phase_2_diagnostics_final6/
+?? docs/test_logs/phase_2_diagnostics_final6_console.log
+?? docs/test_logs/phase_2_diagnostics_final7/
+?? docs/test_logs/phase_2_diagnostics_final7_console.log
+?? docs/test_logs/phase_2_diagnostics_final8/
+?? docs/test_logs/phase_2_diagnostics_final8_console.log
+?? docs/test_logs/phase_2_diagnostics_final9/
+?? docs/test_logs/phase_2_diagnostics_final9_console.log
+?? docs/test_logs/phase_2_direct_ast_after_review4.log
+?? docs/test_logs/phase_2_direct_ast_after_review4.stderr
+?? docs/test_logs/phase_2_direct_ast_after_review4.stdout
+?? docs/test_logs/phase_2_final_build_provenance.log
+?? docs/test_logs/phase_2_final_build_provenance_final2.log
+?? docs/test_logs/phase_2_llvm_diff_check.log
+?? docs/test_logs/phase_2_llvm_diff_check_final.log
+?? docs/test_logs/phase_2_llvm_diff_check_final2.log
+?? docs/test_logs/phase_2_mechanical_scan.log
+?? docs/test_logs/phase_2_mechanical_scan_final.log
+?? docs/test_logs/phase_2_mechanical_scan_final2.log
+?? docs/test_logs/phase_2_patch_clean_apply.log
+?? docs/test_logs/phase_2_patch_clean_apply_final.log
+?? docs/test_logs/phase_2_patch_clean_apply_final2.log
+?? docs/test_logs/phase_2_phase1_patch_baseline_probe.log
+?? docs/test_logs/phase_2_resident/
+?? docs/test_logs/phase_2_resident_console.log
+?? docs/test_logs/phase_2_resident_final/
+?? docs/test_logs/phase_2_resident_final2/
+?? docs/test_logs/phase_2_resident_final2_console.log
+?? docs/test_logs/phase_2_resident_final_console.log
+?? gbs.conf
+?? gbs_llvm.conf
+?? patches/Codex-clang-phase2.patch
+?? tests/diagnostics/
+ROOT_STATUS_END
+DELIVERY_AUDIT=PASS

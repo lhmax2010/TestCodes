@@ -1,0 +1,3 @@
+docs/test_logs/phase_2_resident/cases/w_pure.c:1:12: warning: C99 inline function 'f' is referenced in this translation unit and still requires an external definition [-Wc99-inline-fallback]
+    1 | inline int f(void) { return 7; } int g(void) { return f(); }
+      |            ^

@@ -1,0 +1,325 @@
+===== Phase 2 首次审查 prompt 原文 =====
+你现在担任 Phase 2 独立规格/代码审查 subagent。只读，不修改任何文件。工作区 /home/toolchain/development/AI_Comparision/Codex_Workspace。请完整对照 docs/llvm_optimize_docs/c99-inline-fallback-spec-v1.6-final-r7.md §3.2(R6/R7a/R7b)、§3.7 PCH、§8 与 docs/llvm_optimize_docs/m1-workorder-v2.md PR-2，审查 llvm/ 当前 Phase 2 diff，重点攻击：TU-final R5 复核/T3b、GNUInlineAttr redecls、local static/thread mutable、internal-linkage mutable/immutable、string literal/internal function、R8/R9 退出仍告警、C++/GNU89 静默、诊断位置与 -Werror/-Wno-error、PCH 生成和消费守卫。特别判断 R7a 在 -Werror=c99-inline-static 下升级是否与 D2 冲突。输出可原样归档的中文报告，逐项 [BLOCKER]/[MAJOR]/[MINOR]/[INFO]，给文件:行号、反例/复现命令和修复建议；零发现也须列攻击面覆盖声明与 GO/NO-GO。不要写文件。
+
+===== Phase 2 首次原始报告 =====
+Phase 2 独立规格/代码审查报告
+
+审查结论：发现 1 项 [BLOCKER]、3 项 [MAJOR]。当前结论为 NO-GO；在 D2 严重度冲突完成设计仲裁、其余 MAJOR 修复并补测前，Phase 2 不应放行。
+
+[BLOCKER] R7a 在 `-Werror=c99-inline-static` 下被升级为 error，直接违反 D2
+
+- 位置：
+  - `llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td:6287-6294`
+  - `llvm/clang/include/clang/Basic/DiagnosticGroups.td:808`
+  - `llvm/clang/lib/Sema/Sema.cpp:1250-1264`
+- 问题：mutable（R6/R7b）与 immutable（R7a）两个诊断属于同一个 `C99InlineStatic` 组。Clang 的 `-Werror=<group>` 会把组内全部诊断映射为 error，因此当前无法实现 D2 的“R6+R7b 阶段 2 error / R7a warning”。
+- 实测反例：
+  ```sh
+  llvm-build/bin/clang -std=c11 -Wno-static-local-in-inline \
+    -Werror=c99-inline-static -fsyntax-only \
+    docs/test_logs/phase_2_diagnostics_final3/work/const-internal.c
+  ```
+  当前返回 1：
+  ```text
+  error: C99 inline function 'f' references immutable internal state...
+  [-Werror,-Wc99-inline-static]
+  ```
+- 影响：阶段 2 的规定注入方式会把只含 `static const`、字符串字面量或 internal function 的 R7a 包错误阻断；这不是普通误报，而是发布策略与冻结决策 D2 直接冲突。
+- 规格冲突判断：是，当前单一 warning group 的自然 Clang 语义与 D2 选择性升级不兼容。仅给 immutable 诊断增加 `DefaultWarnNoWerror` 也不足以修复：它可以抵抗全局 `-Werror`，但显式 `-Werror=c99-inline-static` 会直接把整个组映射成 Error。
+- 修复建议：先做设计仲裁并记录 conflict。若保持 D2，必须将 R7a 与 R6/R7b 的 error 控制拆开，并同时定义：
+  1. `-Wc99-inline-static` 如何启用两类诊断；
+  2. `-Werror=c99-inline-static` 如何只升级 mutable 类；
+  3. pragma、直接 `-cc1` 与 `-Wno-error=c99-inline-static` 如何保持同义。
+  不能仅修改测试期望为 R7a error。
+- 必补测试：分别对 mutable、static const、string literal、internal function 执行 `-Werror=c99-inline-static` 和其后的 `-Wno-error=c99-inline-static`，明确断言返回码及 warning/error 拼写。现有 70/70 仅测试了 mutable，未覆盖本冲突。
+
+[MAJOR] block-scope `extern` 被误判成 local mutable static/thread state
+
+- 位置：`llvm/clang/lib/Sema/Sema.cpp:1203-1207`
+- 原因：`VisitVarDecl` 只检查 `StorageDuration` 与顶层 const；函数体中的 block-scope `extern` VarDecl 也具有 `SD_Static` 或 `SD_Thread`，因此会被当作本地可复制状态。相同 external object 直接从文件作用域引用时却不告警，结果取决于是否在函数体内重复写了一条 `extern` 声明。
+- 反例：
+  ```sh
+  printf '%s\n' \
+    'extern int state;' \
+    'inline int f(void){ extern int state; return state; }' \
+    'int g(void){ return f(); }' |
+    llvm-build/bin/clang -x c -std=c11 \
+      -Wno-static-local-in-inline -Wc99-inline-static -fsyntax-only -
+  ```
+  当前错误地产生 mutable warning。`extern _Thread_local int state` 同样误报。
+- 影响：external linkage 对象跨 TU 绑定到同一外部定义，不属于 fallback copies 的分裂状态风险；在阶段 2 `-Werror=` 下会造成无理由构建失败。现有 `external-state.c` 只覆盖文件作用域 `extern`，没有覆盖 block-scope redeclaration。
+- 修复建议：`VisitVarDecl` 的 local-static 路径至少限定为函数内声明且没有 external storage，例如：
+  ```cpp
+  VD->isLocalVarDecl() && !VD->hasExternalStorage() &&
+  (VD->getStorageDuration() == SD_Static ||
+   VD->getStorageDuration() == SD_Thread)
+  ```
+  若 block-scope extern 最终具有 internal linkage，仍应由 `VisitDeclRefExpr` 的 formal-linkage 路径按 R7b 捕获。
+- 必补测试：block-scope external `extern int`、`extern _Thread_local int` 零诊断；block-scope extern 重声明既有 file-static 对象仍发 mutable 诊断。
+
+[MAJOR] PCH 守卫只覆盖 `GeneratePCH` 与 `ImplicitPCHInclude`，存在两条实际消费旁路
+
+- 位置：
+  - 当前守卫：`llvm/clang/lib/Frontend/FrontendAction.cpp:930-935`
+  - precompiled AST 提前返回路径：`FrontendAction.cpp:831-877`
+  - chained PCH 路径：`FrontendAction.cpp:1121-1128`
+  - chained PCH 实际生成/读取：`llvm/clang/lib/Frontend/ChainedIncludesSource.cpp:90-194`
+- 问题一：precompiled AST/PCH 作为主输入时，在 `831-877` 已加载并返回，永远到不了 `930-935` 的守卫。
+- 实测：
+  ```sh
+  llvm-build/bin/clang -cc1 -x ast \
+    docs/test_logs/phase_2_diagnostics_final3/work/base.pch \
+    -fc99-inline-fallback -fsyntax-only
+  ```
+  当前返回 0，未发规定的 loud error。
+- 问题二：`-chain-include` 明确“turning it into PCH”，但 `ChainedIncludes` 非空时 `ImplicitPCHInclude` 仍为空，当前守卫不命中。
+- 实测：
+  ```sh
+  llvm-build/bin/clang -cc1 -std=c11 -fc99-inline-fallback \
+    -chain-include docs/test_logs/phase_2_diagnostics_final3/work/pch.h \
+    -fsyntax-only \
+    docs/test_logs/phase_2_diagnostics_final3/work/pch-use.c
+  ```
+  当前返回 0，并真实执行内存 PCH 生成与消费。
+- 影响：违反 PR-2“flag×PCH 响亮报错，非静默丢候选位”的硬要求；后一条路径还会把候选声明置于 ExternalSemaSource，正是守卫要避免的静默候选丢失风险。
+- 修复建议：把检查提前到所有 precompiled-input 分支之前，并统一覆盖：
+  - `ProgramAction == GeneratePCH`
+  - `Input.getKind().getFormat() == InputKind::Precompiled`
+  - `ImplicitPCHInclude` 非空
+  - `ChainedIncludes` 非空
+  同时保留正常无 flag PCH 路径。
+- 必补测试：现有 generate/`-include-pch` 两格之外，增加 direct precompiled input 和 `-chain-include` 两格，均要求非零返回且只有正式 PCH guard error。
+
+[MAJOR] C++ PCH 被 `-fc99-inline-fallback` 拒绝，违反 C++ 三选项静默 no-op
+
+- 位置：`llvm/clang/lib/Frontend/FrontendAction.cpp:930-935`
+- 原因：PCH 守卫没有排除 `LangOpts.CPlusPlus`。PR-1 与规格 §3.1 明确 C++ 模式三选项均为静默 no-op；C++ 下既不产生候选状态，也不存在该 C-only lang flag 的候选序列化风险。
+- 实测：
+  ```sh
+  llvm-build/bin/clang -std=c++17 -x c++-header \
+    -fc99-inline-fallback \
+    docs/test_logs/phase_2_diagnostics_final3/work/pch.h \
+    -o /dev/null
+  ```
+  当前返回 1：
+  ```text
+  error: -fc99-inline-fallback is not supported when generating or consuming a precompiled header
+  ```
+- 影响：普通 C++ 编译虽静默，但 C++ PCH 构建/消费出现新硬错误，三选项并非完整 no-op。
+- 修复建议：PCH guard 同时限定 `!CI.getLangOpts().CPlusPlus`。C 模式 GNU89 的 flag×PCH 仍按 §3.7 响亮失败；普通 GNU89 `-Wc99-inline-static` 已正确静默。
+- 必补测试：C++ PCH 生成和消费各一格，带 `-fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -Werror`，要求成功且 stderr 为空。
+
+[INFO] 已核对且符合规格的攻击面
+
+- TU-final/T3b：诊断在 `Sema::ActOnEndOfTranslationUnit()` 调用，候选判定使用最终 redecl/GVA；early/late external redeclaration 均零诊断。
+- R1：`GNUInlineAttr` 遍历全部 redecls；GNU attr 用例零诊断。
+- R6：正常 function-local static 与 `_Thread_local` mutable 均命中；function-local static const 按现有目标不命中。
+- R7b：file-static mutable object 命中 mutable 诊断。
+- R7a：file-static const、string literal、internal function 均命中 immutable/transitive-risk 诊断；`__func__`/`__FILE__` 的 StringLiteral 子节点也能命中。
+- R8/R9：candidate 判定不排除 weak/used/address-taken，现有 weak、R9 address、R8+R9 用例均在退出 fallback 后继续产生 static-state warning。
+- C++/GNU89 普通编译：`-Wc99-inline-static` 静默，未见 unknown-warning-option。
+- 诊断位置：使用 `Def->getLocation()`，命令行与 pragma 的启用、忽略、升级路径均按定义位置处理。
+- Mutable 的 `-Werror=` 与 `-Wno-error=`：现有测试行为正确；问题仅在 D2 要求的 R7a 选择性 warning 未实现。
+- 基础证据：Phase 2 定向测试显示 70/70，常驻矩阵地址 44/44、VLA 48/48、warning 76/76、Release 12/12 均绿；但上述四个攻击面不在现有断言中，因此全绿不能核销这些发现。
+- `git diff --check` 通过，`ninja -C llvm-build -n clang` 为 `no work to do`，实测编译器与当前源码同步。
+
+最终裁决：NO-GO。至少必须先处理 D2 [BLOCKER]，并修复 block-scope extern、PCH 旁路和 C++ PCH 三项 [MAJOR]。
+
+===== Phase 2 修复后复审 prompt 原文 =====
+Phase 2 修复后规格/代码复审（原文将归档）。只读，不修改文件。工作区同前。请基于当前最新源码与证据逐项验收你原审发现的 1 BLOCKER + 3 MAJOR：D2 下 mutable 在 -Werror=c99-inline-static 为 error 而 R7a 在显式/global/pragma error 下仍 warning；block-scope extern 与 file-static redecl；C PCH generate/include/chain/direct AST 全部 loud error；C++ 普通/PCH/direct AST 三选项真正静默 no-op（含生成消费两侧选项交叉）；并检查最终 tests/diagnostics runner 的 140/140、284 resident、最终 patch b83c20ce... 的 R6 clean apply/逐文件比对、diff check。尤其审查 CompilerInvocation 的 precompiled CC1 round-trip 处理与 LangOptions Benign 是否引入新语义问题。输出可原样归档的中文复审报告，逐项给 RESOLVED/OPEN 与 [BLOCKER]/[MAJOR]/[MINOR]/[INFO]，最后明确 GO/NO-GO；不要写文件。
+
+===== Phase 2 修复后原始报告 =====
+Phase 2 修复后规格/代码复审报告
+
+复审结论：原 3 项 [MAJOR] 已解决；D2 的表面行为虽然满足现有测试，但其实现引入可稳定触发的断言崩溃，因此原 [BLOCKER] 仍为 OPEN。最终裁决：NO-GO。
+
+[OPEN][BLOCKER] D2 的 R7a 强制降级实现会破坏诊断状态顺序并使 Clang 崩溃
+
+- 位置：`llvm/clang/lib/Sema/Sema.cpp:1264-1275`
+- 当前实现：发现 immutable 诊断被映射为 Error 时，在 TU-final 阶段调用：
+  ```cpp
+  DiagnosticsEngine::setSeverity(..., Warning, Loc);
+  ```
+- 已确认的正向行为：
+  - 显式 `-Werror=c99-inline-static`：R7a 为 warning。
+  - 全局 `-Werror`：R7a 为 warning。
+  - `#pragma clang diagnostic error "-Wc99-inline-static"`：R7a 仍为 warning。
+  - mutable 在上述 error 模式下仍为 error。
+  现有 final7 证据均符合 D2。
+- 但该实现不安全：`setSeverity` 会向 `DiagStateMap` 添加一个位于 `Loc` 的状态转换。这里是在 `ActOnEndOfTranslationUnit()` 中对历史定义位置追加映射；若该候选后面出现过任何诊断 pragma，当前最后状态点的 offset 大于候选位置，违反 `DiagStateMap::append()` 的严格递增约束。
+- 稳定复现：
+  ```sh
+  printf '%s\n' \
+    'static const int s=1; inline int f(void){return s;}' \
+    '#pragma clang diagnostic ignored "-Wunused-variable"' \
+    'int g(void){return f();}' |
+    llvm-build/bin/clang -x c -std=c11 \
+      -Werror=c99-inline-static -fsyntax-only -
+  ```
+  当前 assertions 构建触发：
+  ```text
+  Diagnostic.cpp:182: Assertion `Last.Offset <= Offset &&
+  "state transitions added out of order"' failed.
+  ```
+- Release 构建也不安全：断言消失后，`StateTransitions` 变为非排序序列，而查询使用 `partition_point`，后续位置映射结果不再可靠。
+- 根因：原审指出的单组选择性升级冲突没有从诊断模型上解决，只是在报告前回写历史 diagnostic state。
+- 修复要求：
+  - 删除 TU-final 对历史 `SourceLocation` 调用 `setSeverity` 的方案。
+  - 通过不会修改历史状态序列的诊断分组/参数映射或正式 per-diagnostic no-error 机制实现 D2。
+  - 若现有 Clang 诊断模型无法同时满足单一公开组、显式 `-Werror=<group>` 与 R7a 永不升级，应重新做设计仲裁，不应继续用 Sema 层状态改写规避。
+- 必补回归：
+  - immutable 候选之后存在无关 pragma；
+  - header 中候选、主文件后续 push/pop；
+  - 多个 immutable 候选之间存在 pragma；
+  - assertions 与 Release 构建均要求不崩溃、R7a 为 warning。
+- 因此原 D2 [BLOCKER] 状态仍为 OPEN。
+
+[RESOLVED][MAJOR] block-scope external 对象误报
+
+- 修复位置：`llvm/clang/lib/Sema/Sema.cpp:1203-1208`
+- 核销：local-static 路径现在要求 `isLocalVarDecl()` 且 `!hasExternalStorage()`。
+- 证据：
+  - block-scope `extern int`：零诊断。
+  - block-scope `extern _Thread_local int`：零诊断。
+  - block-scope extern 重声明既有 file-static 对象：仍通过 DeclRef formal-linkage 路径产生 mutable warning。
+- final7 对应断言全部 PASS。
+- 状态：RESOLVED。
+
+[RESOLVED][MAJOR] C PCH 守卫旁路
+
+- 修复位置：
+  - 常规 generate/include/chain：`llvm/clang/lib/Frontend/FrontendAction.cpp:763-770`
+  - preprocessor replay AST：`FrontendAction.cpp:785-793`
+  - direct precompiled AST：`FrontendAction.cpp:856-866`
+- 覆盖结果：
+  - C PCH generate：loud error。
+  - C `-include-pch` consumption：loud error。
+  - C `-chain-include`：loud error。
+  - C direct `-x ast`：加载语言模式后 loud error。
+  - 显式 `-fno-c99-inline-fallback` consumption：允许。
+- final7 上述测试均 PASS。
+- 状态：RESOLVED。
+
+[RESOLVED][MAJOR] C++ 普通/PCH 模式未完整静默 no-op
+
+- 修复位置：`llvm/clang/lib/Frontend/FrontendAction.cpp:764,790,863` 均以实际 C++ 语言模式排除守卫。
+- 证据覆盖：
+  - 普通 C++ 三选项 + `-Werror`：静默成功。
+  - 带三选项生成 C++ PCH：静默成功。
+  - 带三选项消费带选项 C++ PCH：静默成功。
+  - direct C++ AST + 三选项：静默成功。
+  - 带选项 PCH 由无选项消费者使用：成功。
+  - plain PCH 由带选项消费者使用：成功。
+- 未见 unknown-warning、argument-unused 或 PCH mismatch。
+- 状态：RESOLVED。
+
+[RESOLVED][INFO] precompiled CC1 round-trip 与 LangOptions Benign
+
+- 位置：
+  - `llvm/clang/lib/Frontend/CompilerInvocation.cpp:3747-3758`
+  - `CompilerInvocation.cpp:4058-4073`
+  - `llvm/clang/include/clang/Basic/LangOptions.def:189`
+- 核销：
+  - precompiled/LLVM IR/CIR 输入现在显式解析并重新生成 `-fc99-inline-fallback`，满足 assertions 构建的 CC1 参数 round-trip。
+  - `FrontendAction` 在 AST 加载前保存 request bit；direct AST 加载后使用序列化 AST 的真实 C/C++ 模式决定拒绝或允许，避免把初始未知语言误当 C。
+  - `Benign` 与该选项的性质一致：它不改变 AST 构造，只影响 C CodeGen；C PCH 路径已被守卫，C++ 路径本身无语义，模块 hash 不因该 codegen-only bit 分裂是合理行为。
+  - 未发现 Benign 引入新的 C/C++ PCH mismatch 或候选语义泄漏。
+- 状态：RESOLVED。
+
+[RESOLVED][INFO] 测试、patch 与机械证据
+
+- Phase 2 diagnostics final7：140/140，0 FAIL。
+- resident final：284/284，0 FAIL。
+- 最终 patch：
+  ```text
+  b83c20ce8286563a7204702c609052b64780339d6977b7adc97f4da238ff08c4
+  ```
+- 独立 R6 worktree：
+  - R5 full + R5→R6 建基成功；
+  - Phase 2 patch clean apply PASS；
+  - patch diff check PASS；
+  - 10 个最终相关文件逐字节比对全部 PASS；
+  - `PHASE2_STATE_BYTE_COMPARE=PASS`。
+- 当前 `git diff --check` 通过；`ninja -C llvm-build -n clang` 为 `no work to do`。
+- 这些证据证明 patch 可复现且现有矩阵全绿，但 final7 未包含“immutable 候选之后再出现 pragma”的状态顺序攻击面，不能核销上述 OPEN BLOCKER。
+
+最终裁决：NO-GO。原 3 项 MAJOR 已关闭，但 D2 当前实现会在合法源代码上使编译器崩溃，必须修复并补测后才能放行 Phase 2。
+
+===== Phase 2 最终规格复审 prompt 原文 =====
+Phase 2 最终规格复审（请只修改你已创建的 docs/review/raw/phase_2_spec_review.txt 归档文件，不改其他文件）：复核当前 llvm diff，重点检查新机制 DiagnosticBuilder::setWarningOnly() + Diagnostic.cpp 单次发射钳制，以及 Sema.cpp 的直接 DiagnosticsEngine::Report(...).setWarningOnly()。确认它不再调用 setSeverity 写入历史 SourceLocation 状态，不会触发 pragma 状态顺序 assertion；确认 mutable 仍可被 global/显式/pragma -Werror 升级，R7a 对三类 error mapping 始终 warning，ignored 仍不发射。核验 docs/test_logs/phase_2_build_after_review5.log、phase_2_diagnostics_final9（159/159）、phase_2_resident_final2（284/284）、phase_2_mechanical_scan_final2.log、phase_2_patch_clean_apply_final2.log（R6 clean apply+12文件 byte compare）与当前 patch SHA。也复核 block extern、GNU attr、C/C++ PCH chain/direct AST。输出可原样归档的中文报告：逐项 [BLOCKER]/[MAJOR]/[MINOR]/[INFO]，最终 GO/NO-GO。请把本条 prompt 原文和你本轮原始报告原样追加到 phase_2_spec_review.txt，并回复该文件新 SHA-256。
+
+===== Phase 2 最终规格复审原始报告 =====
+Phase 2 最终规格复审报告
+
+复审结论：未发现 [BLOCKER]、[MAJOR] 或 [MINOR]。此前 D2 状态顺序崩溃已按诊断模型修复，指定构建、159 格诊断、284 格常驻矩阵、机械扫描和 R6 clean-apply 证据全部通过。最终裁决：GO。
+
+[BLOCKER] 无。
+
+[MAJOR] 无。
+
+[MINOR] 无。
+
+[INFO] D2 warning-only 单次发射机制符合冻结语义
+
+- 实现位置：
+  - `llvm/clang/include/clang/Basic/Diagnostic.h:1257-1259,1268-1273,1335-1343`
+  - `llvm/clang/lib/Basic/Diagnostic.cpp:681-685,753-769,786-798`
+  - `llvm/clang/lib/Sema/Sema.cpp:1250-1273`
+- `DiagnosticBuilder::setWarningOnly()` 只在当前 builder 上设置 `IsWarningOnly`；`Clear()` 会复位该位，stealing copy constructor 会把该位随本次诊断转移，不会泄漏给后续诊断。
+- 正常发射路径在 `getDiagnosticLevel(DiagID, Loc)` 完整求出定义位置的 mapping 后，仅当结果为 Error/Fatal 时把本次 `DiagLevel` 钳制为 Warning。Ignored 不满足 `>= Error`，随后仍在 `ProcessDiag()` 的 ignored 分支被抑制；强制发射分支也采用相同钳制规则。
+- 钳制发生在错误计数、`DiagnosticErrorTrap`、`ErrorOccurred`、error limit 等状态更新之前，因此 R7a 不会留下“输出是 warning、内部却记为 error”的不一致状态。
+- `Sema.cpp` 对 mutable 仍走普通 `S.Diag(...)`，只有 immutable R7a 使用：
+  ```cpp
+  S.getDiagnostics()
+      .Report(Loc, diag::warn_c99_inline_static_immutable)
+      .setWarningOnly()
+      << Def;
+  ```
+  该直接 `Report` 最终仍进入标准 `EmitDiagnostic`/`ProcessDiag`，没有绕过 warning group、ignored mapping、计数或诊断消费者。
+- 当前新增 diff 中没有 `setSeverity(...)` 调用；旧方案在 TU-final 向历史 `SourceLocation` 追加 `DiagStateMap` 状态点的路径已完全删除。
+- assertions 构建已独立复现：
+  - mutable 在显式 `-Werror=c99-inline-static`、全局 `-Werror`、pragma error 三种映射下均返回 1，并显示 `[-Werror,-Wc99-inline-static]`；
+  - R7a 在上述三种映射下均返回 0，并保持 `[-Wc99-inline-static]` warning；
+  - pragma ignored 与命令行 `-Wno-c99-inline-static` 均零发射；
+  - immutable 候选之后有无关 pragma、header 候选之后有 push/pop、两个候选之间有 pragma 的用例均返回 0，不再触发 `state transitions added out of order` assertion。
+- `llvm-build/CMakeCache.txt` 确认 `LLVM_ENABLE_ASSERTIONS=ON`。D2 状态：RESOLVED。
+
+[INFO] block-scope extern 与 GNUInlineAttr redecls 复核通过
+
+- `llvm/clang/lib/Sema/Sema.cpp:1203-1225`：
+  - block-scope `extern int` 和 `extern _Thread_local int` 均零 `-Wc99-inline-static` 诊断；
+  - block-scope extern 重声明 file-static mutable 对象仍经 formal-linkage 路径发一条 mutable warning。
+- `llvm/clang/lib/Sema/Sema.cpp:1173-1186` 遍历全部 function redecls 检查 `GNUInlineAttr`。合法的早期声明和定义位置 attribute 用例均静默退出；定义之后才出现的 attribute 被 Clang 原生拒绝并忽略，因此仍发 static-state warning，符合实际生效态。
+- GNU89 普通路径仍静默，未见本轮修改引入候选或诊断泄漏。
+
+[INFO] C/C++ PCH generate、include、chain 与 direct AST 守卫复核通过
+
+- 守卫位置：
+  - `llvm/clang/lib/Frontend/FrontendAction.cpp:763-770`
+  - `FrontendAction.cpp:785-793`
+  - `FrontendAction.cpp:846-866`
+  - precompiled CC1 round-trip：`llvm/clang/lib/Frontend/CompilerInvocation.cpp:3747-3758,4058-4073`
+- 独立复现中，C PCH generate、`-include-pch`、`-chain-include`、direct `-x ast` 四条路径均返回 1，且发正式 loud error。
+- C++ 普通编译、PCH generate、include、chain、direct AST 在三选项与 `-Werror` 同开时均返回 0、无 c99-inline/unknown-option/mismatch 诊断，继续满足静默 no-op。
+- `LangOptions::C99InlineFallback` 的 Benign 分类与 CC1 round-trip 未引入新的 PCH 语义分裂；C 路径由守卫拒绝，C++ 路径无语义。
+
+[INFO] 构建、测试与机械证据核验通过
+
+- `docs/test_logs/phase_2_build_after_review5.log`：`clang`/`lld` 共 787 个构建步骤完成，`BUILD_AFTER_REVIEW5_EXIT=0`；当前 `ninja -C llvm-build -n clang` 为 `no work to do`。
+- `docs/test_logs/phase_2_diagnostics_final9`：`results.csv` 含 159 条结果，159 PASS、0 FAIL；`summary.txt` 为 159/159。
+- `docs/test_logs/phase_2_resident_final2`：13 个 CSV 的数据行合计 284，0 fail；console 汇总为 resident matrix passed。
+- `docs/test_logs/phase_2_mechanical_scan_final2.log`：`TOTAL_FAILURES=0`，包含 `r7a-warning-only-without-state-mutation`、C PCH 四类守卫以及矩阵行数/唯一 ID/零失败检查。
+- `docs/test_logs/phase_2_llvm_diff_check_final2.log`：`LLVM_DIFF_CHECK_FINAL2_EXIT=0`；当前 `git diff --check` 也通过。
+- `docs/test_logs/phase_2_patch_clean_apply_final2.log`：
+  - R5 full 与 R5→R6 建基通过；
+  - `PHASE2_R6_CLEAN_APPLY_CHECK=PASS`；
+  - `PHASE2_PATCH_DIFF_CHECK=PASS`；
+  - 12 个最终相关文件逐字节比对均 PASS；
+  - `PHASE2_STATE_BYTE_COMPARE=PASS`、`CLEAN_APPLY_EXIT=0`、`CLEANUP=PASS`。
+- 当前 `patches/Codex-clang-phase2.patch` SHA-256 与 clean-apply 日志一致：
+  ```text
+  a46325436fa499999e4ca9f2bbd400eab27f00f539c3a99e3d33b81163f0af62
+  ```
+- 当前源码上对该 patch 执行 reverse apply check 通过，进一步确认归档 patch 与工作树 Phase 2 状态一致。
+
+最终裁决：GO。原 D2 [BLOCKER] 已关闭，原 3 项 [MAJOR] 保持关闭；Phase 2 可进入后续 gate。

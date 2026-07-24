@@ -1,0 +1,56 @@
+COMMAND=generate cumulative R6-to-Phase2 patch and verify in independent R6 worktree
+SCRATCH_ROOT=/tmp/codex-phase2-patch.dG6bFv
+ORIGINAL_COMMIT=157ff194b1acebec5a9ca7bb3af66c3c45d11847
+R5_FULL_SHA256=eb7f875c0950531e70a88a3427c9397d84633666be80eade2e8ff1800a1e2ea4
+R5_TO_R6_SHA256=99a7869444040a58d071dc679a310d7f75dde6df081ac0bdad840eb9f7bde77c
+Preparing worktree (detached HEAD 157ff194b1ac)
+Updating files:   5% (9061/160103)Updating files:   6% (9607/160103)Updating files:   7% (11208/160103)Updating files:   8% (12809/160103)Updating files:   9% (14410/160103)Updating files:  10% (16011/160103)Updating files:  11% (17612/160103)Updating files:  12% (19213/160103)Updating files:  13% (20814/160103)Updating files:  14% (22415/160103)Updating files:  15% (24016/160103)Updating files:  16% (25617/160103)Updating files:  17% (27218/160103)Updating files:  18% (28819/160103)Updating files:  18% (29962/160103)Updating files:  19% (30420/160103)Updating files:  20% (32021/160103)Updating files:  21% (33622/160103)Updating files:  22% (35223/160103)Updating files:  23% (36824/160103)Updating files:  24% (38425/160103)Updating files:  25% (40026/160103)Updating files:  26% (41627/160103)Updating files:  27% (43228/160103)Updating files:  28% (44829/160103)Updating files:  29% (46430/160103)Updating files:  30% (48031/160103)Updating files:  31% (49632/160103)Updating files:  32% (51233/160103)Updating files:  32% (51670/160103)Updating files:  33% (52834/160103)Updating files:  34% (54436/160103)Updating files:  35% (56037/160103)Updating files:  36% (57638/160103)Updating files:  37% (59239/160103)Updating files:  38% (60840/160103)Updating files:  39% (62441/160103)Updating files:  40% (64042/160103)Updating files:  41% (65643/160103)Updating files:  42% (67244/160103)Updating files:  43% (68845/160103)Updating files:  44% (70446/160103)Updating files:  44% (70751/160103)Updating files:  45% (72047/160103)Updating files:  46% (73648/160103)Updating files:  47% (75249/160103)Updating files:  48% (76850/160103)Updating files:  49% (78451/160103)Updating files:  49% (79862/160103)Updating files:  50% (80052/160103)Updating files:  51% (81653/160103)Updating files:  52% (83254/160103)Updating files:  53% (84855/160103)Updating files:  54% (86456/160103)Updating files:  55% (88057/160103)Updating files:  56% (89658/160103)Updating files:  56% (91114/160103)Updating files:  57% (91259/160103)Updating files:  58% (92860/160103)Updating files:  59% (94461/160103)Updating files:  60% (96062/160103)Updating files:  61% (97663/160103)Updating files:  61% (98449/160103)Updating files:  62% (99264/160103)Updating files:  63% (100865/160103)Updating files:  64% (102466/160103)Updating files:  65% (104067/160103)Updating files:  66% (105668/160103)Updating files:  67% (107270/160103)Updating files:  68% (108871/160103)Updating files:  69% (110472/160103)Updating files:  70% (112073/160103)Updating files:  71% (113674/160103)Updating files:  71% (114756/160103)Updating files:  72% (115275/160103)Updating files:  73% (116876/160103)Updating files:  74% (118477/160103)Updating files:  75% (120078/160103)Updating files:  76% (121679/160103)Updating files:  77% (123280/160103)Updating files:  78% (124881/160103)Updating files:  79% (126482/160103)Updating files:  80% (128083/160103)Updating files:  81% (129684/160103)Updating files:  82% (131285/160103)Updating files:  82% (132735/160103)Updating files:  83% (132886/160103)Updating files:  84% (134487/160103)Updating files:  85% (136088/160103)Updating files:  86% (137689/160103)Updating files:  87% (139290/160103)Updating files:  88% (140891/160103)Updating files:  89% (142492/160103)Updating files:  90% (144093/160103)Updating files:  91% (145694/160103)Updating files:  92% (147295/160103)Updating files:  93% (148896/160103)Updating files:  94% (150497/160103)Updating files:  94% (150763/160103)Updating files:  95% (152098/160103)Updating files:  96% (153699/160103)Updating files:  97% (155300/160103)Updating files:  98% (156901/160103)Updating files:  99% (158502/160103)Updating files: 100% (160103/160103)Updating files: 100% (160103/160103), done.
+HEAD is now at 157ff194b1ac Merge MLGO AOT compilation support and optimization improvements
+R5_FULL_APPLY=PASS
+R5_TO_R6_APPLY=PASS
+[detached HEAD 43508254a0e8] temporary R6 baseline for patch generation
+ 6 files changed, 238 insertions(+)
+TEMP_R6_COMMIT=43508254a0e86086f8c3b16c0bda41e2d8367131
+PHASE2_PATCH_SHA256=b83c20ce8286563a7204702c609052b64780339d6977b7adc97f4da238ff08c4
+PHASE2_PATCH_FILES_BEGIN
+clang/include/clang/Basic/DiagnosticFrontendKinds.td
+clang/include/clang/Basic/DiagnosticGroups.td
+clang/include/clang/Basic/DiagnosticSemaKinds.td
+clang/include/clang/Basic/LangOptions.def
+clang/include/clang/Driver/Options.td
+clang/lib/CodeGen/CodeGenModule.cpp
+clang/lib/Frontend/CompilerInvocation.cpp
+clang/lib/Frontend/FrontendAction.cpp
+clang/lib/Sema/Sema.cpp
+PHASE2_PATCH_FILES_END
+Preparing worktree (detached HEAD 157ff194b1ac)
+Updating files:  16% (25872/160103)Updating files:  17% (27218/160103)Updating files:  18% (28819/160103)Updating files:  19% (30420/160103)Updating files:  20% (32021/160103)Updating files:  21% (33622/160103)Updating files:  22% (35223/160103)Updating files:  23% (36824/160103)Updating files:  24% (38425/160103)Updating files:  25% (40026/160103)Updating files:  26% (41627/160103)Updating files:  27% (43228/160103)Updating files:  28% (44829/160103)Updating files:  29% (46430/160103)Updating files:  30% (48031/160103)Updating files:  31% (49632/160103)Updating files:  32% (51233/160103)Updating files:  33% (52834/160103)Updating files:  34% (54436/160103)Updating files:  35% (56037/160103)Updating files:  36% (57638/160103)Updating files:  36% (57759/160103)Updating files:  37% (59239/160103)Updating files:  38% (60840/160103)Updating files:  39% (62441/160103)Updating files:  40% (64042/160103)Updating files:  41% (65643/160103)Updating files:  42% (67244/160103)Updating files:  43% (68845/160103)Updating files:  44% (70446/160103)Updating files:  45% (72047/160103)Updating files:  46% (73648/160103)Updating files:  47% (75249/160103)Updating files:  48% (76850/160103)Updating files:  49% (78451/160103)Updating files:  50% (80052/160103)Updating files:  51% (81653/160103)Updating files:  51% (82582/160103)Updating files:  52% (83254/160103)Updating files:  53% (84855/160103)Updating files:  54% (86456/160103)Updating files:  55% (88057/160103)Updating files:  56% (89658/160103)Updating files:  57% (91259/160103)Updating files:  58% (92860/160103)Updating files:  59% (94461/160103)Updating files:  60% (96062/160103)Updating files:  61% (97663/160103)Updating files:  62% (99264/160103)Updating files:  63% (100865/160103)Updating files:  64% (102466/160103)Updating files:  64% (102843/160103)Updating files:  65% (104067/160103)Updating files:  66% (105668/160103)Updating files:  67% (107270/160103)Updating files:  68% (108871/160103)Updating files:  69% (110472/160103)Updating files:  70% (112073/160103)Updating files:  71% (113674/160103)Updating files:  72% (115275/160103)Updating files:  73% (116876/160103)Updating files:  74% (118477/160103)Updating files:  75% (120078/160103)Updating files:  76% (121679/160103)Updating files:  77% (123280/160103)Updating files:  78% (124881/160103)Updating files:  78% (126265/160103)Updating files:  79% (126482/160103)Updating files:  80% (128083/160103)Updating files:  81% (129684/160103)Updating files:  82% (131285/160103)Updating files:  83% (132886/160103)Updating files:  84% (134487/160103)Updating files:  85% (136088/160103)Updating files:  86% (137689/160103)Updating files:  87% (139290/160103)Updating files:  88% (140891/160103)Updating files:  89% (142492/160103)Updating files:  90% (144093/160103)Updating files:  91% (145694/160103)Updating files:  92% (147295/160103)Updating files:  93% (148896/160103)Updating files:  94% (150497/160103)Updating files:  95% (152098/160103)Updating files:  96% (153699/160103)Updating files:  96% (154158/160103)Updating files:  97% (155300/160103)Updating files:  98% (156901/160103)Updating files:  99% (158502/160103)Updating files: 100% (160103/160103)Updating files: 100% (160103/160103), done.
+HEAD is now at 157ff194b1ac Merge MLGO AOT compilation support and optimization improvements
+R6_BASE_SEQUENCE=original+r5-full+r5-to-r6
+PHASE2_R6_CLEAN_APPLY_CHECK=PASS
+PHASE2_PATCH_DIFF_CHECK=PASS
+BYTE_COMPARE=PASS clang/include/clang/Basic/DiagnosticFrontendKinds.td
+BYTE_COMPARE=PASS clang/include/clang/Basic/DiagnosticGroups.td
+BYTE_COMPARE=PASS clang/include/clang/Basic/DiagnosticSemaKinds.td
+BYTE_COMPARE=PASS clang/include/clang/Basic/LangOptions.def
+BYTE_COMPARE=PASS clang/include/clang/Driver/Options.td
+BYTE_COMPARE=PASS clang/lib/CodeGen/CodeGenModule.cpp
+BYTE_COMPARE=PASS clang/lib/Driver/ToolChains/Clang.cpp
+BYTE_COMPARE=PASS clang/lib/Frontend/CompilerInvocation.cpp
+BYTE_COMPARE=PASS clang/lib/Frontend/FrontendAction.cpp
+BYTE_COMPARE=PASS clang/lib/Sema/Sema.cpp
+PHASE2_STATE_BYTE_COMPARE=PASS
+CHECK_TREE_STATUS_BEGIN
+ M clang/include/clang/Basic/DiagnosticFrontendKinds.td
+ M clang/include/clang/Basic/DiagnosticGroups.td
+ M clang/include/clang/Basic/DiagnosticSemaKinds.td
+ M clang/include/clang/Basic/LangOptions.def
+ M clang/include/clang/Driver/Options.td
+ M clang/lib/CodeGen/CodeGenModule.cpp
+ M clang/lib/Driver/ToolChains/Clang.cpp
+ M clang/lib/Frontend/CompilerInvocation.cpp
+ M clang/lib/Frontend/FrontendAction.cpp
+ M clang/lib/Sema/Sema.cpp
+CHECK_TREE_STATUS_END
+CLEAN_APPLY_EXIT=0
+CLEANUP=PASS

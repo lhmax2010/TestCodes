@@ -1,0 +1,32 @@
+
+docs/test_logs/phase_2_resident/raw/release_late_address_O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   b:	8b 7d fc             	mov    -0x4(%rbp),%edi
+   e:	e8 0d 00 00 00       	call   20 <deferred_address_user>
+  13:	48 83 c4 10          	add    $0x10,%rsp
+  17:	5d                   	pop    %rbp
+  18:	c3                   	ret
+  19:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000000020 <deferred_address_user>:
+  20:	55                   	push   %rbp
+  21:	48 89 e5             	mov    %rsp,%rbp
+  24:	48 83 ec 10          	sub    $0x10,%rsp
+  28:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  2b:	48 8b 05 00 00 00 00 	mov    0x0(%rip),%rax        # 32 <deferred_address_user+0x12>
+			2e: R_X86_64_REX_GOTPCRELX	f-0x4
+  32:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+  36:	48 8b 45 f0          	mov    -0x10(%rbp),%rax
+  3a:	8b 7d fc             	mov    -0x4(%rbp),%edi
+  3d:	ff d0                	call   *%rax
+  3f:	48 83 c4 10          	add    $0x10,%rsp
+  43:	5d                   	pop    %rbp
+  44:	c3                   	ret

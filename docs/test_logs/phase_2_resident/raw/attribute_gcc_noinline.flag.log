@@ -1,0 +1,4 @@
+docs/test_logs/phase_2_resident/cases/attr_noinline.c:1:38: warning: inline function 'f' given attribute 'noinline' [-Wattributes]
+    1 | __attribute__((noinline)) inline int f(void) { return 7; }
+      |                                      ^
+docs/test_logs/phase_2_resident/cases/attr_noinline.c:1:38: warning: emitting hidden COMDAT fallback definition for C99 inline function 'f' [-Wc99-inline-fallback]

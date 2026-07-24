@@ -1,0 +1,15 @@
+In file included from docs/test_logs/phase_2_diagnostics_final9/work/immutable-header-use.c:1:
+docs/test_logs/phase_2_diagnostics_final9/work/immutable-header.h:2:43: warning: static variable 'state' is used in an inline function with external linkage [-Wstatic-in-inline]
+    2 | inline int header_function(void) { return state; }
+      |                                           ^
+docs/test_logs/phase_2_diagnostics_final9/work/immutable-header.h:2:1: note: use 'static' to give inline function 'header_function' internal linkage
+    2 | inline int header_function(void) { return state; }
+      | ^
+      | static 
+docs/test_logs/phase_2_diagnostics_final9/work/immutable-header.h:1:18: note: 'state' declared here
+    1 | static const int state = 7;
+      |                  ^
+docs/test_logs/phase_2_diagnostics_final9/work/immutable-header.h:2:12: warning: C99 inline function 'header_function' references immutable internal state; fallback COMDAT selection has a transitive state-binding risk [-Wc99-inline-static]
+    2 | inline int header_function(void) { return state; }
+      |            ^
+2 warnings generated.

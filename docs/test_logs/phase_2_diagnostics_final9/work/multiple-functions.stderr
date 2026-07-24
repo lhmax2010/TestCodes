@@ -1,0 +1,7 @@
+docs/test_logs/phase_2_diagnostics_final9/work/multiple-functions.c:3:12: warning: C99 inline function 'first' references immutable internal state; fallback COMDAT selection has a transitive state-binding risk [-Wc99-inline-static]
+    3 | inline int first(void) { return first_state; }
+      |            ^
+docs/test_logs/phase_2_diagnostics_final9/work/multiple-functions.c:4:12: warning: C99 inline function 'second' references immutable internal state; fallback COMDAT selection has a transitive state-binding risk [-Wc99-inline-static]
+    4 | inline int second(void) { return second_state; }
+      |            ^
+2 warnings generated.

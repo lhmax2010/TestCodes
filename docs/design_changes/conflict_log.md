@@ -34,3 +34,18 @@
   Phase 4 基于当前 spec 重新生成 packaging patch，并分别尝试
   export/full GBS；只有走到需要管理员权限且真实失败的步骤才记
   `[ENV_BLOCKED]`。
+
+## C-004：D2 选择性严重度与单一公开 warning group 的默认语义
+
+- 附件 A D2 冻结要求：R6/R7b 在阶段 2 可由
+  `-Werror=c99-inline-static` 升为 error，R7a 始终为 warning。
+- 对外接口只规定一个 `-Wc99-inline-static` group。若 mutable 与
+  immutable 两条诊断直接共享该 group 的默认 Clang mapping，显式
+  `-Werror=c99-inline-static` 会把两者一并升级，与 D2 冲突。
+- 处置：不修改公开选项或冻结设计。正式诊断 builder 增加不改写诊断状态的
+  per-emission warning-only cap：先按定义位置完整求值 ignored/enabled
+  mapping，仅把非 ignored 的 Error/Fatal 结果钳制为 Warning。初版曾在
+  TU-final 对历史位置调用 `setSeverity`，复审证明候选后有 pragma 时会逆序
+  插入状态点并崩溃，已弃用。R6/R7b 继续使用 group 的通常升级语义，
+  `-Wno-error=` 仍是包级逃生。专项覆盖显式/global/pragma error，以及候选
+  之后、header 之后、多候选之间出现 pragma 的状态顺序反例。

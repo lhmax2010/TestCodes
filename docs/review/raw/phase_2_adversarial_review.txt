@@ -1,0 +1,610 @@
+===== Phase 2 首次对抗审查 prompt =====
+
+你现在担任 Phase 2 独立测试有效性/对抗审查 subagent。只读，不修改文件。工作区 /home/toolchain/development/AI_Comparision/Codex_Workspace。审查 tests/diagnostics/run_phase2_diagnostics.sh、docs/test_logs/phase_2_diagnostics_final1/final2/final3、docs/test_logs/phase_2_resident、phase_2_build.log、phase_2_patch_clean_apply.log 与 llvm/ 当前 diff。攻击测试假绿和遗漏：数组/typedef const、local static const、thread_local、同函数两类状态、多个函数计数、宏/header 位置、pragma mapping、全局 -Werror 与 -Werror= 升降、R8+R9、unreferenced、late extern、PCH 生成/消费及输出残留、C++ 三选项、GNU attr/redecl 顺序、诊断副作用和 284 resident 真实性。输出可原样归档的中文报告，逐项 [BLOCKER]/[MAJOR]/[MINOR]/[INFO]，给路径行号、反例/命令、修复建议；零发现也要覆盖声明和 GO/NO-GO。不要写文件。
+
+===== Phase 2 首次原始报告 =====
+
+# Phase 2 独立测试有效性／对抗审查报告
+
+审查方式：只读审查；未修改工作区文件。审查期间主工作树持续吸收 review 修复，以下结论基于 03:10 左右的最新快照。
+
+## 总结裁定
+
+- 当前实现反例复测：**GO**
+- 当前 Phase 2 交付与证据闭环：**NO-GO**
+- 原因：1 项 `[BLOCKER]`、1 项 `[MAJOR]`、1 项 `[MINOR]`。
+
+## 发现
+
+### [BLOCKER] 交付 patch、clean-apply 与正式测试日志均未同步最新实现
+
+当前 LLVM diff 已是 10 文件、468 行新增，并包含 review 修复：
+
+- `llvm/clang/lib/Sema/Sema.cpp:1203-1208`：排除 block-scope external storage。
+- `llvm/clang/lib/Sema/Sema.cpp:1264-1275`：保证 R7a 在 `-Werror` 下仍为 warning。
+- `llvm/clang/include/clang/Basic/LangOptions.def:189`：`C99InlineFallback` 改为 `Benign`，保证 C++ PCH 真正 no-op。
+- `llvm/clang/lib/Frontend/CompilerInvocation.cpp:3751-3756,4064-4073`：保留 direct AST 输入的显式 flag。
+- `llvm/clang/lib/Frontend/FrontendAction.cpp:763-769,790-793,846-865`：覆盖生成、隐式消费、chain 和 direct AST PCH 路径。
+
+但现有交付 patch 仍是旧状态：
+
+- `patches/Codex-clang-phase2.patch:248-253` 的 PCH guard 没有 C++、chain、direct-AST 修复。
+- `patches/Codex-clang-phase2.patch:304-308` 会把 block-scope `extern` 误判为 mutable state。
+- `patches/Codex-clang-phase2.patch:360-365` 没有 R7a 严重度修复。
+- patch 不含 `CompilerInvocation.cpp` 和 `LangOptions.def` 的最新变化。
+- 当前 patch SHA 仍为  
+  `860fc1931b02af047116db942842f824a793471599431c7e9f5db37814021864`。
+
+`docs/test_logs/phase_2_patch_clean_apply.log:33,40-60,62-66` 的 clean-apply 与逐文件 `cmp` 因而只证明旧 patch 能复现旧工作树，不能证明当前状态。
+
+正式测试证据也存在时间错位：
+
+- `phase_2_diagnostics_final5/summary.txt:1-3` 为 120/120，但当前 runner 随后又增加了 direct-AST `-fno-` 与 C++ direct-AST 断言，尚无对应正式归档结果。
+- `phase_2_resident/summary.txt:1-13` 早于全部 review 修复。
+- `phase_2_build.log` 和旧 clean-apply 同样早于当前源码。
+- 只有增量构建日志证明最新修复成功链接，尚未形成统一的最终证据链。
+
+影响：实际下发 `Codex-clang-phase2.patch` 会重新引入已经发现并修复的 D2、block extern、PCH/C++ 问题。
+
+修复要求：
+
+1. 从真正 R6 基线重新生成累积 Phase 2 patch，纳入当前全部 10 个 LLVM 文件。
+2. 在真正 R6 clean worktree 上 apply、`diff --check`，并对 10 文件逐字节 `cmp`。
+3. 用最终 patch SHA 重建。
+4. 重跑最新版专项 runner 和 284 resident，归档编译器、源码、runner 与 patch SHA。
+
+### [MAJOR] 最新专项 runner 仍遗漏数个用户明确要求的攻击轴
+
+runner 已从 70 项扩充，补上了 block extern、D2、全局 `-Werror`、direct/chain PCH、C++ PCH 双向兼容等关键回归，但仍有以下永久断言缺口：
+
+1. **数组／typedef const 只有 local negative，没有 file-static positive。**
+
+   `tests/diagnostics/run_phase2_diagnostics.sh:213-220,366-369` 只证明 function-local `static const` 数组和 typedef const 不告警；没有证明 file-static internal 数组及 typedef const 被归为 R7a。
+
+2. **没有真实 header＋宏展开位置断言。**
+
+   规格要求诊断位于 header 展开点；runner 没有包含宏定义文件、header 展开文件以及精确 `header:line:column` 检查。
+
+3. **pragma mapping 仅覆盖单一全局 pragma。**
+
+   `tests/diagnostics/run_phase2_diagnostics.sh:244-258,424-437` 没有覆盖 push/ignore/function/pop/function 或定义后改变 pragma 的 TU-final 位置映射。
+
+4. **GNU inline attribute 没有 redecl 顺序矩阵。**
+
+   `tests/diagnostics/run_phase2_diagnostics.sh:187-192,339-341` 只有 attribute 与定义同处的一种形态，未固化 attribute-before-definition、attribute-after-definition、definition-attribute-before-plain-redecl。
+
+5. **R8+R9 只断言 static warning，没有同命令联合验证 exclusion。**
+
+   `tests/diagnostics/run_phase2_diagnostics.sh:168-173,319-321` 未同时开启 `-Wc99-inline-fallback`，因此不能证明 static warning 与 `(excluded: used,address-taken)` 同时存在且原因顺序固定。
+
+6. **没有 `-Wc99-inline-static` 纯诊断对象字节一致性。**
+
+   runner 中没有 `cmp`/SHA 断言。规格 §5 要求纯 `-W` 不改变产物。
+
+建议把以下反例固化进 runner：
+
+```sh
+# file-static const array / typedef const => exactly one R7a warning
+# header macro expansion => diagnostic points to expansion line in header
+# pragma push/ignore/pop => only enabled definition warns
+# GNU attr before/after definition => zero static warning
+# -f + both warnings on R8+R9 => static + ordered exclusion
+# baseline.o vs -Wc99-inline-static warn.o => cmp -s
+```
+
+这些形态在本次独立手工探针中均通过，但没有永久回归保护，仍可能出现“专项全绿、关键轴失守”。
+
+### [MINOR] 原始构建日志缺少自包含的实际命令与输入哈希
+
+`docs/test_logs/phase_2_build.log:1` 直接从 `[1/850]` 开始，`phase_2_build.log:2502` 只有 `BUILD_EXIT=0`。实际命令仅在 `docs/dev_memory/phase_2.md:61-63` 以叙述形式保存。
+
+建议最终构建日志开头写入：
+
+- 完整 `cmake --build ...` 命令；
+- LLVM HEAD；
+- patch SHA；
+- 10 个改动文件 SHA；
+- clang 输出 SHA；
+- runner SHA。
+
+## [INFO] 历史专项日志真实且弯路保留完整
+
+- final1：56/70，14 项失败。
+- final2：69/70，仅 ELF 符号匹配过宽失败。
+- final3：70/70。
+- final4：115/117，真实暴露 direct-AST PCH 两项失败。
+- final5：120/120，direct-AST 修复后通过。
+
+失败没有被删除或改写，迭代轨迹可信。PCH 用例也同时断言返回码、正式错误文本和输出文件不存在，不属于只看 stderr 的假绿。
+
+## [INFO] 284 resident 结果真实，不是人工汇总
+
+`docs/test_logs/phase_2_resident/summary.txt:1-13` 的行数为：
+
+`44+48+76+12+4+25+4+6+6+32+16+6+5=284`
+
+全部 `failed=0`。配套证据包括：
+
+- `commands.log` 700 行；
+- `assertion_trace.log` 28,021 行；
+- 13 张逐行 CSV；
+- C++ 三选项真实命令见 `commands.log:534`；
+- 原因顺序见 `extra_contracts.csv:20-22` 与 `reason_matrix.csv:2-7`。
+
+我还以最新 03:09 编译器独立输出到 `/tmp` 重跑全部 resident：284/284、rc=0。因此历史 resident 不是伪造，最新实现也未引入回归；问题只是正式归档仍是旧快照。
+
+## [INFO] 最新实现的指定攻击面独立复测结果
+
+以下均已用最新编译器验证：
+
+- local static const、const array、typedef const：零 mutable warning。
+- file-static const array／typedef const：一个 R7a warning。
+- `_Thread_local` mutable：一个 mutable warning；const TLS 零诊断。
+- 同函数 mutable＋immutable：各一条；多个函数计数准确。
+- block-scope `extern int`、`extern _Thread_local`：零诊断；重声明 file-static 对象仍告警。
+- `-Werror=c99-inline-static` 与全局 `-Werror`：mutable 为 error，R7a 保持 warning；`-Wno-error=` 有效。
+- header 宏展开：诊断位于 header 展开行，并附宏定义 note。
+- pragma push/pop：定义位置映射正确。
+- R8+R9：同时产生 static warning 和 `(excluded: used,address-taken)`。
+- unreferenced、late extern：符合预期。
+- C PCH 生成、普通消费、chain、direct AST：flag 下均 loud error；输出无残留。
+- C++ 普通源、PCH 生成／消费双向交叉、direct AST：三选项在 `-Werror` 下静默成功。
+- GNU attribute 三种 redecl 顺序：均无 static warning。
+- 纯 `-Wc99-inline-static` 对象与基线逐字节相同，SHA 均为  
+  `9e2dfeba40e75f2d0aad91b5abd81bca41e37feff7c5640e2c478376185a4a0a`。
+
+## 最终结论
+
+**当前实现本身未发现残留语义缺陷，但交付状态为 NO-GO。**
+
+必须先重新生成最终 patch、完成真正 R6 clean-apply、以最终 runner 重跑专项与 284 resident，并补齐上述永久攻击断言。完成后可转 GO。
+
+===== Phase 2 修复后复审 prompt =====
+
+Phase 2 修复后测试有效性/对抗复审（本 prompt 原文将归档）。只读，不修改文件。请以当前最新状态复核：tests/diagnostics/run_phase2_diagnostics.sh 与 final7=140/140 是否已永久覆盖你最终报告的 file-static const array/typedef const、真实 header+macro 定位、pragma push/pop、GNU inline redecl 顺序、R8+R9 联合 static+有序 exclusion、纯 -W object byte identity；复核 C/C++ PCH direct/chain/双向交叉。检查最终 resident_final=284/284、patch SHA b83c20ce...、phase_2_patch_clean_apply_final.log 的真正 R6 apply 与 10 文件 byte compare、final build provenance。对 runner 断言是否假绿继续攻击。输出可原样归档中文报告，逐项 RESOLVED/OPEN 和严重度，最后 GO/NO-GO；不要写文件。
+
+===== Phase 2 修复后原始报告 =====
+
+# Phase 2 修复后测试有效性／对抗复审报告
+
+审查方式：只读；未修改工作区文件。基于当前 `final7=140/140`、`resident_final=284/284` 和 patch SHA `b83c20ce...`。
+
+## 总结裁定
+
+- 当前编译器实现：未发现新的实质行为缺陷。
+- Patch／clean-apply／构建／resident 证据：已闭合。
+- 专项 runner 有 2 项 `[OPEN][MAJOR]` 假绿、3 项 `[OPEN][MINOR]` 覆盖或精确性缺口。
+- 最终裁定：**NO-GO**。阻断原因仅为专项测试有效性，不是实现或交付 patch 缺陷。
+
+## 逐项复审
+
+### [RESOLVED][INFO] file-static const array／typedef const 已形成正向永久断言
+
+- Fixture：`tests/diagnostics/run_phase2_diagnostics.sh:240-247`
+- 断言：`tests/diagnostics/run_phase2_diagnostics.sh:427-430`
+- `first()` 单独引用 file-static const array，`second()` 单独引用 typedef const scalar，并精确要求两条 R7a warning。
+- 该结构可区分两个分类路径，不是单一函数混合状态造成的模糊计数。
+- final7 对应 `results.csv:56-57` 为 PASS。
+
+结论：已解决。
+
+### [OPEN][MAJOR] GNU inline redecl 新增测试全部被 `extern inline` 短路，删除属性仍然全绿
+
+相关 fixture：
+
+- `gnu-attr.c`：`tests/diagnostics/run_phase2_diagnostics.sh:198-203`
+- `gnu-attr-early.c`：`tests/diagnostics/run_phase2_diagnostics.sh:268-271`
+- `gnu-attr-definition.c`：`tests/diagnostics/run_phase2_diagnostics.sh:273-278`
+- 断言：`tests/diagnostics/run_phase2_diagnostics.sh:390-392,444-452`
+
+三组均含 `extern inline`。按 R3，这些函数即使完全删除 `gnu_inline` 属性，也不会成为 static-state 诊断候选。因此零诊断不能证明 `hasC99InlineStaticAttr<GNUInlineAttr>` 对 redecls 的扫描有效。
+
+我用去属性等价形态做变异探针，三组均仍为：
+
+```text
+rc=0
+-Wc99-inline-static count=0
+```
+
+因此当前断言对“删除 GNUInlineAttr redecl 扫描”这一真实回归完全不敏感。
+
+此外还没有 definition 后追加 attribute 的 late-order 记录格。当前实现的实际行为是：
+
+```c
+inline int f(void) { static int state; return ++state; }
+inline __attribute__((gnu_inline)) int f(void);
+```
+
+产生原生 `-Wignored-attributes`，且仍产生一条 static warning；此顺序尚未固化。
+
+修复建议使用不会被 R3 短路的三格：
+
+```c
+/* early */
+inline __attribute__((gnu_inline)) int f(void);
+inline int f(void) { static int state; return ++state; }
+
+/* attribute on definition */
+inline int f(void);
+inline __attribute__((gnu_inline))
+int f(void) { static int state; return ++state; }
+
+/* late ignored attribute */
+inline int f(void) { static int state; return ++state; }
+inline __attribute__((gnu_inline)) int f(void);
+```
+
+前两格应零 static warning；第三格应有 native ignored-attribute warning 和恰好一条 static warning。
+
+### [OPEN][MAJOR] 当前 macro fixture 没有测试“函数定义由宏展开时取 header expansion point”
+
+Fixture：
+
+- `tests/diagnostics/run_phase2_diagnostics.sh:249-257`
+- 断言：`tests/diagnostics/run_phase2_diagnostics.sh:432-437`
+
+当前宏只展开函数体：
+
+```c
+#define INLINE_BODY ...
+inline int macro_function(void) { INLINE_BODY; }
+```
+
+`FunctionDecl::getLocation()` 对应的函数名 `macro_function` 直接写在 `macro-header.h:2`，并不来自宏。因此即使编译器把宏生成函数错误地定位到 spelling location，这个测试仍会在 `macro-header.h:2:12` 通过。
+
+要真正覆盖规格中的“宏展开取 header 内展开点”，应使用两个 header：
+
+```c
+/* macro-defs.h */
+#define DEFINE_F \
+  inline int macro_function(void) { static int state; return ++state; }
+
+/* macro-header.h */
+#include "macro-defs.h"
+DEFINE_F
+```
+
+然后断言主 warning 位于 `macro-header.h` 的 `DEFINE_F` 展开行，并可附带断言 note 指回 `macro-defs.h`。
+
+### [OPEN][MINOR] pragma push/pop 只断言总数，映射对象颠倒时仍可假绿
+
+- Fixture：`tests/diagnostics/run_phase2_diagnostics.sh:259-266`
+- 断言：`tests/diagnostics/run_phase2_diagnostics.sh:439-442`
+
+当前只要求 warning 总数为 1。如果实现错误地警告 `ignored_function`、同时遗漏 `warned_function`，仍会通过。
+
+final7 的实际输出是正确的：warning 指向 `warned_function` 第 5 行。但永久断言没有证明这一点。
+
+建议增加：
+
+- `warned_function` 出现一次；
+- `ignored_function` 出现零次；
+- 或精确断言 `pragma-push-pop.c:5:12`。
+
+### [RESOLVED][INFO] R8+R9 联合 static warning 与有序 exclusion 已覆盖
+
+- 命令：`tests/diagnostics/run_phase2_diagnostics.sh:609-613`
+- static 断言：`614-615`
+- ordered exclusion：`616-617`
+
+final7 原始 stderr 确有两条诊断：
+
+```text
+mutable static or internal state
+excluded: used,address-taken
+```
+
+原因顺序是逐字断言，不是无序包含测试。
+
+### [OPEN][MINOR] R8+R9 联合格未排除额外 fallback 诊断
+
+现有断言只证明所需两条存在。若实现额外错误地产生 inventory/emitted fallback warning，两个计数仍可通过。
+
+建议再增加：
+
+```sh
+assert_count ... 1 '\[-Wc99-inline-fallback\]'
+assert_count ... 2 '\[-Wc99-inline-(static|fallback)\]'
+```
+
+以锁定“恰好一条 static＋一条 exclusion”。
+
+### [RESOLVED][INFO] 纯 `-Wc99-inline-static` object byte identity 断言有效
+
+- `assert_files_equal` 使用真实 `cmp -s`：`tests/diagnostics/run_phase2_diagnostics.sh:98-107`
+- baseline／warning 编译：`619-625`
+- 先验证 warning 确实产生，再执行对象比较：`626-629`
+- 两次编译均有独立 rc=0 断言，缺失文件不会被 `cmp` 误判为相等。
+
+这是有效的字节级副作用回归测试。
+
+### [RESOLVED][INFO] C PCH 生成、普通消费、chain、direct AST 及输出残留已覆盖
+
+- generate guard＋无 PCH：`517-523`
+- `-include-pch` guard＋无 object：`525-537`
+- chain guard：`539-545`
+- direct AST guard：`547-551`
+- `-fno-` 普通消费及无 flag baseline：`553-564`
+
+final7 的四个 blocked stderr 均为单条正式 guard error，`blocked.pch` 与 `pch-use.o` 均不存在。
+
+### [RESOLVED][INFO] C++ PCH direct 和双向交叉已覆盖
+
+- 带三选项生成并带三选项消费：`566-581`
+- direct AST 带三选项：`583-587`
+- 带三选项生成、无选项消费：`589-596`
+- 无选项生成、带三选项消费：`598-607`
+
+全部在 `-Werror` 下 rc=0，相关 stderr 为零字节，足以证明 `LangOptions.def` 的 `Benign` 修复生效。
+
+### [OPEN][MINOR] C++ `-chain-include` 三选项 no-op 尚未永久覆盖
+
+runner 只有 C chain 的 loud-error 格，没有 C++ chain 静默格。
+
+我独立执行：
+
+```sh
+llvm-build/bin/clang -cc1 -x c++ -std=c++17 \
+  -fc99-inline-fallback \
+  -Wc99-inline-fallback -Wc99-inline-static -Werror \
+  -chain-include .../pch-chain.h \
+  -fsyntax-only .../pch-use.cpp
+```
+
+结果为 rc=0、stderr 空，当前实现正确，但缺少永久断言。
+
+## [RESOLVED][INFO] final7 结果和原始证据真实
+
+- `summary.txt:1-3`：140/140/0。
+- `results.csv`：140 个结果、无重复测试名、无 FAIL。
+- `commands.log`：63 条实际命令。
+- `assertion_trace.log`：2,873 行。
+- 我用当前 runner 独立输出到 `/tmp` 重跑，仍为 140/140、rc=0。
+
+因此汇总不是伪造；问题是部分 fixture 对目标回归不敏感。
+
+## [RESOLVED][INFO] resident_final 284/284 已闭合
+
+`phase_2_resident_final/summary.txt:1-13` 合计：
+
+```text
+44+48+76+12+4+25+4+6+6+32+16+6+5 = 284
+```
+
+核验结果：
+
+- 13 张 CSV 行数准确；
+- 全部无 `,fail,`；
+- 全部测试 ID 无重复；
+- `failures.log` 为零字节；
+- `commands.log` 700 行；
+- `assertion_trace.log` 28,021 行；
+- console 记录 clang SHA  
+  `830921ba34b19401f853bd255e29da336e91b426a36b4994a08948777380ccb7`；
+- 最终 exit=0。
+
+## [RESOLVED][INFO] Patch SHA 与真正 R6 clean-apply 已闭合
+
+当前 patch SHA：
+
+```text
+b83c20ce8286563a7204702c609052b64780339d6977b7adc97f4da238ff08c4
+```
+
+与 `phase_2_patch_clean_apply_final.log:14` 一致。
+
+日志证明：
+
+- original commit：`157ff194...`；
+- 依次应用 r5-full、r5-to-r6：`9-13,29`；
+- Phase 2 `apply --check`、`diff --check`：`30-31`；
+- 10 个相关最终源文件逐一 byte compare：`32-41`；
+- 总体 byte compare PASS：`42`；
+- clean apply exit=0：`55`。
+
+Phase 2 patch 本身列出 9 个差异文件；第 10 个 `ToolChains/Clang.cpp` 已存在于 R6 基线且仍参与最终 byte compare，这是合理的，不是漏 patch。
+
+## [RESOLVED][INFO] 最终构建 provenance 完整
+
+`phase_2_final_build_provenance.log` 包含：
+
+- 完整构建命令：第 1 行；
+- LLVM HEAD：第 2 行；
+- patch SHA：第 3 行；
+- diagnostics/resident runner SHA：第 4-5 行；
+- 10 个相关源文件 SHA：第 6-17 行；
+- `ninja: no work to do`：第 18 行；
+- clang SHA：第 19 行；
+- exit=0：第 20 行。
+
+我重新计算的 10 个源文件 SHA、runner SHA、patch SHA 和 clang SHA 均逐项一致。
+
+## 最终结论
+
+**NO-GO。**
+
+实现、patch、构建、clean-apply 和 resident 已达到 GO；阻断项仅剩专项 runner：
+
+1. GNU inline redecl fixture 被 `extern inline` 短路，属于真实假绿；
+2. macro fixture 未覆盖宏生成函数的 expansion-point；
+3. pragma push/pop 需锁定具体函数；
+4. 补 C++ chain 格；
+5. 建议锁死 R8+R9 总诊断数。
+
+修正 runner 后，应重跑专项并更新其总数、mechanical scan 的专项总数及 build provenance 中的 diagnostics runner SHA。若 LLVM 源码不再变化，patch、clean-apply 和 284 resident 无需重新生成。
+
+===== Phase 2 最终测试有效性/对抗复审 prompt =====
+
+Phase 2 最终测试有效性/对抗复审（请只修改你已创建的 docs/review/raw/phase_2_adversarial_review.txt 归档文件，不改其他文件）：复核当前 tests/diagnostics/run_phase2_diagnostics.sh 与 docs/test_logs/phase_2_diagnostics_final8/final9，明确 final8 的 4 FAIL 是否仅来自宏 fixture 多写一个反斜杠，final9 159/159 是否真实覆盖：GNU attr early/definition/late、完整函数宏跨 header 的精确展开位置、pragma warned/ignored 函数精确计数、三个历史状态顺序 crash 回归、C++ chain/direct AST、R8/R9 附加诊断排除和精确总数。再核验 phase_2_resident_final2 的 284/284、mechanical final2、patch clean apply final2 与构建时序，攻击假绿、宽正则、未执行命令、旧二进制/旧 patch。输出逐项 [BLOCKER]/[MAJOR]/[MINOR]/[INFO] 及 GO/NO-GO。请把本条 prompt 原文和本轮原始报告原样追加到 phase_2_adversarial_review.txt，并回复新 SHA-256。
+
+===== Phase 2 最终测试有效性/对抗复审原始报告 =====
+
+# Phase 2 最终测试有效性／对抗复审报告
+
+审查方式：只读复核现有 runner、final8/final9、resident、mechanical、patch clean-apply、构建日志和当前产物；仅按要求向本归档追加 prompt 与报告。另用当前 runner 输出到 `/tmp/phase2-final-rereview.HxHxN7` 独立重跑专项。
+
+## 严重性总览
+
+- [BLOCKER] 无。
+- [MAJOR] 无。
+- [MINOR] 无。
+- [INFO] 前次复审的 GNU fixture、宏展开位置、pragma 函数归属、C++ chain 和 R8/R9 精确总数缺口均已闭合。
+
+## [INFO] final8 的 4 个 FAIL 仅由宏 fixture 多写一个反斜杠引起
+
+`phase_2_diagnostics_final8/results.csv` 只有以下四行 FAIL，全部属于同一个 `macro-header-location` 命令及其三个下游断言：
+
+```text
+macro-header-location.rc       expected=0 actual=1
+macro-header-location.diag     expected=1 actual=0
+macro-header-location.source   expected=1 actual=0
+macro-header-location.note     expected=1 actual=0
+```
+
+final8 的 `work/macro-defs.h:1` 是：
+
+```c
+#define DEFINE_MACRO_FUNCTION \\
+```
+
+因此预处理后在 `macro-header.h:2:1` 产生 `expected identifier or '('`，随后调用点又产生未声明函数错误；目标 warning 和目标 expansion note 自然均为零。对 final8 与 final9 的 `work/` 源码夹具做递归 diff，唯一差异就是该行从两个反斜杠改为一个。final8 汇总为 155/159，且不存在第五个 FAIL。因此，这四个 FAIL 是一个夹具转义错误造成的一次命令失败和三个派生断言失败，不是四个编译器回归。
+
+## [INFO] final9 的 159/159 真实且可复算
+
+- `summary.txt` 为 total=159、pass=159、fail=0。
+- `results.csv` 恰有 159 个结果行，无 FAIL、无重复测试名。
+- `commands.log` 有 68 条实际命令，`assertion_trace.log` 有 3,260 行。
+- 关键用例均在 `commands.log` 中找到对应的 `llvm-build/bin/clang` 完整命令，不是只生成 fixture 或只写 PASS。
+- 用当前 `tests/diagnostics/run_phase2_diagnostics.sh` 独立重跑得到同样的 159/159、rc=0；独立结果仍是 68 条命令、159 个唯一断言、零 FAIL。
+
+runner SHA-256 为：
+
+```text
+82864d83435f92ceb4ba8a1d01448f198aa7e9794140277cb246b6f9dccb8498
+```
+
+与 `phase_2_final_build_provenance_final2.log` 记录一致。
+
+## [INFO] GNU attr early／definition／late 覆盖有效，不再被 `extern inline` 短路
+
+runner 的三个独立 fixture 是：
+
+- early：先声明 `inline __attribute__((gnu_inline))`，后 plain inline definition；
+- definition：先 plain inline declaration，attribute 直接位于 definition；
+- late：先 plain inline definition，后 attribute declaration。
+
+三者均没有 `extern inline`。断言分别为：
+
+- early：rc=0，`[-Wc99-inline-static]` 精确为 0；
+- definition：rc=0，`[-Wc99-inline-static]` 精确为 0；
+- late：rc=0，native `attribute declaration must precede definition` 精确为 1，static warning group 精确为 1。
+
+final9 的 early、definition stderr 均为零字节；late 同时出现一条 native 顺序诊断和一条目标 static warning。另做 mutation probe：分别移除 early 和 definition 的 `gnu_inline` 后，两例都变为一条 static warning，证明零计数确实对 attribute 生效敏感，不是天然无告警的假绿。
+
+## [INFO] 完整函数宏跨 header 的精确展开位置已覆盖
+
+`macro-defs.h` 用两行宏定义整个 inline 函数；`macro-header.h:2` 展开该宏；TU 再 include `macro-header.h`。final9 精确断言：
+
+- 目标 mutable-state warning 恰好一条；
+- warning 位于 `macro-header.h:2:1`；
+- expansion note 位于 `macro-defs.h:2:14`。
+
+final9 stderr 与三项断言逐字一致。这里测的是“整个函数由宏生成并跨两层 header 使用”，不是仅把函数体中的一个 token 宏化。
+
+## [INFO] pragma warned／ignored 函数归属和计数已锁定
+
+fixture 顺序为 push → ignore static group → 定义 `ignored_function` → pop → 定义 `warned_function`。永久断言同时要求：
+
+- warning group 总数恰好 1；
+- `warned_function` 诊断恰好 1；
+- `ignored_function` 诊断恰好 0。
+
+因此无法由“告警落在错误函数但总数仍为 1”假绿。
+
+## [INFO] 三个历史状态顺序 crash 回归均已执行
+
+三格分别覆盖：
+
+1. immutable inline definition 之后才出现无关 pragma；
+2. header 中的 immutable inline definition 先被导入，TU 后续再 push/ignore/pop；
+3. 两个 immutable inline definition 之间改变 pragma mapping。
+
+三条实际命令都使用 `-Werror=c99-inline-static`，并要求 rc=0；目标 warning 数分别精确为 1、1、2，`[-Werror,-Wc99-inline-static]` 数均为 0。final9 `commands.log` 第 47–49 条证明命令实际执行，结果行 106–114 全部 PASS。rc=0 与后续精确计数一起覆盖了历史状态顺序导致 crash 或错误升级的回归，未见 assertion/crash 残留。
+
+## [INFO] C++ chain／direct AST 均为真实 no-op 覆盖
+
+- direct AST：`clang -cc1 -x ast <cxx-base.pch>`，同时传入 feature flag、两个 warning flag 和 `-Werror`；
+- chain：`clang -cc1 -x c++ -std=c++17 -chain-include pch-cxx.hpp`，同样传入三选项和 `-Werror`。
+
+两条命令都在 final9 `commands.log` 第 59–60 条，rc=0，stderr 均为零字节；断言排除 `c99-inline`、unknown warning、unused argument 和 mismatch。runner 还保留 C++ PCH 的带选项生成／带选项消费、带选项生成／普通消费、普通生成／带选项消费交叉，故 direct 与 chain 不是孤立的宽正则替代品。
+
+## [INFO] R8/R9 已排除附加诊断并锁死精确总数
+
+同一真实编译命令同时开启 fallback feature、fallback warning 和 static warning。永久断言要求：
+
+- mutable static warning 恰好 1；
+- 有序原因串 `excluded: used,address-taken` 恰好 1；
+- `[-Wc99-inline-fallback]` 总数恰好 1；
+- `[-Wc99-inline-(static|fallback)]` 总数恰好 2。
+
+final9 对应 stderr 确为两条 feature 诊断。错误地额外产生 inventory/emitted fallback warning 会使后两项计数失败，旧的“只证明所需文本存在”假绿已消除。
+
+## [INFO] 宽正则和未执行命令攻击未发现缺口
+
+关键正向格都先有 `run_command` rc 断言，再做计数；宏位置和函数名使用精确文件／行列／名称；R8/R9 使用 group 总数交叉约束；C++ 两个零诊断格有实际命令、rc=0 且 stderr 零字节；GNU 两个零诊断格又通过 mutation probe 验证敏感性。没有发现只匹配任意 warning、只验证文件存在、未执行命令却记 PASS，或额外诊断可漏过的专项格。
+
+## [INFO] resident_final2 的 284/284 真实闭合
+
+13 张 CSV 的数据行数为：
+
+```text
+44+48+76+12+4+25+4+6+6+32+16+6+5 = 284
+```
+
+逐表复核均满足：声明行数等于实际数据行数、`failed=0`、无 `,fail,`、测试 ID 无重复。`failures.log` 为零字节，`commands.log` 700 行，`assertion_trace.log` 28,021 行。不存在用重复 ID、漏表或错误求和拼成 284 的情况。
+
+## [INFO] mechanical final2 已覆盖最终专项和 resident 结构
+
+`phase_2_mechanical_scan_final2.log` 的 `TOTAL_FAILURES=0`。它检查最终实现新增行（包括 `setWarningOnly()`），并对 resident 各表执行期望行数、唯一 ID、零失败检查；同时精确要求 final9 `PHASE_2_DIAGNOSTICS_TOTAL=159` 和 `FAIL=0`。mechanical runner SHA-256：
+
+```text
+3f423e159d702bd86d3450710b21899c51597ae18403d29b45ca8d822cb1fd69
+```
+
+与最终 provenance 一致。
+
+## [INFO] patch clean-apply final2 和构建时序排除旧 patch／旧二进制
+
+当前 `patches/Codex-clang-phase2.patch` SHA-256：
+
+```text
+a46325436fa499999e4ca9f2bbd400eab27f00f539c3a99e3d33b81163f0af62
+```
+
+与 clean-apply final2 和最终 provenance 均一致。clean-apply final2 从 original commit `157ff194...` 开始，依次应用 r5-full、r5-to-r6 建立真正 R6 基线，随后 Phase 2 `apply --check` 和 `diff --check` 均 PASS；12 个相关最终源文件逐字节比较全部 PASS，总体 exit=0。Phase 2 patch 列出 11 个自身差异文件；`ToolChains/Clang.cpp` 来自 R6 基线但仍纳入第 12 个最终状态 byte compare，文件集合关系自洽。
+
+时序为：
+
+```text
+03:31:56  最终源码构建完成，clang-21 链接完成
+03:32:15  diagnostics final8
+03:32:36  diagnostics final9
+03:33:31  resident final2
+03:35:40  最终 Phase 2 patch 生成
+03:35:50  patch clean-apply final2 完成
+03:37:05  最终 build provenance 完成
+```
+
+最终 provenance 在 patch 和测试之后再次执行同一构建，得到 `ninja: no work to do`、exit=0，并记录 12 个当前源文件 SHA、两个 runner SHA、patch SHA 和 clang SHA。逐项重算的源文件 SHA 与日志完全一致；当前 clang SHA：
+
+```text
+2e27ae5868177e9654bdbc167efabb09f4129f96a39ab283d77142153708bb22
+```
+
+也与 provenance 一致。故 final9／resident 使用的是 03:31:56 刚链接的最终源码二进制；之后生成的最终 patch 又经独立 R6 clean-apply 逐字节复现同一源码，最后 no-work 构建把 patch、源码和二进制重新绑定。未发现旧二进制或旧 patch 冒充最终结果。
+
+## 最终结论
+
+**GO。**
+
+final8 的 4 个 FAIL 已被证明只是一处宏 fixture 多余反斜杠的四个连锁结果；final9 的 159/159 对指定新增轴均有真实、精确且具 mutation sensitivity 的永久断言。resident 284/284、mechanical final2、R6 clean-apply final2 与最终构建 provenance 形成一致证据链。当前无 BLOCKER、MAJOR 或 MINOR 遗留。

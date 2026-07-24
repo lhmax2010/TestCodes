@@ -1,0 +1,31 @@
+
+docs/test_logs/phase_2_resident/raw/release_mutual_O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+   0:	bf 04 00 00 00       	mov    $0x4,%edi
+   5:	e9 00 00 00 00       	jmp    a <g+0xa>
+			6: R_X86_64_PLT32	f.c99if-0x4
+   a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000000010 <helper>:
+  10:	85 ff                	test   %edi,%edi
+  12:	74 07                	je     1b <helper+0xb>
+  14:	ff cf                	dec    %edi
+  16:	e9 00 00 00 00       	jmp    1b <helper+0xb>
+			17: R_X86_64_PLT32	f.c99if-0x4
+  1b:	b8 02 00 00 00       	mov    $0x2,%eax
+  20:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	85 ff                	test   %edi,%edi
+   2:	74 07                	je     b <f.c99if+0xb>
+   4:	ff cf                	dec    %edi
+   6:	e9 00 00 00 00       	jmp    b <f.c99if+0xb>
+			7: R_X86_64_PLT32	.text+0xc
+   b:	b8 01 00 00 00       	mov    $0x1,%eax
+  10:	c3                   	ret

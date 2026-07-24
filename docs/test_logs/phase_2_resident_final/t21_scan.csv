@@ -1,0 +1,6 @@
+id,status,detail
+gcc/pure-UND-diff,pass,f-replaced-by-f.c99if
+gcc/address-UND-diff,pass,identical
+clang/pure-UND-diff,pass,f-replaced-by-f.c99if
+clang/address-UND-diff,pass,identical
+local-ELF-inventory,pass,elf-517-symbols-249-numeric-suffix-0

@@ -1,0 +1,201 @@
+phase_contract_mechanical_scan
+workspace=/home/toolchain/development/AI_Comparision/Codex_Workspace
+results=docs/test_logs/phase_2_resident
+
+CATEGORY=baseline_annotation
+CHECK=llvm-r6-diff-sha-recorded
+COMMAND= rg -q 670e0153a834df628505d61b800e4f72929f677fbaf159fd92db43c7379330bd /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/dev_memory/phase_0_baseline.md
+RESULT=PASS
+
+CATEGORY=baseline_annotation
+CHECK=gcc-r6-diff-sha-recorded
+COMMAND= rg -q a3c0affb0ec6283aeccd8fb50c78d583ea85b9ff5168251a5155dd489b557b34 /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/dev_memory/phase_0_baseline.md
+RESULT=PASS
+
+CATEGORY=section_reference
+CHECK=spec-section-3.2-exists
+COMMAND= rg -q \^###\ 3\\.2\  /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/llvm_optimize_docs/c99-inline-fallback-spec-v1.6-final.md
+RESULT=PASS
+
+CATEGORY=section_reference
+CHECK=spec-section-3.4-exists
+COMMAND= rg -q \^###\ 3\\.4\  /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/llvm_optimize_docs/c99-inline-fallback-spec-v1.6-final.md
+RESULT=PASS
+
+CATEGORY=section_reference
+CHECK=spec-section-3.6-exists
+COMMAND= rg -q \^###\ 3\\.6\  /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/llvm_optimize_docs/c99-inline-fallback-spec-v1.6-final.md
+RESULT=PASS
+
+CATEGORY=section_reference
+CHECK=spec-section-5-exists
+COMMAND= rg -q \^##\ 5\\. /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/llvm_optimize_docs/c99-inline-fallback-spec-v1.6-final.md
+RESULT=PASS
+
+CATEGORY=section_reference
+CHECK=design-phase-1-exists
+COMMAND= rg -q \^###\ Phase\ 1: /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/design.md
+RESULT=PASS
+
+CATEGORY=old_hook
+CHECK=no-handle-translation-unit
+COMMAND= bash -c \!\ rg\ -n\ \"HandleTranslationUnit\"\ \"\$1\" _ docs/test_logs/phase_2_resident/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=old_hook
+CHECK=no-rauw-or-replacement
+COMMAND= bash -c \!\ rg\ -n\ \"replaceAllUsesWith\|RAUW\"\ \"\$1\" _ docs/test_logs/phase_2_resident/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=old_hook
+CHECK=no-user-granularity-called-operand
+COMMAND= bash -c \!\ rg\ -n\ \"getCalledOperand\\\\\(\\\\\)\[\[:space:\]\]\*==\"\ \"\$1\" _ docs/test_logs/phase_2_resident/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=old_hook
+CHECK=release-finalizer-present
+COMMAND= rg -q finalizeC99InlineFallbacks\\\(\\\*this\\\) docs/test_logs/phase_2_resident/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=old_hook
+CHECK=per-use-callee-present
+COMMAND= rg -q isCallee\\\(\&U\\\) docs/test_logs/phase_2_resident/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=address_matrix-row-count-44
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_2_resident/address_matrix.csv 44
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=address_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_2_resident/address_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=address_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_2_resident/address_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=dual_compiler_contracts-row-count-4
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_2_resident/dual_compiler_contracts.csv 4
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=dual_compiler_contracts-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_2_resident/dual_compiler_contracts.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=dual_compiler_contracts-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_2_resident/dual_compiler_contracts.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=warning_matrix-row-count-76
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_2_resident/warning_matrix.csv 76
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=warning_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_2_resident/warning_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=warning_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_2_resident/warning_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=reason_matrix-row-count-6
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_2_resident/reason_matrix.csv 6
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=reason_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_2_resident/reason_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=reason_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_2_resident/reason_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=gnu_inline_matrix-row-count-6
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_2_resident/gnu_inline_matrix.csv 6
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=gnu_inline_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_2_resident/gnu_inline_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=gnu_inline_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_2_resident/gnu_inline_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=parity_matrix-row-count-6
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_2_resident/parity_matrix.csv 6
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=parity_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_2_resident/parity_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=parity_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_2_resident/parity_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=vla_matrix-row-count-48
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_2_resident/vla_matrix.csv 48
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=vla_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_2_resident/vla_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=vla_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_2_resident/vla_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=release_matrix-row-count-12
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_2_resident/release_matrix.csv 12
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=release_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_2_resident/release_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=release_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_2_resident/release_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=record_cells-row-count-4
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_2_resident/record_cells.csv 4
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=record_cells-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_2_resident/record_cells.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=record_cells-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_2_resident/record_cells.csv
+RESULT=PASS
+
+TOTAL_FAILURES=0
+MECHANICAL_SCAN_EXIT=0

@@ -1,0 +1,15 @@
+[1/6] Building CXX object tools/clang/lib/Frontend/CMakeFiles/obj.clangFrontend.dir/FrontendAction.cpp.o
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Frontend/FrontendAction.cpp:39:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:245:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  245 |   virtual bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:306:8: note:   by ‘virtual bool clang::ChainedASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’
+  306 |   bool visitInputFile(StringRef Filename, bool isSystem,
+      |        ^~~~~~~~~~~~~~
+[2/6] Building CXX object tools/clang/lib/Sema/CMakeFiles/obj.clangSema.dir/Sema.cpp.o
+[3/6] Linking CXX static library lib/libclangSema.a
+[4/6] Linking CXX static library lib/libclangFrontend.a
+[5/6] Linking CXX executable bin/clang-21
+[6/6] Creating executable symlink bin/clang
+
+BUILD_AFTER_REVIEW1_EXIT=0

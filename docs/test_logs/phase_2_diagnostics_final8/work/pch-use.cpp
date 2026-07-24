@@ -1,0 +1,1 @@
+int caller() { return f(); }

@@ -1,0 +1,5 @@
+In file included from docs/test_logs/phase_2_diagnostics_final7/work/macro-header-use.c:1:
+docs/test_logs/phase_2_diagnostics_final7/work/macro-header.h:2:12: warning: C99 inline function 'macro_function' accesses mutable static or internal state; fallback copies may observe different state [-Wc99-inline-static]
+    2 | inline int macro_function(void) { INLINE_BODY; }
+      |            ^
+1 warning generated.

@@ -1,0 +1,5 @@
+id,status,detail
+gcc-archive/clang-main/bfd,pass,one-comdat-no-linker-diagnostic
+gcc-archive/clang-main/lld,pass,one-comdat-no-linker-diagnostic
+clang-archive/gcc-main/bfd,pass,one-comdat-no-linker-diagnostic
+clang-archive/gcc-main/lld,pass,one-comdat-no-linker-diagnostic

@@ -1,0 +1,4 @@
+docs/test_logs/phase_2_diagnostics_final2/work/r8-weak.c:1:34: warning: C99 inline function 'f' accesses mutable static or internal state; fallback copies may observe different state [-Wc99-inline-static]
+    1 | inline __attribute__((weak)) int f(void) {
+      |                                  ^
+1 warning generated.

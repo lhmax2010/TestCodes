@@ -1,0 +1,3 @@
+docs/test_logs/phase_2_resident_final2/cases/warning_used_referenced.c:2:34: warning: C99 inline function 'f' is referenced in this translation unit and still requires an external definition (excluded: used) [-Wc99-inline-fallback]
+    2 | __attribute__((used)) inline int f(void) { return 7; }
+      |                                  ^
