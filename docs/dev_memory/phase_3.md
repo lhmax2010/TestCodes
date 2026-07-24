@@ -1,9 +1,9 @@
 # Phase 3 开发记忆：原生 lit 套件与全量 Clang 回归
 
-状态：实现、独立规格/对抗 review 整改与原发现方终审完成，两路均 GO；
-交付证据审查等待 Git/manifest 例行收口。原生 lit 7/7、Phase 2 诊断
-159/159、resident 284/284、FileCheck mutation gate、机械扫描与 R6 clean
-apply 均通过。完整 Clang suite 实跑 47,751 项；唯一 8 个失败均为
+状态：完成，规格、对抗与交付三路原发现方终审全部闭环，终端 evidence
+commit 落盘后最终 GO。原生 lit 7/7、Phase 2 诊断 159/159、resident
+284/284、FileCheck mutation gate、机械扫描与 R6 clean apply 均通过。
+完整 Clang suite 实跑 47,751 项；唯一 8 个失败均为
 `DirectoryWatcherTest`，原因是 VS Code 占满宿主用户 inotify 配额，见
 `[ENV_BLOCKED] PH3-E1`。
 
@@ -209,9 +209,29 @@ diff；`clang/lib/Driver/ToolChains/Clang.cpp` 已属于 R6 基线，未产生 d
 与原始输出直接写入 `docs/review/raw/phase_3_*.md`。任何
 BLOCKER/MAJOR 都由主代理修复并让原发现方复审后，才允许进入 Phase 4。
 
-## 待收口
+## Git 收口
 
-- 完成三类 subagent review 及 BLOCKER/MAJOR 闭环；
-- 生成 Phase 3 manifest，提交、tag、push 重试；
-- 更新 checkpoints 与 review 聚合文件；
-- 终端 manifest 校验与 evidence commit。
+- source commit：`13774c6b455abc2338923b4dc56309c88098262c`
+  （`[Phase 3] add native lit regression suite`）；
+- tag：`checkpoint/phase_3`，指向 source commit；
+- 显式 staging 白名单共 2,665 个文件，`gbs.conf`、`gbs_llvm.conf`、
+  LLVM/GCC 源树、build/GBS 产物与 packaging 命中均为 0，见
+  `phase_3_staging_audit.log`；
+- `bench/Codex` 分支与 `checkpoint/phase_3` tag 均实际 push，exit 128；
+  GitHub SSH port 22 连接超时，分类 `[PR_WORKFLOW_ISSUE]`，见
+  `phase_3_push.log`。本地 commit/tag 保留。
+
+## 终端证据闭环
+
+交付原发现方已将 D3-G1、D3-M1/M2/M3、D3-N1/N2 全部判为实质
+`RESOLVED`，并规定最后一次 raw 追加后不得再启动审查。终端顺序固定为：
+
+1. 冻结三路 raw，机械重建 `phase_3_review_result.md`；
+2. 重生 `phase_3_manifest.txt`，纳入最终 raw/aggregate/checkpoint/push；
+3. 对全部 manifest 哈希行执行 `sha256sum -c --quiet`，保存
+   `phase_3_manifest_verify_final.log`；
+4. 显式白名单提交 `[Phase 3]` evidence commit。
+
+manifest 自身与 candidate/final verify 日志因自引用明确排除；final verify
+记录 manifest 自身 SHA、entry count、missing/failure/exit。evidence commit
+之后不再修改 manifest 已收录文件，Phase 3 即按交付原发现方裁决转最终 GO。

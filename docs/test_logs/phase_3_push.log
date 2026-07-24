@@ -1,0 +1,16 @@
+REMOTE=git@github.com:lhmax2010/TestCodes.git
+COMMAND=git push origin bench/Codex
+ssh: connect to host github.com port 22: Connection timed out
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+BRANCH_PUSH_EXIT=128
+COMMAND=git push origin checkpoint/phase_3
+ssh: connect to host github.com port 22: Connection timed out
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+TAG_PUSH_EXIT=128
+[PR_WORKFLOW_ISSUE] SSH port 22 connection timed out; local commit and tag retained

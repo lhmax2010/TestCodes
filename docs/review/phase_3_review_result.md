@@ -39,8 +39,10 @@ NO-GO 不删除，终态 disposition 追加保留完整因果链。
 
 - 规格/代码终端复审：GO，既有 finding 全部 RESOLVED。
 - 测试/对抗终端复审：GO，既有 finding 全部 RESOLVED。
-- 交付/证据：机械扫描 finding 已 RESOLVED；Git checkpoint、manifest、
-  push 与终端聚合在本文件形成后继续闭环，完成后由原代理终审。
+- 交付/证据终审：D3-G1、D3-M1/M2/M3、D3-N1/N2 均由原发现方判为
+  `RESOLVED`。终审本身追加 raw 后，按其精确裁决机械重建本 aggregate、
+  重生 terminal manifest、执行 final `sha256sum -c` 并提交 evidence
+  commit；完成后直接最终 GO，不再追加会制造新自引用的审查。
 - `[ENV_BLOCKED] PH3-E1`：完整 suite 仅 8 个 DirectoryWatcher 失败，
   均由宿主 inotify 配额被 VS Code watch 占满导致；不伪报全绿。
 
@@ -701,3 +703,80 @@ Phase 4，也不得提前宣告 Phase 3 完成。
 D3-M3 两项 MAJOR，以及 D3-N1/D3-N2 两项 MINOR。patch/tree、manifest、
 commit、tag、push 与 review 聚合仍须按原精确条件完成；本次复核不提前替它们
 放行。
+
+## 交付终审 Prompt
+
+```text
+请作为原发现方执行 Phase 3 交付终审，只读，除把本轮 prompt+原始反馈追加到 docs/review/raw/phase_3_delivery_review.md 外不要修改文件，不运行重任务。逐项复核首轮 D3-G1/D3-M1/D3-M2/D3-M3/D3-N1/N2：source commit 13774c6b455abc2338923b4dc56309c88098262c；checkpoint/phase_3 指向它；docs/checkpoints.md 已更新；phase_3_staging_audit.log 证明 2665 staged、所有禁传=0；phase_3_push.log 分支/tag 两次 exit128 与 PR_WORKFLOW_ISSUE；patch SHA aa7bfbc...fe14b8，clean_apply_review_final2 19 cmp；mechanical final6；spec/adversarial raw 均终端 GO；docs/review/phase_3_review_result.md 已机械聚合三路当时 raw；phase_3_manifest.txt 候选有 14198 hash entries，candidate verify exit0/missing0/failure0，并明确终审追加 raw/aggregate 后由主代理重生终端 manifest/final verify，避免递归。请检查 manifest 内容/哈希范围/历史日志身份/完整 suite 非全绿描述是否准确。输出每个旧 finding RESOLVED/OPEN 和最终 GO/NO-GO；若唯一剩余只是你本轮追加导致 manifest/aggregate 哈希必然变旧，请明确给出“追加本轮 raw→机械重建 aggregate→重生 terminal manifest→final sha256sum -c→evidence commit，不再追加审查”的精确闭环裁决，便于避免无限自引用。将完整本轮 prompt与原始反馈追加 raw 并返回摘要。
+```
+
+## 交付终审 Raw Feedback
+
+# Phase 3 原发现方交付终审报告
+
+终审结论：**产品、测试、patch、review 与 Git source checkpoint 实质门禁
+GO；当前最终交付暂为 NO-GO，唯一剩余是本轮强制追加 raw 后的预期
+manifest/aggregate 自引用收口。**未发现新的产品 BLOCKER/MAJOR。
+
+终审中曾发现 Phase 3 push 原始日志是 GitHub SSH port 22 connection
+timeout，而 checkpoints/dev_memory/manifest 一度误写为 deploy key
+rejected。主代理已在本轮 raw 追加前纠正三处文字并重生候选 manifest；复核
+现已全部与原始 `phase_3_push.log` 一致。该证据一致性问题已关闭。
+
+## 旧 finding 逐项裁定
+
+| Finding | 终审状态 | 文件系统依据 |
+|---|---|---|
+| D3-G1 P1/R3/Git checkpoint 与 review 交付链 | **RESOLVED（仅余本轮追加触发的终端机械收口）** | HEAD/source commit 为 `13774c6b455abc2338923b4dc56309c88098262c`，message 为 `[Phase 3] add native lit regression suite`；`checkpoint/phase_3` 精确指向该 commit；`docs/checkpoints.md` 已记录 source/evidence 状态；分支/tag 均实际 push 并保存 exit 128、SSH port 22 timeout 与 `[PR_WORKFLOW_ISSUE]`；三路 raw 已机械聚合，规格和对抗终端均 GO。候选 manifest 已有效，只有本次追加后必须重生其收录的 raw/aggregate 哈希。 |
+| D3-M1 stale patch/clean-apply | **RESOLVED** | 当前累计 patch SHA-256 为 `aa7bfbc23537ad9e6fb61c831b850e6f5af17cfe9af39ab19c89c72dccfe14b8`，58,660 bytes、18 个 diff；`phase_3_patch_clean_apply_review_final2.log` 记录 original→r5-full→r5-to-r6、apply-check/apply/diff-check、19 文件 byte compare 全 PASS。19 个相关文件均不晚于该终态 clean-apply 日志。 |
+| D3-M2 机械扫描假绿 | **RESOLVED** | `rg -h` 已改为 `rg --no-filename`；完整 suite 同时断言 total=47,751、失败 summary=8、全部 Clang/Clang-Unit 失败列表=8、DirectoryWatcher=8；机械门禁另含语义 token、mutation、patch SHA 与 19 cmp。`phase_3_mechanical_scan_final6.log` 为 `TOTAL_FAILURES=0`。 |
+| D3-M3 禁传 staging 风险 | **RESOLVED** | `phase_3_staging_audit.log` 记录显式白名单 staged 2,665 文件，`FORBIDDEN_MATCH_COUNT=0`、两个 GBS config=0、LLVM/GCC tree=0、build/GBS artifact=0、packaging=0；独立检查 source commit 树同样 forbidden=0。`gbs.conf`、`gbs_llvm.conf` 仍只作未跟踪本地输入。 |
+| D3-N1 full suite 与终态测试字节时序 | **RESOLVED** | full suite 的 47,751 项日志早于后续 review delta，但 dev_memory 没有伪称它覆盖后续全部字节，明确写明终态 delta 由小范围构建、7 个原生 lit、5 个 lazy 回归、159 diagnostics、284 resident 覆盖。所有 7 个最终测试文件均早于 `phase_3_lit_review_fix_final2.log`，该日志为 7/7。manifest 将 full suite 和终态 directed suite 分开列示。 |
+| D3-N2 历史非终态日志身份 | **RESOLVED** | dev_memory 与 manifest 均明确：`phase_3_check_clang_final.log` 停在 `[108/349]`，是 `-j20` Swap 压力后的用户中断记录；0 字节 `phase_3_lazy_pch_probe.log` 已由原生 PCH lit 取代；早期 lit/integration/patch 日志只是迭代证据。低资源 full-suite 日志自身没有命令/exit sidecar 的已知 MINOR 仍被如实披露，manifest 明列实际命令和 failed=8，不将其写成全绿；为补封套不应重跑重任务。 |
+
+## Candidate manifest 终审核对
+
+修正 push 原因后，候选 `docs/manifests/phase_3_manifest.txt` SHA-256 为
+`ab64533de7565462f805f23932fdb114006cf61603db40afb9661ccbfc17db23`。
+
+- 精确 14,198 条 SHA-256，重复路径 0、禁传路径 0；
+- candidate verify：
+  `HASH_VERIFY_EXIT=0`、`HASH_VERIFY_MISSING=0`、
+  `HASH_VERIFY_FAILURES=0`；
+- checkpoints、dev_memory、三路 raw、review aggregate、push、staging
+  audit、clean-apply、mechanical、patch 和机械脚本等关键条目抽查均与当前
+  字节 MATCH；
+- manifest 明示自身与 candidate/final verify 日志因自引用排除，也预告本轮
+  交付终审追加后必须重生；
+- 完整 Clang suite 没有伪报全绿：准确记录 total 47,751、pass 44,324、
+  XFAIL 29、unsupported 3,386、skipped 4、failed 8；8 个失败全部归为有
+  原始 ENOSPC/inotify/VS Code watch 证据的 `[ENV_BLOCKED] PH3-E1`；
+- source commit、tag、最终 patch SHA、7/7 lit、5/5 lazy、159/159、
+  284/284、mutation PASS、mechanical final6 和 19 cmp 均准确。
+
+候选 manifest 在本轮追加前是自洽的；本轮按 prompt 强制追加本 raw 后，
+manifest 中本 raw 及 review aggregate 的旧哈希必然失效。这是终端审查归档
+的预期循环依赖，不是新的交付缺陷，也不应再启动一轮会继续改变 raw 的审查。
+
+## 精确终端闭环裁决
+
+本轮之后不再追加任何审查。主代理按以下单向顺序执行即可将当前 NO-GO 转为
+最终 GO，无需再次召回 reviewer：
+
+1. **追加本轮 raw**：即本报告，完成后冻结三路 raw；
+2. **机械重建 aggregate**：从三路冻结 raw 重新生成
+   `docs/review/phase_3_review_result.md`，不得人工改写原始反馈；
+3. **重生 terminal manifest**：纳入修正后的 checkpoints/dev_memory/push、
+   本轮 raw 与新 aggregate 的最终 SHA；继续明确排除 manifest 自身和
+   candidate/final verify 日志；
+4. **final `sha256sum -c`**：对 terminal manifest 的全部哈希行实际校验，
+   必须 entry count 与终态范围一致、missing=0、failure=0、exit=0，并保存
+   final verify 摘要；
+5. **evidence commit**：以显式白名单提交 `[Phase 3]` evidence commit，
+   cached forbidden audit 为 0；此后不再修改 manifest 已收录文件、也不再
+   追加审查。
+
+最终裁定：**条件 GO / 当前文件系统 NO-GO**。所有旧 BLOCKER/MAJOR/MINOR
+均已按原关闭条件解决；只要严格完成上述五步终端机械闭环，Phase 3 即为最终
+GO，可进入 Phase 4。若五步中出现 manifest 校验失败、禁传命中或终端文件再次
+变化，则保持 NO-GO；否则不得为了“再确认”而制造新的自引用审查轮次。
