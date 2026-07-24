@@ -1,8 +1,10 @@
 # Phase 2 开发记忆：诊断三件套与 PCH 守卫
 
-状态：实现与复审修复完成；最终专项 159/159、resident 284/284、机械扫描、
-R6 clean apply、12 文件源码字节比对和最终增量构建均通过；等待三路最终
-复审归档与 Git 收口。
+状态：完成。最终专项 159/159、resident 284/284、机械扫描、R6 clean
+apply、12 文件源码字节比对和最终增量构建均通过；规格与对抗最终复审 GO。
+交付 gate 确认原机械扫描 MAJOR 与第一次 manifest 哈希 MAJOR 均已关闭；
+终端 gate 追加造成的递归哈希将在本轮最后重生 manifest 后以 evidence commit
+收口。
 
 ## 恢复上下文
 
@@ -190,9 +192,12 @@ clean-apply 日志只证明各自 review 前快照，均保留但已由 final2 �
 - 若干永久测试覆盖缺口。
 
 上述实现和证据问题均已修复。随后让原发现方基于最终源码、159/159、
-284/284 与新 patch 做修复后复审；prompt 与原始输出逐字归档在
-`docs/review/phase_2_review_result.md`。任何 OPEN BLOCKER/MAJOR 都会继续
-阻断 Phase 3。
+284/284 与新 patch 做修复后复审；规格与对抗代理最终均裁定 GO、零开放
+BLOCKER/MAJOR/MINOR。交付 gate 明确确认原机械扫描 MAJOR 已 RESOLVED，
+并两次拦住真实的 manifest 终态/递归哈希问题。最后一次 gate 报告自身会改变
+被审 raw，所以按照代理给出的关闭条件，在终端追加之后重生一次 manifest 并
+全量校验，不再递归启动会改写 raw 的 gate。prompt 与原始输出逐字归档在
+`docs/review/raw/`，并机械拼入 `docs/review/phase_2_review_result.md`。
 
 ## 走过的弯路与决策
 
@@ -219,5 +224,9 @@ clean-apply 日志只证明各自 review 前快照，均保留但已由 final2 �
 - Phase 2 无 `[ENV_BLOCKED]`。
 - `.gitignore` 新增 `*.pch`；`.o` 等 runner 二进制均不上传。
 - `gbs.conf`、`gbs_llvm.conf` 是未跟踪输入，继续使用显式 staging 白名单。
-- 指定 GitHub SSH remote 在 Phase 1 已被 deploy key 拒绝；Phase 2 收口仍
-  必须真实重试分支与 tag push，并保存 `[PR_WORKFLOW_ISSUE]` 原文。
+- 首个 commit `49f91d9`，message 为
+  `[Phase 2] implement static diagnostics and PCH guard`；
+  `checkpoint/phase_2` 已创建。
+- 指定 GitHub SSH remote 再次拒绝 deploy key；分支与 tag push 均 exit
+  128，`[PR_WORKFLOW_ISSUE]` 原文保存在 `phase_2_push.log`。本地 Git 收口
+  继续，最终证据 commit 后还会再试一次。

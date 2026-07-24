@@ -1,0 +1,52 @@
+===== Phase 2 最终交付 gate prompt 原文 =====
+请做 Phase 2 最终交付 gate（原交付代理工具链两次卡住，记录为审查执行问题，不是产品问题）。只读检查 source commit 49f91d9、checkpoint/phase_2、phase_2_push.log、phase_2_manifest（4641 hash 行 missing=0）、phase_2_delivery_audit、final9 159/159、resident_final2 284/284、mechanical final2、patch clean apply final2 和 raw reviews。重点裁定原交付 [MAJOR]“机械扫描仍是 Phase1范围”是否已 RESOLVED，以及禁传/commit/tag/push/manifest 是否有新 BLOCKER/MAJOR。控制约 1000 中文字。将本条 prompt 原文和原始报告写入新文件 docs/review/raw/phase_2_delivery_final_review.txt（只修改该文件），给 GO/NO-GO 和文件 SHA。
+
+===== Phase 2 最终交付 gate 原始报告 =====
+Phase 2 最终交付 Gate 报告
+
+结论：实现、测试与 source commit 为 GO；当前最终交付为 NO-GO。未发现 [BLOCKER]，发现 1 项新的 [MAJOR] manifest 完整性问题。
+
+[RESOLVED][MAJOR] 原“机械扫描仍是 Phase 1 范围”已关闭
+
+- `tests/resident/run_phase_mechanical_scan.sh` 已改查 `design-phase-2-exists`，新增实现扫描覆盖 `Diagnostic.h`、`Diagnostic.cpp`、`CompilerInvocation.cpp`、`FrontendAction.cpp`、`Sema.cpp` 等 Phase 2 核心文件。
+- 13 张 resident 表全部纳入精确行数、唯一 ID、零失败检查，包括原先遗漏的 extra 25、attribute 32、targeted 16、T21 5；同时检查 warning-only、TU-final 诊断和 C PCH generate/include/chain/direct AST hook。
+- `phase_2_mechanical_scan_final2.log` 所有项目 PASS，`TOTAL_FAILURES=0`。原交付 [MAJOR] 状态：RESOLVED。
+
+[MAJOR][交付证据] manifest 哈希已落后于当前待交付状态
+
+- `docs/manifests/phase_2_manifest.txt` 共 4,673 行，含 4,641 条 SHA-256，路径缺失数为 0；但完整 `sha256sum -c` 返回 1，`docs/checkpoints.md` 与 `docs/dev_memory/phase_2.md` 两条校验失败。
+- 两文件在 source commit 后为记录 commit/tag/push 状态发生更新，而 manifest 仍保存更新前哈希。本轮新增的最终 gate 原始报告也尚不可能出现在旧 manifest。
+- 处置：以最终 review、push 日志、checkpoint/dev_memory 为终态重新生成 manifest，执行全量哈希校验为 0，再以显式白名单提交 evidence commit。完成前 P1 manifest 不能视为有效，阻断最终交付。
+
+[INFO] commit、tag、禁传与 push 无产品级新问题
+
+- HEAD/source commit 为 `49f91d9ad44ad8f061a53d14671da619e4fedaa3`，message 前缀为 `[Phase 2]`；其父为 Phase 1 evidence commit。`checkpoint/phase_2` 是 commit tag，准确指向该 source commit。
+- source commit 与当前 tracked 集合均未包含 `llvm/`、`gcc/`、构建目录、GBS 配置、RPM/tar 或 `.o/.pch` 等禁传项；`gbs.conf`、`gbs_llvm.conf` 保持未跟踪。`phase_2_delivery_audit.log` 为 pre-commit 快照，但对 source commit 的独立禁传复核仍为零命中。
+- `phase_2_push.log` 保存分支与 tag 两次真实 push，均因 deploy key 权限被拒绝、exit 128，并按基准规则标记 `[PR_WORKFLOW_ISSUE]`。这是外部工作流问题，不是产品或交付内容缺陷。
+
+[INFO] 产品与复审证据保持全绿
+
+- final9 为 159/159，resident_final2 为 284/284，均 0 FAIL。
+- patch clean apply final2 证明真正 R6 建基、apply/diff check、12 文件 byte compare 全 PASS；patch SHA 为 `a46325436fa499999e4ca9f2bbd400eab27f00f539c3a99e3d33b81163f0af62`。
+- 规格最终复审与对抗最终复审均为 GO，零开放 BLOCKER/MAJOR/MINOR；原始 prompt、失败发现、修复后复审均保存在 raw reviews。交付代理此前两次工具链卡住只影响审查执行，不影响产品结论。
+
+最终裁决：NO-GO。唯一阻断项是 manifest 两条哈希失配及尚未纳入最终证据；重新生成并全量校验 manifest、提交最终 evidence 后即可转 GO，无需重开实现审查。
+
+===== Phase 2 交付 gate 修复后复审 prompt 原文 =====
+Phase 2 交付 gate 修复后复审。仅修改 docs/review/raw/phase_2_delivery_final_review.txt，追加本条 prompt 与原始报告。前次唯一 [MAJOR] 已处置：终态 manifest SHA=5d495234abb7b5b0f533fe249865f2bc30c60c1563a2e1c5de24d80888251b29，含 4643 条文件哈希；实际全量 sha256sum -c exit0、failures0，摘要在 phase_2_manifest_final_verify.log。manifest 明示自身与该 verify 日志因自引用而排除；新 final gate raw、push、checkpoint/dev_memory、主 review 文件均已纳入 4643 条。请只核对 manifest 中 checkpoints/dev_memory/main review/final gate raw 的哈希与当前一致，以及 verify 摘要；裁定前次 manifest [MAJOR] 是否 RESOLVED、有无新 BLOCKER/MAJOR，输出精简 GO/NO-GO 并回复追加后 raw SHA。不要遍历全仓库或输出长列表。
+
+===== Phase 2 交付 gate 修复后复审原始报告 =====
+Phase 2 交付 Gate 修复后复审报告
+
+[RESOLVED][MAJOR] 前次 manifest 哈希失配已修复。
+
+- `docs/manifests/phase_2_manifest.txt` 当前 SHA-256 为 `5d495234abb7b5b0f533fe249865f2bc30c60c1563a2e1c5de24d80888251b29`。
+- manifest 中 `docs/checkpoints.md`、`docs/dev_memory/phase_2.md`、`docs/review/phase_2_review_result.md`、本 raw 文件四条记录与追加前实际 SHA-256 逐项一致。
+- `phase_2_manifest_final_verify.log` 明确记录 `MANIFEST_HASH_LINES=4643`、`MANIFEST_VERIFY_FAILURES=0`、`MANIFEST_VERIFY_EXIT=0`。manifest 自身与 verify 日志的自引用排除有明确说明。前次唯一 [MAJOR] 状态：RESOLVED。
+
+[MAJOR][交付终态一致性] 本轮强制追加会再次改变已被 manifest 收录的 raw 文件。
+
+- manifest 固定的本 raw 哈希是追加前的 `ab35d1049231920bed72e0bd489daff787ee51d7557aa480dab69a0f28b9f111`；追加本 prompt 与报告后文件字节必然变化，因此 4,643 条清单不再描述最终交付字节。
+- 这是终端审查与 manifest 的循环依赖，不是实现缺陷。若要求最终 manifest 全量校验为 0，应在本次追加后最后重生 manifest 且不再修改其收录文件，或把终端 gate raw 与 manifest/verify 一并明确列为自引用排除项。
+
+最终裁决：NO-GO。修复前快照本可 GO，且原 [MAJOR] 已关闭；但本次被要求的归档追加产生了新的 manifest 终态失配。在消除该循环依赖前，不能宣称最终交付哈希闭环。

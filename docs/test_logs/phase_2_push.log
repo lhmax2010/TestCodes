@@ -1,0 +1,15 @@
+COMMAND=git push origin bench/Codex
+ERROR: Permission to lhmax2010/TestCodes.git denied to deploy key
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+PHASE2_BRANCH_PUSH_EXIT=128
+COMMAND=git push origin refs/tags/checkpoint/phase_2
+ERROR: Permission to lhmax2010/TestCodes.git denied to deploy key
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+PHASE2_TAG_PUSH_EXIT=128
+[PR_WORKFLOW_ISSUE] 指定 GitHub SSH 远端 push 失败；保留本地 commit/tag 并继续。
