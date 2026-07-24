@@ -1,0 +1,4 @@
+docs/test_logs/phase_3_diagnostics_final/work/const-internal.c:2:12: warning: C99 inline function 'f' references immutable internal state; fallback COMDAT selection has a transitive state-binding risk [-Wc99-inline-static]
+    2 | inline int f(void) { return state; }
+      |            ^
+1 warning generated.

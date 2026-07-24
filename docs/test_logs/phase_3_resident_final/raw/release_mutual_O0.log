@@ -1,0 +1,4 @@
+docs/test_logs/phase_3_resident_final/cases/r_mutual.c:2:12: warning: C99 inline function 'f' emitted a renamed fallback external definition [-Wc99-inline-fallback]
+    2 | inline int f(int x) { return x ? helper(x - 1) : 1; }
+      |            ^
+1 warning generated.

@@ -1,0 +1,205 @@
+[1/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/Value.cpp.o
+[2/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/DebugSupport.cpp.o
+[3/349] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Extract/SourceExtraction.cpp.o
+[4/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/SimplifyConstraints.cpp.o
+[5/349] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Lookup.cpp.o
+[6/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/Arena.cpp.o
+[7/349] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/ASTSelectionRequirements.cpp.o
+[8/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/RecordOps.cpp.o
+[9/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/AdornedCFG.cpp.o
+[10/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/Logger.cpp.o
+[11/349] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Extract/Extract.cpp.o
+[12/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/ASTOps.cpp.o
+[13/349] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/AtomicChange.cpp.o
+[14/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/DataflowAnalysisContext.cpp.o
+[15/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/DataflowEnvironment.cpp.o
+[16/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/HTMLLogger.cpp.o
+[17/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/TypeErasedDataflowAnalysis.cpp.o
+[18/349] Building CXX object tools/clang/lib/Tooling/Inclusions/Stdlib/CMakeFiles/obj.clangToolingInclusionsStdlib.dir/StandardLibrary.cpp.o
+[19/349] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/ComputeReplacements.cpp.o
+[20/349] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/RefactoringActions.cpp.o
+[21/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/Transfer.cpp.o
+[22/349] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Rename/RenamingAction.cpp.o
+[23/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/SmartPointerAccessorCaching.cpp.o
+[24/349] Linking CXX static library lib/libclangAnalysisFlowSensitive.a
+[25/349] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/TokenBufferTokenManager.cpp.o
+[26/349] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/Mutations.cpp.o
+[27/349] Building CXX object tools/clang/lib/ASTMatchers/Dynamic/CMakeFiles/obj.clangDynamicASTMatchers.dir/Diagnostics.cpp.o
+[28/349] Building CXX object tools/clang/lib/ASTMatchers/Dynamic/CMakeFiles/obj.clangDynamicASTMatchers.dir/Marshallers.cpp.o
+[29/349] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/Synthesis.cpp.o
+[30/349] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/Tokens.cpp.o
+[31/349] Building CXX object tools/clang/lib/ASTMatchers/Dynamic/CMakeFiles/obj.clangDynamicASTMatchers.dir/Parser.cpp.o
+[32/349] Building CXX object tools/clang/lib/ASTMatchers/Dynamic/CMakeFiles/obj.clangDynamicASTMatchers.dir/VariantValue.cpp.o
+[33/349] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/ASTSelection.cpp.o
+[34/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/Models/CMakeFiles/obj.clangAnalysisFlowSensitiveModels.dir/ChromiumCheckModel.cpp.o
+[35/349] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/SourceCode.cpp.o
+[36/349] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Rename/USRFindingAction.cpp.o
+[37/349] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Rename/USRLocFinder.cpp.o
+[38/349] Building CXX object tools/clang/lib/Tooling/DependencyScanning/CMakeFiles/obj.clangDependencyScanning.dir/DependencyScanningWorker.cpp.o
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/ModuleDepCollector.h:19,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/DependencyScanningWorker.h:17,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/DependencyScanning/DependencyScanningWorker.cpp:9:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:245:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  245 |   virtual bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:306:8: note:   by ‘virtual bool clang::ChainedASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’
+  306 |   bool visitInputFile(StringRef Filename, bool isSystem,
+      |        ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:234:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  234 |   virtual bool visitInputFile(StringRef Filename, bool isSystem,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/DependencyScanning/DependencyScanningWorker.cpp:131:8: note:   by ‘virtual bool {anonymous}::PrebuiltModuleListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’
+  131 |   bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |        ^~~~~~~~~~~~~~
+[39/349] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/Parsing.cpp.o
+[40/349] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Rename/USRFinder.cpp.o
+[41/349] Building CXX object tools/clang/lib/Tooling/DependencyScanning/CMakeFiles/obj.clangDependencyScanning.dir/ModuleDepCollector.cpp.o
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/ModuleDepCollector.h:19,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/DependencyScanning/ModuleDepCollector.cpp:9:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:245:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  245 |   virtual bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:306:8: note:   by ‘virtual bool clang::ChainedASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’
+  306 |   bool visitInputFile(StringRef Filename, bool isSystem,
+      |        ^~~~~~~~~~~~~~
+[42/349] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/SourceCodeBuilders.cpp.o
+[43/349] Linking CXX static library lib/libclangToolingRefactoring.a
+[44/349] Building CXX object tools/clang/lib/Tooling/DependencyScanning/CMakeFiles/obj.clangDependencyScanning.dir/DependencyScanningTool.cpp.o
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/ModuleDepCollector.h:19,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/DependencyScanningWorker.h:17,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/DependencyScanningTool.h:13,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/DependencyScanning/DependencyScanningTool.cpp:9:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:245:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  245 |   virtual bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:306:8: note:   by ‘virtual bool clang::ChainedASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’
+  306 |   bool visitInputFile(StringRef Filename, bool isSystem,
+      |        ^~~~~~~~~~~~~~
+[45/349] Linking CXX static library lib/libclangToolingInclusionsStdlib.a
+[46/349] Linking CXX static library lib/libclangDependencyScanning.a
+[47/349] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/RangeSelector.cpp.o
+[48/349] Building CXX object tools/clang/lib/Tooling/ASTDiff/CMakeFiles/obj.clangToolingASTDiff.dir/ASTDiff.cpp.o
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTVector.h:27,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTUnresolvedSet.h:17,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/DeclCXX.h:18,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTTypeTraits.h:19,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/ASTDiff/ASTDiffInternal.h:13,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/ASTDiff/ASTDiff.h:22,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/ASTDiff/ASTDiff.cpp:13:
+In function ‘std::__detail::__unique_ptr_array_t<_Tp> std::make_unique(size_t) [with _Tp = double []]’,
+    inlined from ‘clang::diff::ZhangShashaMatcher::ZhangShashaMatcher(const clang::diff::ASTDiff::Impl&, const clang::diff::SyntaxTree::Impl&, const clang::diff::SyntaxTree::Impl&, clang::diff::NodeId, clang::diff::NodeId)’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/ASTDiff/ASTDiff.cpp:574:49,
+    inlined from ‘void clang::diff::ASTDiff::Impl::addOptimalMapping(clang::diff::{anonymous}::Mapping&, clang::diff::NodeId, clang::diff::NodeId) const’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/ASTDiff/ASTDiff.cpp:786:53:
+/usr/include/c++/13/bits/unique_ptr.h:1085:30: warning: argument 1 range [18446744073709551615, 18446744073709551615] exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+ 1085 |     { return unique_ptr<_Tp>(new remove_extent_t<_Tp>[__num]()); }
+      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/bits/stl_tempbuf.h:59,
+                 from /usr/include/c++/13/bits/stl_algo.h:69,
+                 from /usr/include/c++/13/algorithm:61,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTVector.h:22:
+/usr/include/c++/13/new: In member function ‘void clang::diff::ASTDiff::Impl::addOptimalMapping(clang::diff::{anonymous}::Mapping&, clang::diff::NodeId, clang::diff::NodeId) const’:
+/usr/include/c++/13/new:128:26: note: in a call to allocation function ‘void* operator new [](std::size_t)’ declared here
+  128 | _GLIBCXX_NODISCARD void* operator new[](std::size_t) _GLIBCXX_THROW (std::bad_alloc)
+      |                          ^~~~~~~~
+[49/349] Linking CXX static library lib/libclangToolingASTDiff.a
+[50/349] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/RewriteRule.cpp.o
+[51/349] Building CXX object tools/clang/lib/Testing/CMakeFiles/clangTesting.dir/TestAST.cpp.o
+[52/349] Linking CXX static library lib/libclangTesting.a
+[53/349] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/DeviceOffload.cpp.o
+[54/349] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/Stencil.cpp.o
+[55/349] Building CXX object tools/clang/tools/diagtool/CMakeFiles/diagtool.dir/FindDiagnosticID.cpp.o
+[56/349] Building CXX object tools/clang/tools/diagtool/CMakeFiles/diagtool.dir/DiagnosticNames.cpp.o
+[57/349] Building CXX object tools/clang/tools/diagtool/CMakeFiles/diagtool.dir/ListWarnings.cpp.o
+[58/349] Building CXX object tools/clang/lib/Analysis/FlowSensitive/Models/CMakeFiles/obj.clangAnalysisFlowSensitiveModels.dir/UncheckedOptionalAccessModel.cpp.o
+[59/349] Linking CXX static library lib/libclangAnalysisFlowSensitiveModels.a
+[60/349] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/Transformer.cpp.o
+[61/349] Building CXX object tools/clang/tools/diagtool/CMakeFiles/diagtool.dir/TreeView.cpp.o
+[62/349] Linking CXX static library lib/libclangTransformer.a
+[63/349] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/BuildTree.cpp.o
+[64/349] Linking CXX static library lib/libclangToolingSyntax.a
+[65/349] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/Value.cpp.o
+[66/349] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/IncrementalParser.cpp.o
+In file included from /usr/include/c++/13/string:51,
+                 from /usr/include/c++/13/bits/locale_classes.h:40,
+                 from /usr/include/c++/13/bits/ios_base.h:41,
+                 from /usr/include/c++/13/streambuf:43,
+                 from /usr/include/c++/13/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/13/iterator:66,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/ADL.h:13,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/iterator_range.h:21,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/StringRef.h:14,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Interpreter/IncrementalParser.h:16,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Interpreter/IncrementalParser.cpp:13:
+In static member function ‘static _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = clang::Decl* const; _Up = clang::Decl*; bool _IsMove = false]’,
+    inlined from ‘_OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = false; _II = clang::Decl* const*; _OI = clang::Decl**]’ at /usr/include/c++/13/bits/stl_algobase.h:506:30,
+    inlined from ‘_OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = false; _II = clang::Decl* const*; _OI = clang::Decl**]’ at /usr/include/c++/13/bits/stl_algobase.h:533:42,
+    inlined from ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = false; _II = clang::Decl* const*; _OI = clang::Decl**]’ at /usr/include/c++/13/bits/stl_algobase.h:540:31,
+    inlined from ‘_OI std::copy(_II, _II, _OI) [with _II = clang::Decl* const*; _OI = clang::Decl**]’ at /usr/include/c++/13/bits/stl_algobase.h:633:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<true>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = clang::Decl* const*; _ForwardIterator = clang::Decl**]’ at /usr/include/c++/13/bits/stl_uninitialized.h:147:27,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = clang::Decl* const*; _ForwardIterator = clang::Decl**]’ at /usr/include/c++/13/bits/stl_uninitialized.h:185:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, allocator<_Tp>&) [with _InputIterator = clang::Decl* const*; _ForwardIterator = clang::Decl**; _Tp = clang::Decl*]’ at /usr/include/c++/13/bits/stl_uninitialized.h:373:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_assign_aux(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = clang::Decl* const*; _Tp = clang::Decl*; _Alloc = std::allocator<clang::Decl*>]’ at /usr/include/c++/13/bits/vector.tcc:345:35,
+    inlined from ‘std::vector<_Tp, _Alloc>& std::vector<_Tp, _Alloc>::operator=(std::initializer_list<_Tp>) [with _Tp = clang::Decl*; _Alloc = std::allocator<clang::Decl*>]’ at /usr/include/c++/13/bits/stl_vector.h:790:21,
+    inlined from ‘void clang::ASTContext::addTranslationUnitDecl()’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTContext.h:1200:34,
+    inlined from ‘llvm::Expected<clang::TranslationUnitDecl*> clang::IncrementalParser::ParseOrWrapTopLevelDecl()’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Interpreter/IncrementalParser.cpp:50:27:
+/usr/include/c++/13/bits/stl_algobase.h:437:30: warning: ‘void* __builtin_memcpy(void*, const void*, long unsigned int)’ forming offset [8, 9] is out of the bounds [0, 8] of object ‘<anonymous>’ with type ‘clang::Decl* const [1]’ [-Warray-bounds=]
+  437 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+      |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/DeclContextInternals.h:17,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Interpreter/IncrementalParser.cpp:15:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTContext.h: In member function ‘llvm::Expected<clang::TranslationUnitDecl*> clang::IncrementalParser::ParseOrWrapTopLevelDecl()’:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTContext.h:1200:34: note: ‘<anonymous>’ declared here
+ 1200 |       TraversalScope = {NewTUDecl};
+      |                                  ^
+[67/349] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/InterpreterUtils.cpp.o
+[68/349] Building CXX object tools/clang/lib/Analysis/plugins/CheckerOptionHandling/CMakeFiles/CheckerOptionHandlingAnalyzerPlugin.dir/CheckerOptionHandling.cpp.o
+[69/349] Building CXX object tools/clang/lib/Analysis/plugins/SampleAnalyzer/CMakeFiles/SampleAnalyzerPlugin.dir/MainCallChecker.cpp.o
+[70/349] Building CXX object tools/clang/tools/clang-format/CMakeFiles/clang-format.dir/ClangFormat.cpp.o
+[71/349] Building CXX object tools/clang/lib/Analysis/plugins/CheckerDependencyHandling/CMakeFiles/CheckerDependencyHandlingAnalyzerPlugin.dir/CheckerDependencyHandling.cpp.o
+[72/349] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/CodeCompletion.cpp.o
+[73/349] Building CXX object tools/clang/tools/diagtool/CMakeFiles/diagtool.dir/ShowEnabledWarnings.cpp.o
+[74/349] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/InterpreterValuePrinter.cpp.o
+[75/349] Building CXX object tools/clang/tools/clang-refactor/CMakeFiles/clang-refactor.dir/TestSupport.cpp.o
+[76/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/LexHLSLRootSignatureTest.cpp.o
+[77/349] Building CXX object tools/clang/tools/clang-diff/CMakeFiles/clang-diff.dir/ClangDiff.cpp.o
+[78/349] Building CXX object tools/clang/tools/clang-import-test/CMakeFiles/clang-import-test.dir/clang-import-test.cpp.o
+[79/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/HeaderSearchTest.cpp.o
+[80/349] Building CXX object tools/clang/tools/clang-installapi/CMakeFiles/clang-installapi.dir/Options.cpp.o
+[81/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/PPConditionalDirectiveRecordTest.cpp.o
+[82/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/NoTrivialPPDirectiveTracerTest.cpp.o
+[83/349] Building CXX object tools/clang/tools/clang-check/CMakeFiles/clang-check.dir/ClangCheck.cpp.o
+[84/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/ModuleDeclStateTest.cpp.o
+[85/349] Building CXX object tools/clang/tools/clang-installapi/CMakeFiles/clang-installapi.dir/ClangInstallAPI.cpp.o
+[86/349] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/Interpreter.cpp.o
+[87/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/GCCVersionTest.cpp.o
+[88/349] Linking CXX static library lib/libclangInterpreter.a
+[89/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/PPMemoryAllocationsTest.cpp.o
+[90/349] Building CXX object tools/clang/tools/clang-refactor/CMakeFiles/clang-refactor.dir/ClangRefactor.cpp.o
+[91/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/ModuleCacheTest.cpp.o
+[92/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/PPDependencyDirectivesTest.cpp.o
+[93/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/LexerTest.cpp.o
+[94/349] Building CXX object tools/clang/tools/clang-extdef-mapping/CMakeFiles/clang-extdef-mapping.dir/ClangExtDefMapGen.cpp.o
+[95/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/MultilibBuilderTest.cpp.o
+[96/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/SanitizerArgsTest.cpp.o
+[97/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/MultilibTest.cpp.o
+[98/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Parse/ParseHLSLRootSignatureTest.cpp.o
+[99/349] Building CXX object tools/clang/tools/clang-repl/CMakeFiles/clang-repl.dir/ClangRepl.cpp.o
+[100/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/DXCModeTest.cpp.o
+[101/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/UnsafeBufferUsageTest.cpp.o
+[102/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/ToolChainTest.cpp.o
+[103/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/ArenaTest.cpp.o
+[104/349] Building CXX object tools/clang/tools/clang-scan-deps/CMakeFiles/clang-scan-deps.dir/ClangScanDeps.cpp.o
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/ModuleDepCollector.h:19,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/DependencyScanningWorker.h:17,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/DependencyScanningTool.h:13,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/tools/clang-scan-deps/ClangScanDeps.cpp:15:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:245:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  245 |   virtual bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:306:8: note:   by ‘virtual bool clang::ChainedASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’
+  306 |   bool visitInputFile(StringRef Filename, bool isSystem,
+      |        ^~~~~~~~~~~~~~
+[105/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/PPCallbacksTest.cpp.o
+[106/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/DataflowAnalysisContextTest.cpp.o
+[107/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/MacroExpansionContextTest.cpp.o
+[108/349] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/CloneDetectionTest.cpp.o

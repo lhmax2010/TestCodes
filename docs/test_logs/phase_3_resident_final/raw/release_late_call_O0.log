@@ -1,0 +1,7 @@
+docs/test_logs/phase_3_resident_final/cases/r_late_call.c:1:12: warning: C99 inline function 'a' emitted a renamed fallback external definition [-Wc99-inline-fallback]
+    1 | inline int a(int x) { return x + 1; }
+      |            ^
+docs/test_logs/phase_3_resident_final/cases/r_late_call.c:2:12: warning: C99 inline function 'b' emitted a renamed fallback external definition [-Wc99-inline-fallback]
+    2 | inline int b(int x) { return a(x) + 2; }
+      |            ^
+2 warnings generated.

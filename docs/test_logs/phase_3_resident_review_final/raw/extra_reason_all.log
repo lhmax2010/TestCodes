@@ -1,0 +1,4 @@
+docs/test_logs/phase_3_resident_review_final/cases/extra_reason_all.c:3:12: warning: not emitting C99 inline fallback for 'f' (excluded: weak,visibility,used,section,address-taken) [-Wc99-inline-fallback]
+    3 | inline int f(void) { return 7; }
+      |            ^
+1 warning generated.

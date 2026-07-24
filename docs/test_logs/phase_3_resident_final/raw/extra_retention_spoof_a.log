@@ -1,0 +1,4 @@
+docs/test_logs/phase_3_resident_final/cases/extra_retention_spoof_a.c:1:12: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken) [-Wc99-inline-fallback]
+    1 | inline int f(void) { return 1; }
+      |            ^
+1 warning generated.

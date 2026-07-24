@@ -1,0 +1,347 @@
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using clang: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find cir-opt in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+-- Testing: 5 tests, 5 workers --
+Testing: 
+FAIL: Clang :: Index/targeted-cursor.c (1 of 5)
+******************** TEST 'Clang :: Index/targeted-cursor.c' FAILED ********************
+Exit Code: 2
+
+Command Output (stderr):
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-cursor.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h # RUN: at line 8
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-cursor.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h
+env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -cursor-at=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c:5:10 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-cursor.c.tmp.h     -Xclang -error-on-deserialized-decl=NestedVar1      -Xclang -error-on-deserialized-decl=TopVar    | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -check-prefix=LOCAL-CURSOR1 # RUN: at line 9
++ env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -cursor-at=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c:5:10 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-cursor.c.tmp.h -Xclang -error-on-deserialized-decl=NestedVar1 -Xclang -error-on-deserialized-decl=TopVar
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -check-prefix=LOCAL-CURSOR1
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:11:12: error: 'TopVar' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+FileCheck error: '<stdin>' is empty.
+FileCheck command line:  /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -check-prefix=LOCAL-CURSOR1
+
+--
+
+********************
+Testing:  0
+FAIL: Clang :: Index/targeted-annotation.c (2 of 5)
+******************** TEST 'Clang :: Index/targeted-annotation.c' FAILED ********************
+Exit Code: 2
+
+Command Output (stderr):
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-annotation.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h # RUN: at line 8
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-annotation.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h
+env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -test-annotate-tokens=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:1:7:1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-annotation.c.tmp.h     -Xclang -error-on-deserialized-decl=NestedVar1      -Xclang -error-on-deserialized-decl=TopVar    | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -check-prefix=LOCAL # RUN: at line 9
++ env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -test-annotate-tokens=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:1:7:1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-annotation.c.tmp.h -Xclang -error-on-deserialized-decl=NestedVar1 -Xclang -error-on-deserialized-decl=TopVar
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -check-prefix=LOCAL
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:11:12: error: 'TopVar' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+Number FIX-ITs = 0
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:1: note: in file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:
+Number FIX-ITs = 0
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:5:10: note: in file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:5:
+Number FIX-ITs = 0
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:11:12: error: 'TopVar' was deserialized
+Number FIX-ITs = 0
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:1: note: in file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:
+Number FIX-ITs = 0
+FileCheck error: '<stdin>' is empty.
+FileCheck command line:  /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -check-prefix=LOCAL
+
+--
+
+********************
+Testing:  0..
+FAIL: Clang :: Index/targeted-file-refs.c (3 of 5)
+******************** TEST 'Clang :: Index/targeted-file-refs.c' FAILED ********************
+Exit Code: 2
+
+Command Output (stderr):
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-file-refs.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h -Xclang -detailed-preprocessing-record # RUN: at line 8
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-file-refs.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h -Xclang -detailed-preprocessing-record
+env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -file-refs-at=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c:5:17 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-file-refs.c.tmp.h     -Xclang -error-on-deserialized-decl=NestedVar1      -Xclang -error-on-deserialized-decl=TopVar    | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -check-prefix=LOCAL # RUN: at line 9
++ env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -file-refs-at=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c:5:17 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-file-refs.c.tmp.h -Xclang -error-on-deserialized-decl=NestedVar1 -Xclang -error-on-deserialized-decl=TopVar
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -check-prefix=LOCAL
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:11:12: error: 'TopVar' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+FileCheck error: '<stdin>' is empty.
+FileCheck command line:  /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -check-prefix=LOCAL
+
+--
+
+********************
+Testing:  0.. 10
+FAIL: Clang :: Modules/compare-record.c (4 of 5)
+******************** TEST 'Clang :: Modules/compare-record.c' FAILED ********************
+Exit Code: 1
+
+Command Output (stderr):
+--
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp # RUN: at line 1
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp
+split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Modules/compare-record.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp # RUN: at line 2
++ split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Modules/compare-record.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp
+echo "#define FIRST" >> /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/first.h # RUN: at line 5
++ echo '#define FIRST'
+cat /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/test.c        >> /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/first.h # RUN: at line 6
++ cat /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/test.c
+echo "#undef FIRST"  >> /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/first.h # RUN: at line 7
++ echo '#undef FIRST'
+echo "#define SECOND" >> /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/second.h # RUN: at line 10
++ echo '#define SECOND'
+cat /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/test.c         >> /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/second.h # RUN: at line 11
++ cat /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/test.c
+echo "#undef SECOND"  >> /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/second.h # RUN: at line 12
++ echo '#undef SECOND'
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -fsyntax-only -x objective-c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/first.h -fblocks -fobjc-arc # RUN: at line 15
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -fsyntax-only -x objective-c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/first.h -fblocks -fobjc-arc
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -fsyntax-only -x objective-c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/second.h -fblocks -fobjc-arc # RUN: at line 16
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -fsyntax-only -x objective-c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/second.h -fblocks -fobjc-arc
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -I/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include -verify /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/test.c -fblocks -fobjc-arc             -fmodules -fimplicit-module-maps -fmodules-cache-path=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/modules.cache # RUN: at line 19
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -I/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include -verify /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/test.c -fblocks -fobjc-arc -fmodules -fimplicit-module-maps -fmodules-cache-path=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/modules.cache
+error: 'expected-error' diagnostics seen but not expected: 
+  File /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/second-nested-struct.h Line 10: 'IndirectStruct::mismatchingField' from module 'Second' is not present in definition of 'struct IndirectStruct' in module 'First.Hidden'
+error: 'expected-note' diagnostics seen but not expected: 
+  File /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/first-nested-struct.h Line 10: declaration of 'mismatchingField' does not match
+2 errors generated.
+
+--
+
+********************
+Testing:  0.. 10.. 
+FAIL: Clang :: PCH/ignored-pch.c (5 of 5)
+******************** TEST 'Clang :: PCH/ignored-pch.c' FAILED ********************
+Exit Code: 1
+
+Command Output (stdout):
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+
+--
+Command Output (stderr):
+--
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 1
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 2
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 3
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 4
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 5
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 7
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 8
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -emit-ast -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 9
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -emit-ast -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 10
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 11
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 14
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 15
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 16
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 17
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 18
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 20
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -emit-ast /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 21
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -emit-ast /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 22
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll': No such file or directory
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 26
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -building-pch-with-obj -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 27
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -building-pch-with-obj -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -building-pch-with-obj -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 28
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -building-pch-with-obj -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 29
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 30
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 33
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fallow-pch-with-compiler-errors -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 34
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fallow-pch-with-compiler-errors -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -fallow-pch-with-compiler-errors -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 35
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -fallow-pch-with-compiler-errors -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 36
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 37
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 40
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fallow-pch-with-different-modules-cache-path -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 41
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fallow-pch-with-different-modules-cache-path -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -ignore-pch -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -Xclang -fallow-pch-with-different-modules-cache-path -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 42
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -ignore-pch -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -Xclang -fallow-pch-with-different-modules-cache-path -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 43
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 44
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 47
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -fpch-codegen -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 48
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -fpch-codegen -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -fpch-codegen -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 49
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -fpch-codegen -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 50
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 51
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 54
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -fpch-debuginfo -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 55
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -fpch-debuginfo -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -fpch-debuginfo -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 56
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -fpch-debuginfo -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 57
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 58
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 61
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -fpch-instantiate-templates -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 62
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -fpch-instantiate-templates -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -fpch-instantiate-templates -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 63
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -fpch-instantiate-templates -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 64
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 65
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 68
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fno-pch-timestamp -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 69
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fno-pch-timestamp -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -fno-pch-timestamp -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 70
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -fno-pch-timestamp -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 71
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 72
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 75
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fno-validate-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 76
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fno-validate-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -fno-validate-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 77
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -fno-validate-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 78
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 79
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 82
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -relocatable-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 83
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -relocatable-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -relocatable-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 84
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -relocatable-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 85
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 86
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 89
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -pch-through-hdrstop-create -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 90
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -pch-through-hdrstop-create -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -pch-through-hdrstop-use -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 91
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -pch-through-hdrstop-use -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 92
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 93
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 97
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 98
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -Xclang -ast-dump-all -c | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck --check-prefix=CHECK-AST-PCH /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c # RUN: at line 99
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -Xclang -ast-dump-all -c
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck --check-prefix=CHECK-AST-PCH /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c:102:19: error: CHECK-AST-PCH: expected string not found in input
+// CHECK-AST-PCH: <undeserialized declarations>
+                  ^
+<stdin>:1:1: note: scanning from here
+TranslationUnitDecl 0x5c37d96fb188 <<invalid sloc>> <invalid sloc>
+^
+<stdin>:1:53: note: possible intended match here
+TranslationUnitDecl 0x5c37d96fb188 <<invalid sloc>> <invalid sloc>
+                                                    ^
+
+Input file: <stdin>
+Check file: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c
+
+-dump-input=help explains the following input dump.
+
+Input was:
+<<<<<<
+             1: TranslationUnitDecl 0x5c37d96fb188 <<invalid sloc>> <invalid sloc> 
+check:102'0     X~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ error: no match found
+check:102'1                                                         ?               possible intended match
+             2: |-TypedefDecl 0x5c37d96fc0f0 <<invalid sloc>> <invalid sloc> implicit __int128_t '__int128' 
+check:102'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             3: | `-BuiltinType 0x5c37d96fb750 '__int128' 
+check:102'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             4: |-TypedefDecl 0x5c37d9724c30 <<invalid sloc>> <invalid sloc> implicit __uint128_t 'unsigned __int128' 
+check:102'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             5: | `-BuiltinType 0x5c37d96fb770 'unsigned __int128' 
+check:102'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             6: |-TypedefDecl 0x5c37d96fbca0 <<invalid sloc>> <invalid sloc> implicit __NSConstantString 'struct __NSConstantString_tag' 
+check:102'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             .
+             .
+             .
+>>>>>>
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90.. 
+********************
+Failed Tests (5):
+  Clang :: Index/targeted-annotation.c
+  Clang :: Index/targeted-cursor.c
+  Clang :: Index/targeted-file-refs.c
+  Clang :: Modules/compare-record.c
+  Clang :: PCH/ignored-pch.c
+
+
+Testing Time: 0.39s
+
+Total Discovered Tests: 5
+  Failed: 5 (100.00%)

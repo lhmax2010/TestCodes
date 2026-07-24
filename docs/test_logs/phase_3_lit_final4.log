@@ -1,0 +1,120 @@
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using clang: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find apinotes-test in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find c-index-test in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find cir-opt in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-diff in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-format in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-repl in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-offload-packager in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-scan-deps in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-installapi in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find opt in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find llvm-ifs in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find yaml2obj in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-linker-wrapper in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-nvlink-wrapper in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-sycl-linker in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find llvm-lto in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find llvm-lto2 in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find llvm-profdata in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find llvm-readtapi in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-check in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using ld.lld: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/ld.lld
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using lld-link: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/lld-link
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using ld64.lld: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/ld64.lld
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using wasm-ld: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/wasm-ld
+-- Testing: 6 tests, 6 workers --
+Testing: 
+FAIL: Clang :: CodeGen/c99-inline-fallback.c (1 of 6)
+******************** TEST 'Clang :: CodeGen/c99-inline-fallback.c' FAILED ********************
+Exit Code: 1
+
+Command Output (stderr):
+--
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp && split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp # RUN: at line 3
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp
++ split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -triple x86_64-unknown-linux-gnu -std=c11 -O0    -fc99-inline-fallback -emit-llvm -o - /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp/pure.c    | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c --check-prefix=PURE # RUN: at line 4
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -triple x86_64-unknown-linux-gnu -std=c11 -O0 -fc99-inline-fallback -emit-llvm -o - /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp/pure.c
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c --check-prefix=PURE
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp/pure.c:2:3: warning: non-constant static local variable in inline function may be different in different files [-Wstatic-local-in-inline]
+    2 |   static int local_state;
+      |   ^
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp/pure.c:1:1: note: use 'static' to give inline function 'pure' internal linkage
+    1 | inline int pure(void) {
+      | ^
+      | static 
+1 warning generated.
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -triple x86_64-unknown-linux-gnu -std=c11 -O0    -emit-llvm -o - /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp/pure.c | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c --check-prefix=BASE # RUN: at line 7
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -triple x86_64-unknown-linux-gnu -std=c11 -O0 -emit-llvm -o - /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp/pure.c
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c --check-prefix=BASE
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp/pure.c:2:3: warning: non-constant static local variable in inline function may be different in different files [-Wstatic-local-in-inline]
+    2 |   static int local_state;
+      |   ^
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp/pure.c:1:1: note: use 'static' to give inline function 'pure' internal linkage
+    1 | inline int pure(void) {
+      | ^
+      | static 
+1 warning generated.
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c:38:10: error: BASE: expected string not found in input
+// BASE: call i32 @pure()
+         ^
+<stdin>:13:20: note: scanning from here
+declare i32 @pure() #1
+                   ^
+<stdin>:21:25: note: possible intended match here
+!0 = !{i32 1, !"wchar_size", i32 4}
+                        ^
+
+Input file: <stdin>
+Check file: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c
+
+-dump-input=help explains the following input dump.
+
+Input was:
+<<<<<<
+            .
+            .
+            .
+            8: entry: 
+            9:  %call = call i32 @pure() 
+           10:  ret i32 %call 
+           11: } 
+           12:  
+           13: declare i32 @pure() #1 
+check:38'0                        X~~~ error: no match found
+           14:  
+check:38'0     ~
+           15: attributes #0 = { noinline nounwind optnone "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-features"="+cx8,+mmx,+sse,+sse2,+x87" } 
+check:38'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           16: attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-features"="+cx8,+mmx,+sse,+sse2,+x87" } 
+check:38'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           17:  
+check:38'0     ~
+           18: !llvm.module.flags = !{!0} 
+check:38'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           19: !llvm.ident = !{!1} 
+check:38'0     ~~~~~~~~~~~~~~~~~~~~
+           20:  
+check:38'0     ~
+           21: !0 = !{i32 1, !"wchar_size", i32 4} 
+check:38'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+check:38'1                             ?            possible intended match
+           22: !1 = !{!"clang version 21.1.1 (git://review.tizen.org/git/platform/upstream/llvm 157ff194b1acebec5a9ca7bb3af66c3c45d11847)"} 
+check:38'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>>>>>>
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90.. 
+********************
+Failed Tests (1):
+  Clang :: CodeGen/c99-inline-fallback.c
+
+
+Testing Time: 0.11s
+
+Total Discovered Tests: 6
+  Passed: 5 (83.33%)
+  Failed: 1 (16.67%)

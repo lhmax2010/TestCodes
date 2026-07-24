@@ -1,0 +1,10 @@
+docs/test_logs/phase_3_diagnostics_final/work/gnu-attr-late.c:2:23: warning: attribute declaration must precede definition [-Wignored-attributes]
+    2 | inline __attribute__((gnu_inline)) int f(void);
+      |                       ^
+docs/test_logs/phase_3_diagnostics_final/work/gnu-attr-late.c:1:12: note: previous definition is here
+    1 | inline int f(void) { static int state; return ++state; }
+      |            ^
+docs/test_logs/phase_3_diagnostics_final/work/gnu-attr-late.c:1:12: warning: C99 inline function 'f' accesses mutable static or internal state; fallback copies may observe different state [-Wc99-inline-static]
+    1 | inline int f(void) { static int state; return ++state; }
+      |            ^
+2 warnings generated.

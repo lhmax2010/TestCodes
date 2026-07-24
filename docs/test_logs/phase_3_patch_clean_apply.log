@@ -1,0 +1,97 @@
++ root=/home/toolchain/development/AI_Comparision/Codex_Workspace
+++ mktemp -d
++ tmp_root=/tmp/tmp.vWTUkoH5KS
++ gen_wt=/tmp/tmp.vWTUkoH5KS/generate
++ verify_wt=/tmp/tmp.vWTUkoH5KS/verify
++ trap cleanup EXIT INT TERM
++ files=(clang/include/clang/Basic/Diagnostic.h clang/include/clang/Basic/DiagnosticFrontendKinds.td clang/include/clang/Basic/DiagnosticGroups.td clang/include/clang/Basic/DiagnosticSemaKinds.td clang/include/clang/Basic/LangOptions.def clang/include/clang/Driver/Options.td clang/lib/Basic/Diagnostic.cpp clang/lib/CodeGen/CodeGenModule.cpp clang/lib/Driver/ToolChains/Clang.cpp clang/lib/Frontend/CompilerInvocation.cpp clang/lib/Frontend/FrontendAction.cpp clang/lib/Sema/Sema.cpp clang/test/CodeGen/c99-inline-fallback-release.c clang/test/CodeGen/c99-inline-fallback.c clang/test/Driver/c99-inline-fallback.c clang/test/PCH/c99-inline-fallback.c clang/test/Sema/c99-inline-fallback-location.c clang/test/Sema/c99-inline-fallback-static.c)
++ ionice -c 3 nice -n 15 git -C /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm worktree add --detach /tmp/tmp.vWTUkoH5KS/generate 157ff194b1acebec5a9ca7bb3af66c3c45d11847
+Preparing worktree (detached HEAD 157ff194b1ac)
+Updating files:   4% (7896/160103)Updating files:   5% (8006/160103)Updating files:   6% (9607/160103)Updating files:   7% (11208/160103)Updating files:   8% (12809/160103)Updating files:   9% (14410/160103)Updating files:  10% (16011/160103)Updating files:  11% (17612/160103)Updating files:  12% (19213/160103)Updating files:  13% (20814/160103)Updating files:  14% (22415/160103)Updating files:  15% (24016/160103)Updating files:  16% (25617/160103)Updating files:  17% (27218/160103)Updating files:  18% (28819/160103)Updating files:  18% (29487/160103)Updating files:  19% (30420/160103)Updating files:  20% (32021/160103)Updating files:  21% (33622/160103)Updating files:  22% (35223/160103)Updating files:  23% (36824/160103)Updating files:  24% (38425/160103)Updating files:  25% (40026/160103)Updating files:  26% (41627/160103)Updating files:  27% (43228/160103)Updating files:  28% (44829/160103)Updating files:  29% (46430/160103)Updating files:  30% (48031/160103)Updating files:  31% (49632/160103)Updating files:  31% (50733/160103)Updating files:  32% (51233/160103)Updating files:  33% (52834/160103)Updating files:  34% (54436/160103)Updating files:  35% (56037/160103)Updating files:  36% (57638/160103)Updating files:  37% (59239/160103)Updating files:  38% (60840/160103)Updating files:  39% (62441/160103)Updating files:  40% (64042/160103)Updating files:  41% (65643/160103)Updating files:  42% (67244/160103)Updating files:  42% (68119/160103)Updating files:  43% (68845/160103)Updating files:  44% (70446/160103)Updating files:  45% (72047/160103)Updating files:  46% (73648/160103)Updating files:  47% (75249/160103)Updating files:  48% (76850/160103)Updating files:  48% (78265/160103)Updating files:  49% (78451/160103)Updating files:  50% (80052/160103)Updating files:  51% (81653/160103)Updating files:  52% (83254/160103)Updating files:  53% (84855/160103)Updating files:  54% (86456/160103)Updating files:  55% (88057/160103)Updating files:  56% (89658/160103)Updating files:  56% (90959/160103)Updating files:  57% (91259/160103)Updating files:  58% (92860/160103)Updating files:  59% (94461/160103)Updating files:  60% (96062/160103)Updating files:  60% (96282/160103)Updating files:  61% (97663/160103)Updating files:  62% (99264/160103)Updating files:  63% (100865/160103)Updating files:  64% (102466/160103)Updating files:  65% (104067/160103)Updating files:  66% (105668/160103)Updating files:  67% (107270/160103)Updating files:  68% (108871/160103)Updating files:  69% (110472/160103)Updating files:  69% (111614/160103)Updating files:  70% (112073/160103)Updating files:  71% (113674/160103)Updating files:  72% (115275/160103)Updating files:  73% (116876/160103)Updating files:  74% (118477/160103)Updating files:  75% (120078/160103)Updating files:  76% (121679/160103)Updating files:  77% (123280/160103)Updating files:  78% (124881/160103)Updating files:  78% (125193/160103)Updating files:  79% (126482/160103)Updating files:  80% (128083/160103)Updating files:  81% (129684/160103)Updating files:  82% (131285/160103)Updating files:  83% (132886/160103)Updating files:  84% (134487/160103)Updating files:  85% (136088/160103)Updating files:  86% (137689/160103)Updating files:  87% (139290/160103)Updating files:  88% (140891/160103)Updating files:  89% (142492/160103)Updating files:  89% (143171/160103)Updating files:  90% (144093/160103)Updating files:  91% (145694/160103)Updating files:  92% (147295/160103)Updating files:  93% (148896/160103)Updating files:  94% (150497/160103)Updating files:  95% (152098/160103)Updating files:  96% (153699/160103)Updating files:  97% (155300/160103)Updating files:  97% (156867/160103)Updating files:  98% (156901/160103)Updating files:  99% (158502/160103)Updating files: 100% (160103/160103)Updating files: 100% (160103/160103), done.
+HEAD is now at 157ff194b1ac Merge MLGO AOT compilation support and optimization improvements
++ git -C /tmp/tmp.vWTUkoH5KS/generate apply /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/llvm_optimize_docs/patches/clang-c99-inline-fallback-r5-full.patch
++ git -C /tmp/tmp.vWTUkoH5KS/generate apply /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/llvm_optimize_docs/patches/clang-c99-inline-fallback-r5-to-r6.patch
++ git -C /tmp/tmp.vWTUkoH5KS/generate add -- clang
++ git -C /tmp/tmp.vWTUkoH5KS/generate -c user.name=Codex -c user.email=codex@example.invalid commit -m 'temporary R6 baseline'
+[detached HEAD 1a3b5fe8c194] temporary R6 baseline
+ 6 files changed, 238 insertions(+)
++ for path in "${files[@]}"
+++ dirname clang/include/clang/Basic/Diagnostic.h
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/include/clang/Basic
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Basic/Diagnostic.h /tmp/tmp.vWTUkoH5KS/generate/clang/include/clang/Basic/Diagnostic.h
++ for path in "${files[@]}"
+++ dirname clang/include/clang/Basic/DiagnosticFrontendKinds.td
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/include/clang/Basic
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Basic/DiagnosticFrontendKinds.td /tmp/tmp.vWTUkoH5KS/generate/clang/include/clang/Basic/DiagnosticFrontendKinds.td
++ for path in "${files[@]}"
+++ dirname clang/include/clang/Basic/DiagnosticGroups.td
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/include/clang/Basic
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Basic/DiagnosticGroups.td /tmp/tmp.vWTUkoH5KS/generate/clang/include/clang/Basic/DiagnosticGroups.td
++ for path in "${files[@]}"
+++ dirname clang/include/clang/Basic/DiagnosticSemaKinds.td
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/include/clang/Basic
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Basic/DiagnosticSemaKinds.td /tmp/tmp.vWTUkoH5KS/generate/clang/include/clang/Basic/DiagnosticSemaKinds.td
++ for path in "${files[@]}"
+++ dirname clang/include/clang/Basic/LangOptions.def
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/include/clang/Basic
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Basic/LangOptions.def /tmp/tmp.vWTUkoH5KS/generate/clang/include/clang/Basic/LangOptions.def
++ for path in "${files[@]}"
+++ dirname clang/include/clang/Driver/Options.td
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/include/clang/Driver
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Driver/Options.td /tmp/tmp.vWTUkoH5KS/generate/clang/include/clang/Driver/Options.td
++ for path in "${files[@]}"
+++ dirname clang/lib/Basic/Diagnostic.cpp
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/lib/Basic
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Basic/Diagnostic.cpp /tmp/tmp.vWTUkoH5KS/generate/clang/lib/Basic/Diagnostic.cpp
++ for path in "${files[@]}"
+++ dirname clang/lib/CodeGen/CodeGenModule.cpp
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/lib/CodeGen
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/CodeGen/CodeGenModule.cpp /tmp/tmp.vWTUkoH5KS/generate/clang/lib/CodeGen/CodeGenModule.cpp
++ for path in "${files[@]}"
+++ dirname clang/lib/Driver/ToolChains/Clang.cpp
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/lib/Driver/ToolChains
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Driver/ToolChains/Clang.cpp /tmp/tmp.vWTUkoH5KS/generate/clang/lib/Driver/ToolChains/Clang.cpp
++ for path in "${files[@]}"
+++ dirname clang/lib/Frontend/CompilerInvocation.cpp
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/lib/Frontend
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Frontend/CompilerInvocation.cpp /tmp/tmp.vWTUkoH5KS/generate/clang/lib/Frontend/CompilerInvocation.cpp
++ for path in "${files[@]}"
+++ dirname clang/lib/Frontend/FrontendAction.cpp
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/lib/Frontend
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Frontend/FrontendAction.cpp /tmp/tmp.vWTUkoH5KS/generate/clang/lib/Frontend/FrontendAction.cpp
++ for path in "${files[@]}"
+++ dirname clang/lib/Sema/Sema.cpp
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/lib/Sema
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Sema/Sema.cpp /tmp/tmp.vWTUkoH5KS/generate/clang/lib/Sema/Sema.cpp
++ for path in "${files[@]}"
+++ dirname clang/test/CodeGen/c99-inline-fallback-release.c
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/test/CodeGen
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-release.c /tmp/tmp.vWTUkoH5KS/generate/clang/test/CodeGen/c99-inline-fallback-release.c
++ for path in "${files[@]}"
+++ dirname clang/test/CodeGen/c99-inline-fallback.c
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/test/CodeGen
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c /tmp/tmp.vWTUkoH5KS/generate/clang/test/CodeGen/c99-inline-fallback.c
++ for path in "${files[@]}"
+++ dirname clang/test/Driver/c99-inline-fallback.c
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/test/Driver
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c /tmp/tmp.vWTUkoH5KS/generate/clang/test/Driver/c99-inline-fallback.c
++ for path in "${files[@]}"
+++ dirname clang/test/PCH/c99-inline-fallback.c
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/test/PCH
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/c99-inline-fallback.c /tmp/tmp.vWTUkoH5KS/generate/clang/test/PCH/c99-inline-fallback.c
++ for path in "${files[@]}"
+++ dirname clang/test/Sema/c99-inline-fallback-location.c
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/test/Sema
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-location.c /tmp/tmp.vWTUkoH5KS/generate/clang/test/Sema/c99-inline-fallback-location.c
++ for path in "${files[@]}"
+++ dirname clang/test/Sema/c99-inline-fallback-static.c
++ mkdir -p /tmp/tmp.vWTUkoH5KS/generate/clang/test/Sema
++ cp /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-static.c /tmp/tmp.vWTUkoH5KS/generate/clang/test/Sema/c99-inline-fallback-static.c
++ git -C /tmp/tmp.vWTUkoH5KS/generate add --intent-to-add -- clang/include/clang/Basic/Diagnostic.h clang/include/clang/Basic/DiagnosticFrontendKinds.td clang/include/clang/Basic/DiagnosticGroups.td clang/include/clang/Basic/DiagnosticSemaKinds.td clang/include/clang/Basic/LangOptions.def clang/include/clang/Driver/Options.td clang/lib/Basic/Diagnostic.cpp clang/lib/CodeGen/CodeGenModule.cpp clang/lib/Driver/ToolChains/Clang.cpp clang/lib/Frontend/CompilerInvocation.cpp clang/lib/Frontend/FrontendAction.cpp clang/lib/Sema/Sema.cpp clang/test/CodeGen/c99-inline-fallback-release.c clang/test/CodeGen/c99-inline-fallback.c clang/test/Driver/c99-inline-fallback.c clang/test/PCH/c99-inline-fallback.c clang/test/Sema/c99-inline-fallback-location.c clang/test/Sema/c99-inline-fallback-static.c
++ git -C /tmp/tmp.vWTUkoH5KS/generate diff --check -- clang/include/clang/Basic/Diagnostic.h clang/include/clang/Basic/DiagnosticFrontendKinds.td clang/include/clang/Basic/DiagnosticGroups.td clang/include/clang/Basic/DiagnosticSemaKinds.td clang/include/clang/Basic/LangOptions.def clang/include/clang/Driver/Options.td clang/lib/Basic/Diagnostic.cpp clang/lib/CodeGen/CodeGenModule.cpp clang/lib/Driver/ToolChains/Clang.cpp clang/lib/Frontend/CompilerInvocation.cpp clang/lib/Frontend/FrontendAction.cpp clang/lib/Sema/Sema.cpp clang/test/CodeGen/c99-inline-fallback-release.c clang/test/CodeGen/c99-inline-fallback.c clang/test/Driver/c99-inline-fallback.c clang/test/PCH/c99-inline-fallback.c clang/test/Sema/c99-inline-fallback-location.c clang/test/Sema/c99-inline-fallback-static.c
+clang/test/CodeGen/c99-inline-fallback-release.c:94: new blank line at EOF.
+++ cleanup
+++ git -C /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm worktree remove --force /tmp/tmp.vWTUkoH5KS/generate
+++ git -C /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm worktree remove --force /tmp/tmp.vWTUkoH5KS/verify
+++ true
+++ rmdir /tmp/tmp.vWTUkoH5KS

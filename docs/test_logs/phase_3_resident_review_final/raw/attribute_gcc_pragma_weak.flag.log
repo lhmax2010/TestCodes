@@ -1,0 +1,3 @@
+docs/test_logs/phase_3_resident_review_final/cases/attr_pragma_weak.c:2:12: warning: not emitting C99 inline fallback for 'f' (excluded: weak) [-Wc99-inline-fallback]
+    2 | inline int f(void) { return 7; }
+      |            ^

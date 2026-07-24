@@ -1,0 +1,81 @@
+ORIGINAL_MAX_USER_WATCHES=65536
+sudo: a password is required
+TEMP_MAX_USER_WATCHES=65536
+Note: Google Test filter = DirectoryWatcherTest.*
+[==========] Running 8 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 8 tests from DirectoryWatcherTest
+[ RUN      ] DirectoryWatcherTest.InitialScanSync
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:298: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+[  FAILED  ] DirectoryWatcherTest.InitialScanSync (0 ms)
+[ RUN      ] DirectoryWatcherTest.InitialScanAsync
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:331: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+[  FAILED  ] DirectoryWatcherTest.InitialScanAsync (0 ms)
+[ RUN      ] DirectoryWatcherTest.AddFiles
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:353: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+[  FAILED  ] DirectoryWatcherTest.AddFiles (0 ms)
+[ RUN      ] DirectoryWatcherTest.ModifyFile
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:380: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+[  FAILED  ] DirectoryWatcherTest.ModifyFile (0 ms)
+[ RUN      ] DirectoryWatcherTest.DeleteFile
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:412: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+[  FAILED  ] DirectoryWatcherTest.DeleteFile (0 ms)
+[ RUN      ] DirectoryWatcherTest.DeleteWatchedDir
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:435: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+[  FAILED  ] DirectoryWatcherTest.DeleteWatchedDir (0 ms)
+[ RUN      ] DirectoryWatcherTest.InvalidatedWatcher
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:457: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+[  FAILED  ] DirectoryWatcherTest.InvalidatedWatcher (0 ms)
+[ RUN      ] DirectoryWatcherTest.InvalidatedWatcherAsync
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:495: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+[  FAILED  ] DirectoryWatcherTest.InvalidatedWatcherAsync (0 ms)
+[----------] 8 tests from DirectoryWatcherTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 8 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 8 tests, listed below:
+[  FAILED  ] DirectoryWatcherTest.InitialScanSync
+[  FAILED  ] DirectoryWatcherTest.InitialScanAsync
+[  FAILED  ] DirectoryWatcherTest.AddFiles
+[  FAILED  ] DirectoryWatcherTest.ModifyFile
+[  FAILED  ] DirectoryWatcherTest.DeleteFile
+[  FAILED  ] DirectoryWatcherTest.DeleteWatchedDir
+[  FAILED  ] DirectoryWatcherTest.InvalidatedWatcher
+[  FAILED  ] DirectoryWatcherTest.InvalidatedWatcherAsync
+
+ 8 FAILED TESTS
+DIRECTORY_WATCHER_TEST_EXIT=1
+RESTORED_MAX_USER_WATCHES=65536

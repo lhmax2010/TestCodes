@@ -1,0 +1,306 @@
+llvm/clang/lib/Basic/Diagnostic.cpp:124:57: error: code should be clang-formatted [-Wclang-format-violations]
+bool DiagnosticsEngine::hasAnyNonIgnoredDiagnosticState(
+                                                        ^
+llvm/clang/lib/Sema/Sema.cpp:14:1: error: code should be clang-formatted [-Wclang-format-violations]
+#include "UsedDeclVisitor.h"
+^
+llvm/clang/lib/Sema/Sema.cpp:249:15: error: code should be clang-formatted [-Wclang-format-violations]
+      default: break;
+              ^
+llvm/clang/lib/Sema/Sema.cpp:386:39: error: code should be clang-formatted [-Wclang-format-violations]
+  if (ExternalSemaSource *ExternalSema
+                                      ^
+llvm/clang/lib/Sema/Sema.cpp:387:8: error: code should be clang-formatted [-Wclang-format-violations]
+      = dyn_cast_or_null<ExternalSemaSource>(Context.getExternalSource()))
+       ^
+llvm/clang/lib/Sema/Sema.cpp:410:4: error: code should be clang-formatted [-Wclang-format-violations]
+  }
+   ^
+llvm/clang/lib/Sema/Sema.cpp:476:79: error: code should be clang-formatted [-Wclang-format-violations]
+      addImplicitTypedef("atomic_flag", Context.getAtomicType(Context.IntTy));
+                                                                              ^
+llvm/clang/lib/Sema/Sema.cpp:525:58: error: code should be clang-formatted [-Wclang-format-violations]
+        addImplicitTypedef("atomic_ulong", AtomicULongT);
+                                                         ^
+llvm/clang/lib/Sema/Sema.cpp:553:44: error: code should be clang-formatted [-Wclang-format-violations]
+#define PPC_VECTOR_MMA_TYPE(Name, Id, Size) \
+                                           ^
+llvm/clang/lib/Sema/Sema.cpp:556:44: error: code should be clang-formatted [-Wclang-format-violations]
+#define PPC_VECTOR_VSX_TYPE(Name, Id, Size) \
+                                           ^
+llvm/clang/lib/Sema/Sema.cpp:597:18: error: code should be clang-formatted [-Wclang-format-violations]
+  if (VisContext) FreeVisContext();
+                 ^
+llvm/clang/lib/Sema/Sema.cpp:608:39: error: code should be clang-formatted [-Wclang-format-violations]
+  if (ExternalSemaSource *ExternalSema
+                                      ^
+llvm/clang/lib/Sema/Sema.cpp:609:10: error: code should be clang-formatted [-Wclang-format-violations]
+        = dyn_cast_or_null<ExternalSemaSource>(Context.getExternalSource()))
+         ^
+llvm/clang/lib/Sema/Sema.cpp:635:42: error: code should be clang-formatted [-Wclang-format-violations]
+bool Sema::makeUnavailableInSystemHeader(SourceLocation loc,
+                                         ^
+llvm/clang/lib/Sema/Sema.cpp:635:61: error: code should be clang-formatted [-Wclang-format-violations]
+bool Sema::makeUnavailableInSystemHeader(SourceLocation loc,
+                                                            ^
+llvm/clang/lib/Sema/Sema.cpp:639:11: error: code should be clang-formatted [-Wclang-format-violations]
+  if (!fn) return false;
+          ^
+llvm/clang/lib/Sema/Sema.cpp:650:38: error: code should be clang-formatted [-Wclang-format-violations]
+  if (fn->hasAttr<UnavailableAttr>()) return true;
+                                     ^
+llvm/clang/lib/Sema/Sema.cpp:758:57: error: code should be clang-formatted [-Wclang-format-violations]
+ExprResult Sema::ImpCastExprToType(Expr *E, QualType Ty,
+                                                        ^
+llvm/clang/lib/Sema/Sema.cpp:759:50: error: code should be clang-formatted [-Wclang-format-violations]
+                                   CastKind Kind, ExprValueKind VK,
+                                                 ^
+llvm/clang/lib/Sema/Sema.cpp:853:23: error: code should be clang-formatted [-Wclang-format-violations]
+  case Type::STK_Bool: return CK_NoOp;
+                      ^
+llvm/clang/lib/Sema/Sema.cpp:854:27: error: code should be clang-formatted [-Wclang-format-violations]
+  case Type::STK_CPointer: return CK_PointerToBoolean;
+                          ^
+llvm/clang/lib/Sema/Sema.cpp:855:31: error: code should be clang-formatted [-Wclang-format-violations]
+  case Type::STK_BlockPointer: return CK_PointerToBoolean;
+                              ^
+llvm/clang/lib/Sema/Sema.cpp:856:36: error: code should be clang-formatted [-Wclang-format-violations]
+  case Type::STK_ObjCObjectPointer: return CK_PointerToBoolean;
+                                   ^
+llvm/clang/lib/Sema/Sema.cpp:857:32: error: code should be clang-formatted [-Wclang-format-violations]
+  case Type::STK_MemberPointer: return CK_MemberPointerToBoolean;
+                               ^
+llvm/clang/lib/Sema/Sema.cpp:858:27: error: code should be clang-formatted [-Wclang-format-violations]
+  case Type::STK_Integral: return CK_IntegralToBoolean;
+                          ^
+llvm/clang/lib/Sema/Sema.cpp:859:27: error: code should be clang-formatted [-Wclang-format-violations]
+  case Type::STK_Floating: return CK_FloatingToBoolean;
+                          ^
+llvm/clang/lib/Sema/Sema.cpp:860:34: error: code should be clang-formatted [-Wclang-format-violations]
+  case Type::STK_IntegralComplex: return CK_IntegralComplexToBoolean;
+                                 ^
+llvm/clang/lib/Sema/Sema.cpp:861:34: error: code should be clang-formatted [-Wclang-format-violations]
+  case Type::STK_FloatingComplex: return CK_FloatingComplexToBoolean;
+                                 ^
+llvm/clang/lib/Sema/Sema.cpp:862:29: error: code should be clang-formatted [-Wclang-format-violations]
+  case Type::STK_FixedPoint: return CK_FixedPointToBoolean;
+                            ^
+llvm/clang/lib/Sema/Sema.cpp:949:59: error: code should be clang-formatted [-Wclang-format-violations]
+    SmallVectorImpl<std::pair<NamedDecl *, SourceLocation> > &Undefined) {
+                                                          ^
+llvm/clang/lib/Sema/Sema.cpp:954:29: error: code should be clang-formatted [-Wclang-format-violations]
+    if (ND->isInvalidDecl()) continue;
+                            ^
+llvm/clang/lib/Sema/Sema.cpp:957:36: error: code should be clang-formatted [-Wclang-format-violations]
+    if (ND->hasAttr<WeakRefAttr>()) continue;
+                                   ^
+llvm/clang/lib/Sema/Sema.cpp:972:39: error: code should be clang-formatted [-Wclang-format-violations]
+      if (FD->isExternallyVisible() &&
+                                      ^
+llvm/clang/lib/Sema/Sema.cpp:983:39: error: code should be clang-formatted [-Wclang-format-violations]
+      if (VD->isExternallyVisible() &&
+                                      ^
+llvm/clang/lib/Sema/Sema.cpp:1002:34: error: code should be clang-formatted [-Wclang-format-violations]
+  if (S.UndefinedButUsed.empty()) return;
+                                 ^
+llvm/clang/lib/Sema/Sema.cpp:1008:25: error: code should be clang-formatted [-Wclang-format-violations]
+  if (Undefined.empty()) return;
+                        ^
+llvm/clang/lib/Sema/Sema.cpp:1026:73: error: code should be clang-formatted [-Wclang-format-violations]
+                                    : diag::err_undefined_internal_type)
+                                                                        ^
+llvm/clang/lib/Sema/Sema.cpp:1071:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^
+llvm/clang/lib/Sema/Sema.cpp:1074:43: error: code should be clang-formatted [-Wclang-format-violations]
+typedef llvm::DenseMap<const CXXRecordDecl*, bool> RecordCompleteMap;
+                                          ^
+llvm/clang/lib/Sema/Sema.cpp:1089:57: error: code should be clang-formatted [-Wclang-format-violations]
+  for (DeclContext::decl_iterator I = RD->decls_begin(),
+                                                        ^
+llvm/clang/lib/Sema/Sema.cpp:1100:67: error: code should be clang-formatted [-Wclang-format-violations]
+      Complete = !F->getTemplatedDecl()->isLateTemplateParsed() &&
+                                                                  ^
+llvm/clang/lib/Sema/Sema.cpp:1106:19: error: code should be clang-formatted [-Wclang-format-violations]
+        Complete = MethodsAndNestedClassesComplete(R->getDefinition(),
+                  ^
+llvm/clang/lib/Sema/Sema.cpp:1106:71: error: code should be clang-formatted [-Wclang-format-violations]
+        Complete = MethodsAndNestedClassesComplete(R->getDefinition(),
+                                                                      ^
+llvm/clang/lib/Sema/Sema.cpp:1142:35: error: code should be clang-formatted [-Wclang-format-violations]
+      if (const FunctionDecl *FD =
+                                  ^
+llvm/clang/lib/Sema/Sema.cpp:1189:56: error: code should be clang-formatted [-Wclang-format-violations]
+  if (!FD->hasBody(Def) || !Def || !Def->isInlined() ||
+                                                       ^
+llvm/clang/lib/Sema/Sema.cpp:1190:30: error: code should be clang-formatted [-Wclang-format-violations]
+      Def->isInvalidDecl() || !Def->isExternallyVisible() ||
+                             ^
+llvm/clang/lib/Sema/Sema.cpp:1190:61: error: code should be clang-formatted [-Wclang-format-violations]
+      Def->isInvalidDecl() || !Def->isExternallyVisible() ||
+                                                            ^
+llvm/clang/lib/Sema/Sema.cpp:1260:27: error: code should be clang-formatted [-Wclang-format-violations]
+    bool DiagnoseMutable =
+                          ^
+llvm/clang/lib/Sema/Sema.cpp:1261:39: error: code should be clang-formatted [-Wclang-format-violations]
+        !S.getDiagnostics().isIgnored(diag::warn_c99_inline_static_mutable,
+                                      ^
+llvm/clang/lib/Sema/Sema.cpp:1261:76: error: code should be clang-formatted [-Wclang-format-violations]
+        !S.getDiagnostics().isIgnored(diag::warn_c99_inline_static_mutable,
+                                                                           ^
+llvm/clang/lib/Sema/Sema.cpp:1263:29: error: code should be clang-formatted [-Wclang-format-violations]
+    bool DiagnoseImmutable =
+                            ^
+llvm/clang/lib/Sema/Sema.cpp:1264:39: error: code should be clang-formatted [-Wclang-format-violations]
+        !S.getDiagnostics().isIgnored(diag::warn_c99_inline_static_immutable,
+                                      ^
+llvm/clang/lib/Sema/Sema.cpp:1264:78: error: code should be clang-formatted [-Wclang-format-violations]
+        !S.getDiagnostics().isIgnored(diag::warn_c99_inline_static_immutable,
+                                                                             ^
+llvm/clang/lib/Sema/Sema.cpp:1279:25: error: code should be clang-formatted [-Wclang-format-violations]
+      S.getDiagnostics()
+                        ^
+llvm/clang/lib/Sema/Sema.cpp:1280:63: error: code should be clang-formatted [-Wclang-format-violations]
+          .Report(Loc, diag::warn_c99_inline_static_immutable)
+                                                              ^
+llvm/clang/lib/Sema/Sema.cpp:1331:64: error: code should be clang-formatted [-Wclang-format-violations]
+    PendingInstantiations.insert(PendingInstantiations.begin(),
+                                                               ^
+llvm/clang/lib/Sema/Sema.cpp:1332:50: error: code should be clang-formatted [-Wclang-format-violations]
+                                 Pending.begin(), Pending.end());
+                                                 ^
+llvm/clang/lib/Sema/Sema.cpp:1348:56: error: code should be clang-formatted [-Wclang-format-violations]
+  assert(DelayedDiagnostics.getCurrentPool() == nullptr
+                                                       ^
+llvm/clang/lib/Sema/Sema.cpp:1349:12: error: code should be clang-formatted [-Wclang-format-violations]
+         && "reached end of translation unit with a pool attached?");
+           ^
+llvm/clang/lib/Sema/Sema.cpp:1566:42: error: code should be clang-formatted [-Wclang-format-violations]
+    if (const IncompleteArrayType *ArrayT
+                                         ^
+llvm/clang/lib/Sema/Sema.cpp:1567:10: error: code should be clang-formatted [-Wclang-format-violations]
+        = Context.getAsIncompleteArrayType(VD->getType())) {
+         ^
+llvm/clang/lib/Sema/Sema.cpp:1645:41: error: code should be clang-formatted [-Wclang-format-violations]
+                !SourceMgr.isInMainFile(
+                                        ^
+llvm/clang/lib/Sema/Sema.cpp:1706:64: error: code should be clang-formatted [-Wclang-format-violations]
+        Diag(D->getLocation(), diag::warn_unused_private_field)
+                                                               ^
+llvm/clang/lib/Sema/Sema.cpp:1736:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^
+llvm/clang/lib/Sema/Sema.cpp:1754:11: error: code should be clang-formatted [-Wclang-format-violations]
+    } else break;
+          ^
+llvm/clang/lib/Sema/Sema.cpp:1811:38: error: code should be clang-formatted [-Wclang-format-violations]
+        (*Info)->addSFINAEDiagnostic(DiagInfo.getLocation(),
+                                     ^
+llvm/clang/lib/Sema/Sema.cpp:1811:61: error: code should be clang-formatted [-Wclang-format-violations]
+        (*Info)->addSFINAEDiagnostic(DiagInfo.getLocation(),
+                                                            ^
+llvm/clang/lib/Sema/Sema.cpp:1834:38: error: code should be clang-formatted [-Wclang-format-violations]
+        (*Info)->addSFINAEDiagnostic(DiagInfo.getLocation(),
+                                     ^
+llvm/clang/lib/Sema/Sema.cpp:1834:61: error: code should be clang-formatted [-Wclang-format-violations]
+        (*Info)->addSFINAEDiagnostic(DiagInfo.getLocation(),
+                                                            ^
+llvm/clang/lib/Sema/Sema.cpp:2036:34: error: code should be clang-formatted [-Wclang-format-violations]
+    assert(VD->isFileVarDecl() &&
+                                 ^
+llvm/clang/lib/Sema/Sema.cpp:2413:24: error: code should be clang-formatted [-Wclang-format-violations]
+  if (!loc.isMacroID()) return false;
+                       ^
+llvm/clang/lib/Sema/Sema.cpp:2460:28: error: code should be clang-formatted [-Wclang-format-violations]
+  FunctionScopes.push_back(new BlockScopeInfo(getDiagnostics(),
+                           ^
+llvm/clang/lib/Sema/Sema.cpp:2460:64: error: code should be clang-formatted [-Wclang-format-violations]
+  FunctionScopes.push_back(new BlockScopeInfo(getDiagnostics(),
+                                                               ^
+llvm/clang/lib/Sema/Sema.cpp:2582:40: error: code should be clang-formatted [-Wclang-format-violations]
+void Sema::PoppedFunctionScopeDeleter::
+                                       ^
+llvm/clang/lib/Sema/Sema.cpp:2583:12: error: code should be clang-formatted [-Wclang-format-violations]
+operator()(sema::FunctionScopeInfo *Scope) const {
+           ^
+llvm/clang/lib/Sema/Sema.cpp:2634:35: error: code should be clang-formatted [-Wclang-format-violations]
+  if (CurBSI && CurBSI->TheDecl &&
+                                  ^
+llvm/clang/lib/Sema/Sema.cpp:2700:29: error: code should be clang-formatted [-Wclang-format-violations]
+  if (LambdaScopeInfo *LSI =  getCurLambda()) {
+                            ^
+llvm/clang/lib/Sema/Sema.cpp:2701:42: error: code should be clang-formatted [-Wclang-format-violations]
+    return (LSI->TemplateParams.size() ||
+                                         ^
+llvm/clang/lib/Sema/Sema.cpp:2702:50: error: code should be clang-formatted [-Wclang-format-violations]
+                    LSI->GLTemplateParameterList) ? LSI : nullptr;
+                                                 ^
+llvm/clang/lib/Sema/Sema.cpp:2702:56: error: code should be clang-formatted [-Wclang-format-violations]
+                    LSI->GLTemplateParameterList) ? LSI : nullptr;
+                                                       ^
+llvm/clang/lib/Sema/Sema.cpp:2705:2: error: code should be clang-formatted [-Wclang-format-violations]
+}
+ ^
+llvm/clang/lib/Sema/Sema.cpp:2733:79: error: code should be clang-formatted [-Wclang-format-violations]
+    Diag(Comment.getBegin(), diag::warn_not_a_doxygen_trailing_member_comment) <<
+                                                                              ^
+llvm/clang/lib/Sema/Sema.cpp:2733:82: error: code should be clang-formatted [-Wclang-format-violations]
+    Diag(Comment.getBegin(), diag::warn_not_a_doxygen_trailing_member_comment) <<
+                                                                                 ^
+llvm/clang/lib/Sema/Sema.cpp:2743:56: error: code should be clang-formatted [-Wclang-format-violations]
+void ExternalSemaSource::ReadMethodPool(Selector Sel) { }
+                                                       ^
+llvm/clang/lib/Sema/Sema.cpp:2744:65: error: code should be clang-formatted [-Wclang-format-violations]
+void ExternalSemaSource::updateOutOfDateSelector(Selector Sel) { }
+                                                                ^
+llvm/clang/lib/Sema/Sema.cpp:2746:46: error: code should be clang-formatted [-Wclang-format-violations]
+void ExternalSemaSource::ReadKnownNamespaces(
+                                             ^
+llvm/clang/lib/Sema/Sema.cpp:2747:75: error: code should be clang-formatted [-Wclang-format-violations]
+                           SmallVectorImpl<NamespaceDecl *> &Namespaces) {
+                                                                          ^
+llvm/clang/lib/Sema/Sema.cpp:2753:59: error: code should be clang-formatted [-Wclang-format-violations]
+void ExternalSemaSource::ReadMismatchingDeleteExpressions(llvm::MapVector<
+                                                          ^
+llvm/clang/lib/Sema/Sema.cpp:2753:75: error: code should be clang-formatted [-Wclang-format-violations]
+void ExternalSemaSource::ReadMismatchingDeleteExpressions(llvm::MapVector<
+                                                                          ^
+llvm/clang/lib/Sema/Sema.cpp:2754:17: error: code should be clang-formatted [-Wclang-format-violations]
+    FieldDecl *, llvm::SmallVector<std::pair<SourceLocation, bool>, 4>> &) {}
+                ^
+llvm/clang/lib/Sema/Sema.cpp:2780:69: error: code should be clang-formatted [-Wclang-format-violations]
+    for (OverloadExpr::decls_iterator it = Overloads->decls_begin(),
+                                                                    ^
+llvm/clang/lib/Sema/Sema.cpp:2781:44: error: code should be clang-formatted [-Wclang-format-violations]
+         DeclsEnd = Overloads->decls_end(); it != DeclsEnd; ++it) {
+                                           ^
+llvm/clang/lib/Sema/Sema.cpp:2788:43: error: code should be clang-formatted [-Wclang-format-violations]
+      if (const FunctionDecl *OverloadDecl
+                                          ^
+llvm/clang/lib/Sema/Sema.cpp:2789:14: error: code should be clang-formatted [-Wclang-format-violations]
+            = dyn_cast<FunctionDecl>((*it)->getUnderlyingDecl())) {
+             ^
+llvm/clang/lib/Sema/Sema.cpp:2866:59: error: code should be clang-formatted [-Wclang-format-violations]
+  for (UnresolvedSetImpl::iterator It = Overloads.begin(),
+                                                          ^
+llvm/clang/lib/Sema/Sema.cpp:2867:35: error: code should be clang-formatted [-Wclang-format-violations]
+       DeclsEnd = Overloads.end(); It != DeclsEnd; ++It) {
+                                  ^
+llvm/clang/lib/Sema/Sema.cpp:2890:61: error: code should be clang-formatted [-Wclang-format-violations]
+    S.Diag(FinalNoteLoc, diag::note_ovl_too_many_candidates)
+                                                            ^
+llvm/clang/lib/Sema/Sema.cpp:2901:60: error: code should be clang-formatted [-Wclang-format-violations]
+  for (OverloadExpr::decls_iterator It = Overloads.begin(),
+                                                           ^
+llvm/clang/lib/Sema/Sema.cpp:2902:37: error: code should be clang-formatted [-Wclang-format-violations]
+         DeclsEnd = Overloads.end(); It != DeclsEnd; ++It) {
+                                    ^
+llvm/clang/lib/Sema/Sema.cpp:2917:37: error: code should be clang-formatted [-Wclang-format-violations]
+  return (!isa<CStyleCastExpr>(E) &&
+                                    ^
+llvm/clang/lib/Sema/Sema.cpp:2919:37: error: code should be clang-formatted [-Wclang-format-violations]
+          !isa<BinaryOperator>(E) &&
+                                    ^
+llvm/clang/lib/Sema/Sema.cpp:2973:22: error: code should be clang-formatted [-Wclang-format-violations]
+  if (!ForceComplain) return false;
+                     ^

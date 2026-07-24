@@ -1,0 +1,78 @@
+/tmp/tmp.Mt8txz8twk/address.c:2:3: warning: non-constant static local variable in inline function may be different in different files [-Wstatic-local-in-inline]
+    2 |   static int state;
+      |   ^
+/tmp/tmp.Mt8txz8twk/address.c:1:1: note: use 'static' to give inline function 'address_exit' internal linkage
+    1 | inline int address_exit(void) {
+      | ^
+      | static 
+1 warning generated.
+command line:1:22: error: IMPLICIT-CHECK-NOT: excluded string found in input
+-implicit-check-not='c99if'
+                     ^
+<stdin>:33:17: note: found here
+; injected-tail c99if
+                ^~~~~
+llvm/clang/test/CodeGen/c99-inline-fallback.c:51:17: error: ADDRESS-NOT: excluded string found in input
+// ADDRESS-NOT: c99if
+                ^
+<stdin>:33:17: note: found here
+; injected-tail c99if
+                ^~~~~
+
+Input file: <stdin>
+Check file: llvm/clang/test/CodeGen/c99-inline-fallback.c
+
+-dump-input=help explains the following input dump.
+
+Input was:
+<<<<<<
+          .
+          .
+          .
+         28: !llvm.ident = !{!1} 
+         29:  
+         30: !0 = !{i32 1, !"wchar_size", i32 4} 
+         31: !1 = !{!"clang version 21.1.1 (git://review.tizen.org/git/platform/upstream/llvm 157ff194b1acebec5a9ca7bb3af66c3c45d11847)"} 
+         32:  
+         33: ; injected-tail c99if 
+not:imp1                     !~~~~  error: no match expected
+not:51                       !~~~~  error: no match expected
+>>>>>>
+/tmp/tmp.Mt8txz8twk/pure.c:2:3: warning: non-constant static local variable in inline function may be different in different files [-Wstatic-local-in-inline]
+    2 |   static int local_state;
+      |   ^
+/tmp/tmp.Mt8txz8twk/pure.c:1:1: note: use 'static' to give inline function 'pure' internal linkage
+    1 | inline int pure(void) {
+      | ^
+      | static 
+1 warning generated.
+command line:1:22: error: IMPLICIT-CHECK-NOT: excluded string found in input
+-implicit-check-not='@pure('
+                     ^
+<stdin>:34:13: note: found here
+declare i32 @pure()
+            ^~~~~~
+
+Input file: <stdin>
+Check file: llvm/clang/test/CodeGen/c99-inline-fallback.c
+
+-dump-input=help explains the following input dump.
+
+Input was:
+<<<<<<
+          .
+          .
+          .
+         29: !llvm.ident = !{!1} 
+         30:  
+         31: !0 = !{i32 1, !"wchar_size", i32 4} 
+         32: !1 = !{!"clang version 21.1.1 (git://review.tizen.org/git/platform/upstream/llvm 157ff194b1acebec5a9ca7bb3af66c3c45d11847)"} 
+         33:  
+         34: declare i32 @pure() 
+not:imp1                 !~~~~~   error: no match expected
+>>>>>>
+ADDRESS_GOOD_EXIT=0
+ADDRESS_MUTATION_EXIT=1
+PURE_GOOD_EXIT=0
+PURE_MUTATION_EXIT=1
+MUTATION_GATE=PASS

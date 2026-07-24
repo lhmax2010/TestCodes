@@ -1,0 +1,51 @@
+MUTATION_TEST=ADDRESS_OBJECTS_FIRST_OBJECT_WINDOW
+command line:1:22: error: IMPLICIT-CHECK-NOT: excluded string found in input
+-implicit-check-not='f.c99if'
+                     ^
+<stdin>:2:20: note: found here
+0000000000000000 W f.c99if
+                   ^~~~~~~
+llvm/clang/test/CodeGen/c99-inline-fallback-integration.c:119:25: error: ADDRESS-OBJECTS-NOT: excluded string found in input
+// ADDRESS-OBJECTS-NOT: f.c99if
+                        ^
+<stdin>:2:20: note: found here
+0000000000000000 W f.c99if
+                   ^~~~~~~
+
+Input file: <stdin>
+Check file: llvm/clang/test/CodeGen/c99-inline-fallback-integration.c
+
+-dump-input=help explains the following input dump.
+
+Input was:
+<<<<<<
+          1:  U f 
+          2: 0000000000000000 W f.c99if 
+not:imp1                        !~~~~~~  error: no match expected
+not:119                         !~~~~~~  error: no match expected
+          3:  U f 
+>>>>>>
+MUTATION_TEST=REASON_AFTER_DIAGNOSTIC_WINDOW
+command line:1:22: error: IMPLICIT-CHECK-NOT: excluded string found in input
+-implicit-check-not='c99if'
+                     ^
+<stdin>:2:14: note: found here
+00000000 W f.c99if
+             ^~~~~
+
+Input file: <stdin>
+Check file: llvm/clang/test/CodeGen/c99-inline-fallback-integration.c
+
+-dump-input=help explains the following input dump.
+
+Input was:
+<<<<<<
+          1: case.c:1:1: warning: C99 inline fallback for 'f' excluded: weak,visibility,used,section,address-taken 
+          2: 00000000 W f.c99if 
+not:imp1                  !~~~~  error: no match expected
+>>>>>>
+ADDRESS_GOOD_EXIT=0
+ADDRESS_MUTATION_EXIT=1
+REASON_GOOD_EXIT=0
+REASON_MUTATION_EXIT=1
+MUTATION_GATE=PASS

@@ -1,0 +1,68 @@
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using clang: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find cir-opt in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+-- Testing: 1 tests, 1 workers --
+Testing: 
+FAIL: Clang :: CodeGen/c99-inline-fallback-integration.c (1 of 1)
+******************** TEST 'Clang :: CodeGen/c99-inline-fallback-integration.c' FAILED ********************
+Exit Code: 1
+
+Command Output (stderr):
+--
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback-integration.c.tmp && split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback-integration.c.tmp # RUN: at line 5
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback-integration.c.tmp
++ split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback-integration.c.tmp
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -triple x86_64-unknown-linux-gnu -std=gnu11 -O0    -fc99-inline-fallback -emit-llvm -o - /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback-integration.c.tmp/vla-sizeof.c    | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c --check-prefix=VLA-RUNTIME        --implicit-check-not=f.c99if # RUN: at line 9
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -triple x86_64-unknown-linux-gnu -std=gnu11 -O0 -fc99-inline-fallback -emit-llvm -o - /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback-integration.c.tmp/vla-sizeof.c
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c --check-prefix=VLA-RUNTIME --implicit-check-not=f.c99if
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c:89:17: error: VLA-RUNTIME: expected string not found in input
+// VLA-RUNTIME: call i32 @consume(ptr noundef @f)
+                ^
+<stdin>:24:36: note: scanning from here
+define available_externally i32 @f(i32 noundef %x) #0 {
+                                   ^
+
+Input file: <stdin>
+Check file: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c
+
+-dump-input=help explains the following input dump.
+
+Input was:
+<<<<<<
+          .
+          .
+          .
+         19: } 
+         20:  
+         21: declare i32 @consume(ptr noundef) #1 
+         22:  
+         23: ; Function Attrs: noinline nounwind optnone 
+         24: define available_externally i32 @f(i32 noundef %x) #0 { 
+check:89                                        X~~~~~~~~~~~~~~~~~~~~ error: no match found
+         25: entry: 
+check:89     ~~~~~~~
+         26:  %x.addr = alloca i32, align 4 
+check:89     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         27:  store i32 %x, ptr %x.addr, align 4 
+check:89     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         28:  %0 = load i32, ptr %x.addr, align 4 
+check:89     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         29:  %add = add nsw i32 %0, 1 
+check:89     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+          .
+          .
+          .
+>>>>>>
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90.. 
+********************
+Failed Tests (1):
+  Clang :: CodeGen/c99-inline-fallback-integration.c
+
+
+Testing Time: 0.03s
+
+Total Discovered Tests: 1
+  Failed: 1 (100.00%)

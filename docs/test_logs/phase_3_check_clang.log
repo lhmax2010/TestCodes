@@ -1,0 +1,1416 @@
+[1/772] Building COFFOptions.inc...
+[2/772] Building CXX object lib/ExecutionEngine/Orc/Shared/CMakeFiles/LLVMOrcShared.dir/MachOObjectFormat.cpp.o
+[3/772] Building CXX object lib/ExecutionEngine/Orc/Shared/CMakeFiles/LLVMOrcShared.dir/ObjectFormats.cpp.o
+[4/772] Building CXX object lib/ExecutionEngine/Orc/Shared/CMakeFiles/LLVMOrcShared.dir/OrcError.cpp.o
+[5/772] Building CXX object lib/ExecutionEngine/Orc/Shared/CMakeFiles/LLVMOrcShared.dir/SymbolStringPool.cpp.o
+[6/772] Building CXX object lib/ExecutionEngine/Orc/TargetProcess/CMakeFiles/LLVMOrcTargetProcess.dir/TargetExecutionUtils.cpp.o
+[7/772] Building CXX object lib/ExecutionEngine/Orc/TargetProcess/CMakeFiles/LLVMOrcTargetProcess.dir/RegisterEHFrames.cpp.o
+[8/772] Building CXX object lib/ExecutionEngine/Orc/TargetProcess/CMakeFiles/LLVMOrcTargetProcess.dir/JITLoaderGDB.cpp.o
+[9/772] Building CXX object lib/ExecutionEngine/Orc/Shared/CMakeFiles/LLVMOrcShared.dir/SimpleRemoteEPCUtils.cpp.o
+[10/772] Building CXX object lib/ExecutionEngine/Orc/TargetProcess/CMakeFiles/LLVMOrcTargetProcess.dir/JITLoaderVTune.cpp.o
+[11/772] Building ObjcopyOpts.inc...
+[12/772] Building CXX object lib/ExecutionEngine/Orc/Shared/CMakeFiles/LLVMOrcShared.dir/OrcRTBridge.cpp.o
+[13/772] Building CXX object lib/ExecutionEngine/Orc/TargetProcess/CMakeFiles/LLVMOrcTargetProcess.dir/DefaultHostBootstrapValues.cpp.o
+[14/772] Building CXX object lib/ExecutionEngine/Orc/Shared/CMakeFiles/LLVMOrcShared.dir/AllocationActions.cpp.o
+[15/772] Linking CXX static library lib/libLLVMOrcShared.a
+[16/772] Building CXX object lib/ExecutionEngine/RuntimeDyld/CMakeFiles/LLVMRuntimeDyld.dir/RTDyldMemoryManager.cpp.o
+[17/772] Building CXX object lib/ExecutionEngine/Orc/TargetProcess/CMakeFiles/LLVMOrcTargetProcess.dir/UnwindInfoManager.cpp.o
+[18/772] Building CXX object lib/ExecutionEngine/Orc/TargetProcess/CMakeFiles/LLVMOrcTargetProcess.dir/SimpleExecutorDylibManager.cpp.o
+[19/772] Building CXX object lib/ExecutionEngine/Orc/TargetProcess/CMakeFiles/LLVMOrcTargetProcess.dir/JITLoaderPerf.cpp.o
+[20/772] Building CXX object lib/ExecutionEngine/Orc/TargetProcess/CMakeFiles/LLVMOrcTargetProcess.dir/OrcRTBootstrap.cpp.o
+[21/772] Building CXX object lib/ExecutionEngine/Orc/TargetProcess/CMakeFiles/LLVMOrcTargetProcess.dir/SimpleExecutorMemoryManager.cpp.o
+[22/772] Building CXX object lib/ExecutionEngine/CMakeFiles/LLVMExecutionEngine.dir/SectionMemoryManager.cpp.o
+[23/772] Building CXX object lib/ExecutionEngine/RuntimeDyld/CMakeFiles/LLVMRuntimeDyld.dir/JITSymbol.cpp.o
+[24/772] Building CXX object lib/ExecutionEngine/CMakeFiles/LLVMExecutionEngine.dir/GDBRegistrationListener.cpp.o
+[25/772] Building CXX object lib/ExecutionEngine/Orc/TargetProcess/CMakeFiles/LLVMOrcTargetProcess.dir/ExecutorSharedMemoryMapperService.cpp.o
+[26/772] Building CXX object lib/ExecutionEngine/CMakeFiles/LLVMExecutionEngine.dir/TargetSelect.cpp.o
+[27/772] Building CXX object lib/ExecutionEngine/Orc/TargetProcess/CMakeFiles/LLVMOrcTargetProcess.dir/SimpleRemoteEPCServer.cpp.o
+[28/772] Building CXX object lib/ExecutionEngine/RuntimeDyld/CMakeFiles/LLVMRuntimeDyld.dir/Targets/RuntimeDyldELFMips.cpp.o
+[29/772] Building CXX object lib/ExecutionEngine/RuntimeDyld/CMakeFiles/LLVMRuntimeDyld.dir/RuntimeDyldMachO.cpp.o
+[30/772] Building CXX object lib/ExecutionEngine/CMakeFiles/LLVMExecutionEngine.dir/ExecutionEngineBindings.cpp.o
+[31/772] Building CXX object lib/ExecutionEngine/RuntimeDyld/CMakeFiles/LLVMRuntimeDyld.dir/RuntimeDyldCOFF.cpp.o
+[32/772] Building CXX object lib/ExecutionEngine/RuntimeDyld/CMakeFiles/LLVMRuntimeDyld.dir/RuntimeDyld.cpp.o
+[33/772] Building CXX object lib/ExecutionEngine/RuntimeDyld/CMakeFiles/LLVMRuntimeDyld.dir/RuntimeDyldChecker.cpp.o
+[34/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/CompactUnwindSupport.cpp.o
+[35/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/JITLinkGeneric.cpp.o
+[36/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/MachO.cpp.o
+[37/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/DWARFRecordSectionSplitter.cpp.o
+[38/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/EHFrameSupport.cpp.o
+[39/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/ELFLinkGraphBuilder.cpp.o
+[40/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/ELF.cpp.o
+[41/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/JITLinkMemoryManager.cpp.o
+[42/772] Building CXX object lib/ExecutionEngine/CMakeFiles/LLVMExecutionEngine.dir/ExecutionEngine.cpp.o
+[43/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/MachOLinkGraphBuilder.cpp.o
+[44/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/JITLink.cpp.o
+[45/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/COFFDirectiveParser.cpp.o
+[46/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/COFF.cpp.o
+[47/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/XCOFF.cpp.o
+[48/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/XCOFF_ppc64.cpp.o
+[49/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/MachO_arm64.cpp.o
+[50/772] Linking CXX static library lib/libLLVMOrcTargetProcess.a
+[51/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/MachO_x86_64.cpp.o
+[52/772] Building InstallNameToolOpts.inc...
+[53/772] Building CXX object lib/ExecutionEngine/RuntimeDyld/CMakeFiles/LLVMRuntimeDyld.dir/RuntimeDyldELF.cpp.o
+[54/772] Linking CXX static library lib/libLLVMRuntimeDyld.a
+[55/772] Linking CXX static library lib/libLLVMExecutionEngine.a
+[56/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/COFFLinkGraphBuilder.cpp.o
+[57/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/XCOFFLinkGraphBuilder.cpp.o
+[58/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/ppc64.cpp.o
+[59/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/aarch64.cpp.o
+[60/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/COFF_x86_64.cpp.o
+[61/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/COFF.cpp.o
+[62/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/loongarch.cpp.o
+[63/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/riscv.cpp.o
+[64/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/AbsoluteSymbols.cpp.o
+[65/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/x86.cpp.o
+[66/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/ELF_aarch32.cpp.o
+[67/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/ELF_aarch64.cpp.o
+[68/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/aarch32.cpp.o
+[69/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/ELF_x86.cpp.o
+[70/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/x86_64.cpp.o
+[71/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/ELF_x86_64.cpp.o
+[72/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/ELF_riscv.cpp.o
+[73/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/EPCDynamicLibrarySearchGenerator.cpp.o
+[74/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/ELF_ppc64.cpp.o
+[75/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/EPCDebugObjectRegistrar.cpp.o
+[76/772] Building CXX object lib/ExecutionEngine/JITLink/CMakeFiles/LLVMJITLink.dir/ELF_loongarch.cpp.o
+[77/772] Linking CXX static library lib/libLLVMJITLink.a
+[78/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/DebugUtils.cpp.o
+[79/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/CompileUtils.cpp.o
+[80/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/EHFrameRegistrationPlugin.cpp.o
+[81/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/InProcessMemoryAccess.cpp.o
+[82/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/CompileOnDemandLayer.cpp.o
+[83/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/EPCGenericJITLinkMemoryManager.cpp.o
+[84/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/COFFVCRuntimeSupport.cpp.o
+[85/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/EPCGenericDylibManager.cpp.o
+[86/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/IRCompileLayer.cpp.o
+[87/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/EPCGenericRTDyldMemoryManager.cpp.o
+[88/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/JITTargetMachineBuilder.cpp.o
+[89/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/EPCIndirectionUtils.cpp.o
+[90/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/LoadLinkableFile.cpp.o
+[91/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/IRTransformLayer.cpp.o
+[92/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/ObjectFileInterface.cpp.o
+[93/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/GetDylibInterface.cpp.o
+[94/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/LookupAndRecordAddrs.cpp.o
+[95/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/DebugObjectManagerPlugin.cpp.o
+[96/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/LinkGraphLayer.cpp.o
+[97/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/IRPartitionLayer.cpp.o
+[98/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/OrcABISupport.cpp.o
+[99/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/COFFPlatform.cpp.o
+[100/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/LazyObjectLinkingLayer.cpp.o
+[101/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/JITLinkReentryTrampolines.cpp.o
+[102/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/MachO.cpp.o
+[103/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/Layer.cpp.o
+[104/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/Mangling.cpp.o
+[105/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/ObjectLinkingLayer.cpp.o
+[106/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/MapperJITLinkMemoryManager.cpp.o
+[107/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/ObjectTransformLayer.cpp.o
+[108/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/ExecutionUtils.cpp.o
+[109/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/MemoryMapper.cpp.o
+[110/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/IndirectionUtils.cpp.o
+[111/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/TaskDispatch.cpp.o
+[112/772] Bundling HTMLLogger resources
+[113/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/ExecutorProcessControl.cpp.o
+[114/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/SelfExecutorProcessControl.cpp.o
+[115/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/LinkGraphLinkingLayer.cpp.o
+[116/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/LazyReexports.cpp.o
+[117/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/SectCreate.cpp.o
+[118/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/ArgumentsAdjusters.cpp.o
+[119/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/RedirectionManager.cpp.o
+[120/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/ThreadSafeModule.cpp.o
+[121/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/Core.cpp.o
+[122/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/FileMatchTrie.cpp.o
+[123/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/ELFNixPlatform.cpp.o
+[124/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/Speculation.cpp.o
+[125/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/RTDyldObjectLinkingLayer.cpp.o
+[126/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/UnwindInfoRegistrationPlugin.cpp.o
+[127/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/FixIt.cpp.o
+[128/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/LLJIT.cpp.o
+[129/772] Building BitcodeStripOpts.inc...
+[130/772] Building Opts.inc...
+[131/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/JITLinkRedirectableSymbolManager.cpp.o
+[132/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/InterpolatingCompilationDatabase.cpp.o
+[133/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/ReOptimizeLayer.cpp.o
+In file included from /usr/include/c++/13/bits/shared_ptr_atomic.h:33,
+                 from /usr/include/c++/13/memory:81,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/STLExtras.h:37,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/DenseMap.h:20,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/DenseSet.h:18,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ExecutionEngine/Orc/Core.h:17,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ExecutionEngine/Orc/ReOptimizeLayer.h:15,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/ExecutionEngine/Orc/ReOptimizeLayer.cpp:1:
+In member function ‘std::__atomic_base<_IntTp>::__int_type std::__atomic_base<_IntTp>::load(std::memory_order) const [with _ITp = long unsigned int]’,
+    inlined from ‘llvm::orc::JITDylib& llvm::orc::ResourceTracker::getJITDylib() const’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ExecutionEngine/Orc/Core.h:94:56,
+    inlined from ‘void llvm::orc::ReOptimizeLayer::rt_reoptimize(SendErrorFn, ReOptMaterializationUnitID, uint32_t)’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/ExecutionEngine/Orc/ReOptimizeLayer.cpp:169:32:
+/usr/include/c++/13/bits/atomic_base.h:505:31: warning: ‘long unsigned int __atomic_load_8(const volatile void*, int)’ writing 8 bytes into a region of size 0 overflows the destination [-Wstringop-overflow=]
+  505 |         return __atomic_load_n(&_M_i, int(__m));
+      |                ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+In member function ‘void llvm::orc::ReOptimizeLayer::rt_reoptimize(SendErrorFn, ReOptMaterializationUnitID, uint32_t)’:
+cc1plus: note: destination object is likely at address zero
+[134/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/SimpleRemoteEPC.cpp.o
+[135/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/OrcV2CBindings.cpp.o
+[136/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/CommonConfig.cpp.o
+[137/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/ExpandResponseFilesCompilationDatabase.cpp.o
+[138/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/SpeculateAnalyses.cpp.o
+[139/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/ObjCopy.cpp.o
+[140/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/Archive.cpp.o
+[141/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/ConfigManager.cpp.o
+[142/772] Building CXX object lib/ExecutionEngine/Orc/CMakeFiles/LLVMOrcJIT.dir/MachOPlatform.cpp.o
+[143/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/CommonOptionsParser.cpp.o
+[144/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/GuessTargetAndModeCompilationDatabase.cpp.o
+[145/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/COFF/COFFObject.cpp.o
+[146/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/COFF/COFFWriter.cpp.o
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/ObjCopy/COFF/COFFWriter.cpp: In member function ‘llvm::Error llvm::objcopy::coff::COFFWriter::finalize(bool)’:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/ObjCopy/COFF/COFFWriter.cpp:221:22: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  221 |       const Section &S = Obj.getSections().back();
+      |                      ^
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/ObjCopy/COFF/COFFWriter.cpp:221:48: note: the temporary was destroyed at the end of the full expression ‘(&((llvm::objcopy::coff::COFFWriter*)this)->llvm::objcopy::coff::COFFWriter::Obj)->llvm::objcopy::coff::Object::getSections().llvm::ArrayRef<llvm::objcopy::coff::Section>::back()’
+  221 |       const Section &S = Obj.getSections().back();
+      |                          ~~~~~~~~~~~~~~~~~~~~~~^~
+[147/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/COFF/COFFReader.cpp.o
+[148/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/COFF/COFFObjcopy.cpp.o
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/ObjCopy/COFF/COFFObjcopy.cpp: In function ‘uint64_t llvm::objcopy::coff::getNextRVA(const Object&)’:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/ObjCopy/COFF/COFFObjcopy.cpp:38:18: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   38 |   const Section &Last = Obj.getSections().back();
+      |                  ^~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/ObjCopy/COFF/COFFObjcopy.cpp:38:47: note: the temporary was destroyed at the end of the full expression ‘(& Obj)->llvm::objcopy::coff::Object::getSections().llvm::ArrayRef<llvm::objcopy::coff::Section>::back()’
+   38 |   const Section &Last = Obj.getSections().back();
+      |                         ~~~~~~~~~~~~~~~~~~~~~~^~
+[149/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/Execution.cpp.o
+[150/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/wasm/WasmObject.cpp.o
+[151/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/wasm/WasmReader.cpp.o
+[152/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/MachO/MachOReader.cpp.o
+[153/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/JSONCompilationDatabase.cpp.o
+[154/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/Refactoring.cpp.o
+[155/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/wasm/WasmWriter.cpp.o
+[156/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/MachO/MachOLayoutBuilder.cpp.o
+[157/772] Linking CXX static library lib/libLLVMOrcJIT.a
+[158/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/AllTUsExecution.cpp.o
+[159/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/MachO/MachOObject.cpp.o
+[160/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/XCOFF/XCOFFObjcopy.cpp.o
+[161/772] Building Options.inc...
+[162/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/MachO/MachOWriter.cpp.o
+[163/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/XCOFF/XCOFFWriter.cpp.o
+[164/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/wasm/WasmObjcopy.cpp.o
+[165/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/XCOFF/XCOFFReader.cpp.o
+[166/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/LocateToolCompilationDatabase.cpp.o
+[167/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/MachO/MachOObjcopy.cpp.o
+[168/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/CompilationDatabase.cpp.o
+[169/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/StandaloneExecution.cpp.o
+[170/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/Formula.cpp.o
+[171/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/CNFFormula.cpp.o
+[172/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/ELF/ELFObjcopy.cpp.o
+[173/772] Building CXX object third-party/unittest/CMakeFiles/llvm_gtest.dir/googlemock/src/gmock-all.cc.o
+[174/772] Building CXX object lib/ExecutionEngine/Orc/Debugging/CMakeFiles/LLVMOrcDebugging.dir/DebuggerSupport.cpp.o
+[175/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/Tooling.cpp.o
+[176/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/Arena.cpp.o
+[177/772] Building CXX object lib/ExecutionEngine/Orc/Debugging/CMakeFiles/LLVMOrcDebugging.dir/VTuneSupportPlugin.cpp.o
+[178/772] Building CXX object lib/ExecutionEngine/Orc/Debugging/CMakeFiles/LLVMOrcDebugging.dir/DebugInfoSupport.cpp.o
+[179/772] Building CXX object lib/ExecutionEngine/Orc/Debugging/CMakeFiles/LLVMOrcDebugging.dir/DebuggerSupportPlugin.cpp.o
+[180/772] Building CXX object lib/ExecutionEngine/Orc/Debugging/CMakeFiles/LLVMOrcDebugging.dir/LLJITUtilsCBindings.cpp.o
+[181/772] Building CXX object lib/ExecutionEngine/Orc/Debugging/CMakeFiles/LLVMOrcDebugging.dir/PerfSupportPlugin.cpp.o
+[182/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/SimplifyConstraints.cpp.o
+[183/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/ASTOps.cpp.o
+[184/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/Value.cpp.o
+[185/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/WatchedLiteralsSolver.cpp.o
+[186/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/AdornedCFG.cpp.o
+[187/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/DebugSupport.cpp.o
+[188/772] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Rename/SymbolOccurrences.cpp.o
+[189/772] Building CXX object third-party/unittest/CMakeFiles/llvm_gtest.dir/googletest/src/gtest-all.cc.o
+[190/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/Logger.cpp.o
+[191/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/RecordOps.cpp.o
+[192/772] Building CXX object tools/clang/lib/Tooling/CMakeFiles/obj.clangTooling.dir/RefactoringCallbacks.cpp.o
+[193/772] Building CXX object lib/ObjCopy/CMakeFiles/LLVMObjCopy.dir/ELF/ELFObject.cpp.o
+[194/772] Linking CXX static library lib/libclangTooling.a
+[195/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/DataflowEnvironment.cpp.o
+[196/772] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Extract/SourceExtraction.cpp.o
+[197/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/DataflowAnalysisContext.cpp.o
+[198/772] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/ASTSelectionRequirements.cpp.o
+[199/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/BuildSystem.cpp.o
+[200/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/HTMLLogger.cpp.o
+[201/772] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Lookup.cpp.o
+[202/772] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Extract/Extract.cpp.o
+[203/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CIndexCXX.cpp.o
+[204/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CIndexer.cpp.o
+[205/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/SmartPointerAccessorCaching.cpp.o
+[206/772] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/AtomicChange.cpp.o
+[207/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CXCompilationDatabase.cpp.o
+[208/772] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/RefactoringActions.cpp.o
+[209/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CIndexDiagnostic.cpp.o
+[210/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CIndexUSRs.cpp.o
+[211/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/Transfer.cpp.o
+[212/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CXLoadedDiagnostic.cpp.o
+[213/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/FatalErrorHandler.cpp.o
+[214/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/CMakeFiles/obj.clangAnalysisFlowSensitive.dir/TypeErasedDataflowAnalysis.cpp.o
+[215/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CXComment.cpp.o
+[216/772] Building StripOpts.inc...
+[217/772] Building WindresOpts.inc...
+[218/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/Obsolete.cpp.o
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/tools/libclang/Obsolete.cpp:25:45: warning: ‘CXRemapping’ is deprecated [-Wdeprecated-declarations]
+   25 | CXRemapping clang_getRemappings(const char *) {
+      |                                             ^
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/tools/libclang/Obsolete.cpp:16:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang-c/Index.h:6957:15: note: declared here
+ 6957 | typedef void *CXRemapping;
+      |               ^~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/tools/libclang/Obsolete.cpp:30:68: warning: ‘CXRemapping’ is deprecated [-Wdeprecated-declarations]
+   30 | CXRemapping clang_getRemappingsFromFileList(const char **, unsigned) {
+      |                                                                    ^
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang-c/Index.h:6957:15: note: declared here
+ 6957 | typedef void *CXRemapping;
+      |               ^~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/tools/libclang/Obsolete.cpp:35:45: warning: ‘CXRemapping’ is deprecated [-Wdeprecated-declarations]
+   35 | unsigned clang_remap_getNumFiles(CXRemapping) {
+      |                                             ^
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang-c/Index.h:6957:15: note: declared here
+ 6957 | typedef void *CXRemapping;
+      |               ^~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/tools/libclang/Obsolete.cpp:40:76: warning: ‘CXRemapping’ is deprecated [-Wdeprecated-declarations]
+   40 | void clang_remap_getFilenames(CXRemapping, unsigned, CXString *, CXString *) {
+      |                                                                            ^
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang-c/Index.h:6957:15: note: declared here
+ 6957 | typedef void *CXRemapping;
+      |               ^~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/tools/libclang/Obsolete.cpp:44:37: warning: ‘CXRemapping’ is deprecated [-Wdeprecated-declarations]
+   44 | void clang_remap_dispose(CXRemapping) {
+      |                                     ^
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang-c/Index.h:6957:15: note: declared here
+ 6957 | typedef void *CXRemapping;
+      |               ^~~~~~~~~~~
+[219/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CIndexInclusionStack.cpp.o
+[220/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CIndexHigh.cpp.o
+[221/772] Building CXX object lib/FuzzMutate/CMakeFiles/LLVMFuzzerCLI.dir/FuzzerCLI.cpp.o
+[222/772] Building CXX object lib/InterfaceStub/CMakeFiles/LLVMInterfaceStub.dir/IFSStub.cpp.o
+[223/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CXCursor.cpp.o
+[224/772] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Rename/RenamingAction.cpp.o
+[225/772] Linking CXX static library lib/libLLVMObjCopy.a
+[226/772] Building CXX object lib/CodeGen/MIRParser/CMakeFiles/LLVMMIRParser.dir/MILexer.cpp.o
+[227/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CXStoredDiagnostic.cpp.o
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/tools/libclang/CXStoredDiagnostic.cpp: In member function ‘virtual CXString clang::CXStoredDiagnostic::getFixIt(unsigned int, CXSourceRange*) const’:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/tools/libclang/CXStoredDiagnostic.cpp:103:20: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+  103 |   const FixItHint &Hint = Diag.fixit_begin()[FixIt];
+      |                    ^~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/tools/libclang/CXStoredDiagnostic.cpp:103:51: note: the temporary was destroyed at the end of the full expression ‘(&((const clang::CXStoredDiagnostic*)this)->clang::CXStoredDiagnostic::Diag)->clang::StoredDiagnostic::fixit_begin().__gnu_cxx::__normal_iterator<const clang::FixItHint*, std::vector<clang::FixItHint, std::allocator<clang::FixItHint> > >::operator[](((__gnu_cxx::__normal_iterator<const clang::FixItHint*, std::vector<clang::FixItHint, std::allocator<clang::FixItHint> > >::difference_type)FixIt))’
+  103 |   const FixItHint &Hint = Diag.fixit_begin()[FixIt];
+      |                                                   ^
+[228/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CXSourceLocation.cpp.o
+[229/772] Building CXX object lib/InterfaceStub/CMakeFiles/LLVMInterfaceStub.dir/IFSHandler.cpp.o
+[230/772] Linking CXX static library lib/libLLVMOrcDebugging.a
+[231/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CXString.cpp.o
+[232/772] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/ASTSelection.cpp.o
+[233/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CXIndexDataConsumer.cpp.o
+[234/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/Rewrite.cpp.o
+[235/772] Building CXX object lib/LineEditor/CMakeFiles/LLVMLineEditor.dir/LineEditor.cpp.o
+[236/772] Linking CXX static library lib/libllvm_gtest.a
+[237/772] Building CXX object lib/DWARFCFIChecker/CMakeFiles/LLVMDWARFCFIChecker.dir/DWARFCFIFunctionFrameAnalyzer.cpp.o
+[238/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CIndexCodeCompletion.cpp.o
+[239/772] Building CXX object lib/DWARFCFIChecker/CMakeFiles/LLVMDWARFCFIChecker.dir/DWARFCFIFunctionFrameStreamer.cpp.o
+[240/772] Building CXX object lib/DWARFCFIChecker/CMakeFiles/LLVMDWARFCFIChecker.dir/DWARFCFIState.cpp.o
+[241/772] Building CXX object lib/Testing/Annotations/CMakeFiles/LLVMTestingAnnotations.dir/Annotations.cpp.o
+In file included from /usr/include/c++/13/algorithm:60,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/SmallVector.h:19,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/Testing/Annotations/Annotations.h:11,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/Testing/Annotations/Annotations.cpp:9:
+In static member function ‘static _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = llvm::Annotations::Range; _Up = llvm::Annotations::Range; bool _IsMove = true]’,
+    inlined from ‘_OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = true; _II = llvm::Annotations::Range*; _OI = llvm::Annotations::Range*]’ at /usr/include/c++/13/bits/stl_algobase.h:506:30,
+    inlined from ‘_OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = true; _II = llvm::Annotations::Range*; _OI = llvm::Annotations::Range*]’ at /usr/include/c++/13/bits/stl_algobase.h:533:42,
+    inlined from ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = true; _II = llvm::Annotations::Range*; _OI = llvm::Annotations::Range*]’ at /usr/include/c++/13/bits/stl_algobase.h:540:31,
+    inlined from ‘_OI std::move(_II, _II, _OI) [with _II = llvm::Annotations::Range*; _OI = llvm::Annotations::Range*]’ at /usr/include/c++/13/bits/stl_algobase.h:665:38,
+    inlined from ‘llvm::SmallVectorImpl<T>& llvm::SmallVectorImpl<T>::operator=(llvm::SmallVectorImpl<T>&&) [with T = llvm::Annotations::Range]’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/SmallVector.h:1071:25,
+    inlined from ‘llvm::SmallVector<T, N>& llvm::SmallVector<T, N>::operator=(llvm::SmallVector<T, N>&&) [with T = llvm::Annotations::Range; unsigned int N = 1]’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/SmallVector.h:1259:36,
+    inlined from ‘llvm::StringMap<llvm::SmallVector<llvm::Annotations::Range, 1> > llvm::Annotations::all_ranges() const’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/Testing/Annotations/Annotations.cpp:170:36:
+/usr/include/c++/13/bits/stl_algobase.h:437:30: warning: ‘void* __builtin_memmove(void*, const void*, long unsigned int)’ forming offset 32 is out of the bounds [0, 32] of object ‘<anonymous>’ with type ‘llvm::SmallVector<llvm::Annotations::Range, 1>’ [-Warray-bounds=]
+  437 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+      |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/Testing/Annotations/Annotations.cpp: In member function ‘llvm::StringMap<llvm::SmallVector<llvm::Annotations::Range, 1> > llvm::Annotations::all_ranges() const’:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/Testing/Annotations/Annotations.cpp:170:36: note: ‘<anonymous>’ declared here
+  170 |     Res[Name] = {R.begin(), R.end()};
+      |                                    ^
+In static member function ‘static _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = llvm::Annotations::Range; _Up = llvm::Annotations::Range; bool _IsMove = true]’,
+    inlined from ‘_OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = true; _II = llvm::Annotations::Range*; _OI = llvm::Annotations::Range*]’ at /usr/include/c++/13/bits/stl_algobase.h:506:30,
+    inlined from ‘_OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = true; _II = llvm::Annotations::Range*; _OI = llvm::Annotations::Range*]’ at /usr/include/c++/13/bits/stl_algobase.h:533:42,
+    inlined from ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = true; _II = llvm::Annotations::Range*; _OI = llvm::Annotations::Range*]’ at /usr/include/c++/13/bits/stl_algobase.h:540:31,
+    inlined from ‘_OI std::move(_II, _II, _OI) [with _II = llvm::Annotations::Range*; _OI = llvm::Annotations::Range*]’ at /usr/include/c++/13/bits/stl_algobase.h:665:38,
+    inlined from ‘llvm::SmallVectorImpl<T>& llvm::SmallVectorImpl<T>::operator=(llvm::SmallVectorImpl<T>&&) [with T = llvm::Annotations::Range]’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/SmallVector.h:1094:14,
+    inlined from ‘llvm::SmallVector<T, N>& llvm::SmallVector<T, N>::operator=(llvm::SmallVector<T, N>&&) [with T = llvm::Annotations::Range; unsigned int N = 1]’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/SmallVector.h:1259:36,
+    inlined from ‘llvm::StringMap<llvm::SmallVector<llvm::Annotations::Range, 1> > llvm::Annotations::all_ranges() const’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/Testing/Annotations/Annotations.cpp:170:36:
+/usr/include/c++/13/bits/stl_algobase.h:437:30: warning: ‘void* __builtin_memmove(void*, const void*, long unsigned int)’ forming offset 32 is out of the bounds [0, 32] of object ‘<anonymous>’ with type ‘llvm::SmallVector<llvm::Annotations::Range, 1>’ [-Warray-bounds=]
+  437 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+      |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/Testing/Annotations/Annotations.cpp: In member function ‘llvm::StringMap<llvm::SmallVector<llvm::Annotations::Range, 1> > llvm::Annotations::all_ranges() const’:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/Testing/Annotations/Annotations.cpp:170:36: note: ‘<anonymous>’ declared here
+  170 |     Res[Name] = {R.begin(), R.end()};
+      |                                    ^
+In static member function ‘static _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = long unsigned int; _Up = long unsigned int; bool _IsMove = true]’,
+    inlined from ‘_OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = true; _II = long unsigned int*; _OI = long unsigned int*]’ at /usr/include/c++/13/bits/stl_algobase.h:506:30,
+    inlined from ‘_OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = true; _II = long unsigned int*; _OI = long unsigned int*]’ at /usr/include/c++/13/bits/stl_algobase.h:533:42,
+    inlined from ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = true; _II = long unsigned int*; _OI = long unsigned int*]’ at /usr/include/c++/13/bits/stl_algobase.h:540:31,
+    inlined from ‘_OI std::move(_II, _II, _OI) [with _II = long unsigned int*; _OI = long unsigned int*]’ at /usr/include/c++/13/bits/stl_algobase.h:665:38,
+    inlined from ‘llvm::SmallVectorImpl<T>& llvm::SmallVectorImpl<T>::operator=(llvm::SmallVectorImpl<T>&&) [with T = long unsigned int]’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/SmallVector.h:1071:25,
+    inlined from ‘llvm::SmallVector<T, N>& llvm::SmallVector<T, N>::operator=(llvm::SmallVector<T, N>&&) [with T = long unsigned int; unsigned int N = 1]’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/SmallVector.h:1259:36,
+    inlined from ‘llvm::StringMap<llvm::SmallVector<long unsigned int, 1> > llvm::Annotations::all_points() const’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/Testing/Annotations/Annotations.cpp:123:43:
+/usr/include/c++/13/bits/stl_algobase.h:437:30: warning: ‘void* __builtin_memmove(void*, const void*, long unsigned int)’ forming offset 24 is out of the bounds [0, 24] of object ‘<anonymous>’ with type ‘llvm::SmallVector<long unsigned int, 1>’ [-Warray-bounds=]
+  437 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+      |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/Testing/Annotations/Annotations.cpp: In member function ‘llvm::StringMap<llvm::SmallVector<long unsigned int, 1> > llvm::Annotations::all_points() const’:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/Testing/Annotations/Annotations.cpp:123:43: note: ‘<anonymous>’ declared here
+  123 |     Result[Name] = {Pts.begin(), Pts.end()};
+      |                                           ^
+In static member function ‘static _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = long unsigned int; _Up = long unsigned int; bool _IsMove = true]’,
+    inlined from ‘_OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = true; _II = long unsigned int*; _OI = long unsigned int*]’ at /usr/include/c++/13/bits/stl_algobase.h:506:30,
+    inlined from ‘_OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = true; _II = long unsigned int*; _OI = long unsigned int*]’ at /usr/include/c++/13/bits/stl_algobase.h:533:42,
+    inlined from ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = true; _II = long unsigned int*; _OI = long unsigned int*]’ at /usr/include/c++/13/bits/stl_algobase.h:540:31,
+    inlined from ‘_OI std::move(_II, _II, _OI) [with _II = long unsigned int*; _OI = long unsigned int*]’ at /usr/include/c++/13/bits/stl_algobase.h:665:38,
+    inlined from ‘llvm::SmallVectorImpl<T>& llvm::SmallVectorImpl<T>::operator=(llvm::SmallVectorImpl<T>&&) [with T = long unsigned int]’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/SmallVector.h:1094:14,
+    inlined from ‘llvm::SmallVector<T, N>& llvm::SmallVector<T, N>::operator=(llvm::SmallVector<T, N>&&) [with T = long unsigned int; unsigned int N = 1]’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/SmallVector.h:1259:36,
+    inlined from ‘llvm::StringMap<llvm::SmallVector<long unsigned int, 1> > llvm::Annotations::all_points() const’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/Testing/Annotations/Annotations.cpp:123:43:
+/usr/include/c++/13/bits/stl_algobase.h:437:30: warning: ‘void* __builtin_memmove(void*, const void*, long unsigned int)’ forming offset 24 is out of the bounds [0, 24] of object ‘<anonymous>’ with type ‘llvm::SmallVector<long unsigned int, 1>’ [-Warray-bounds=]
+  437 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+      |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/Testing/Annotations/Annotations.cpp: In member function ‘llvm::StringMap<llvm::SmallVector<long unsigned int, 1> > llvm::Annotations::all_points() const’:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/lib/Testing/Annotations/Annotations.cpp:123:43: note: ‘<anonymous>’ declared here
+  123 |     Result[Name] = {Pts.begin(), Pts.end()};
+      |                                           ^
+[242/772] Building CXX object lib/DWARFCFIChecker/CMakeFiles/LLVMDWARFCFIChecker.dir/DWARFCFIAnalysis.cpp.o
+[243/772] Building CXX object lib/InterfaceStub/CMakeFiles/LLVMInterfaceStub.dir/ELFObjHandler.cpp.o
+[244/772] Creating export file for SampleAnalyzerPlugin
+[245/772] Creating export file for CheckerDependencyHandlingAnalyzerPlugin
+[246/772] Creating export file for CheckerOptionHandlingAnalyzerPlugin
+[247/772] Linking CXX static library lib/libclangAnalysisFlowSensitive.a
+[248/772] Building CXX object lib/ToolDrivers/llvm-dlltool/CMakeFiles/LLVMDlltoolDriver.dir/DlltoolDriver.cpp.o
+[249/772] Building CXX object lib/Testing/Support/CMakeFiles/LLVMTestingSupport.dir/SupportHelpers.cpp.o
+[250/772] Building CXX object lib/Testing/Support/CMakeFiles/LLVMTestingSupport.dir/Error.cpp.o
+[251/772] Building CXX object third-party/unittest/UnitTestMain/CMakeFiles/llvm_gtest_main.dir/TestMain.cpp.o
+[252/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CXType.cpp.o
+[253/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/Indexing.cpp.o
+[254/772] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/Nodes.cpp.o
+[255/772] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/ComputeReplacements.cpp.o
+[256/772] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Rename/USRFindingAction.cpp.o
+[257/772] Building CXX object tools/clang/lib/Tooling/Inclusions/Stdlib/CMakeFiles/obj.clangToolingInclusionsStdlib.dir/StandardLibrary.cpp.o
+[258/772] Building CXX object lib/CodeGen/MIRParser/CMakeFiles/LLVMMIRParser.dir/MIParser.cpp.o
+[259/772] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/TokenBufferTokenManager.cpp.o
+[260/772] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/Mutations.cpp.o
+[261/772] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/Tree.cpp.o
+[262/772] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Rename/USRFinder.cpp.o
+[263/772] Building CXX object tools/clang/lib/Tooling/DependencyScanning/CMakeFiles/obj.clangDependencyScanning.dir/DependencyScanningService.cpp.o
+[264/772] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/Synthesis.cpp.o
+[265/772] Building CXX object tools/clang/lib/Tooling/DependencyScanning/CMakeFiles/obj.clangDependencyScanning.dir/DependencyScanningFilesystem.cpp.o
+[266/772] Building CXX object tools/clang/lib/Tooling/DependencyScanning/CMakeFiles/obj.clangDependencyScanning.dir/InProcessModuleCache.cpp.o
+[267/772] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/Tokens.cpp.o
+[268/772] Building CXX object lib/CodeGen/MIRParser/CMakeFiles/LLVMMIRParser.dir/MIRParser.cpp.o
+[269/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CIndex.cpp.o
+[270/772] Building CXX object tools/clang/lib/ASTMatchers/Dynamic/CMakeFiles/obj.clangDynamicASTMatchers.dir/VariantValue.cpp.o
+[271/772] Building CXX object tools/clang/lib/Tooling/Refactoring/CMakeFiles/obj.clangToolingRefactoring.dir/Rename/USRLocFinder.cpp.o
+[272/772] Linking CXX static library lib/libclangToolingRefactoring.a
+[273/772] Building CXX object tools/clang/lib/ASTMatchers/Dynamic/CMakeFiles/obj.clangDynamicASTMatchers.dir/Diagnostics.cpp.o
+[274/772] Building CXX object tools/clang/lib/DirectoryWatcher/CMakeFiles/obj.clangDirectoryWatcher.dir/DirectoryScanner.cpp.o
+[275/772] Building CXX object tools/clang/lib/Testing/CMakeFiles/clangTesting.dir/CommandLineArgs.cpp.o
+[276/772] Building CXX object tools/clang/lib/DirectoryWatcher/CMakeFiles/obj.clangDirectoryWatcher.dir/linux/DirectoryWatcher-linux.cpp.o
+[277/772] Building CXX object tools/clang/tools/libclang/CMakeFiles/libclang.dir/CXExtractAPI.cpp.o
+[278/772] Building CXX object tools/clang/lib/ASTMatchers/Dynamic/CMakeFiles/obj.clangDynamicASTMatchers.dir/Marshallers.cpp.o
+[279/772] Building CXX object tools/clang/lib/ASTMatchers/Dynamic/CMakeFiles/obj.clangDynamicASTMatchers.dir/Parser.cpp.o
+[280/772] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/SourceCode.cpp.o
+[281/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/Models/CMakeFiles/obj.clangAnalysisFlowSensitiveModels.dir/ChromiumCheckModel.cpp.o
+[282/772] Building CXX object tools/clang/lib/Testing/CMakeFiles/clangTesting.dir/TestAST.cpp.o
+[283/772] Building CXX object tools/clang/lib/Analysis/FlowSensitive/Models/CMakeFiles/obj.clangAnalysisFlowSensitiveModels.dir/UncheckedOptionalAccessModel.cpp.o
+[284/772] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/DeviceOffload.cpp.o
+[285/772] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/SourceCodeBuilders.cpp.o
+[286/772] Building LinkerWrapperOpts.inc...
+[287/772] Building NVLinkOpts.inc...
+[288/772] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/IncrementalExecutor.cpp.o
+[289/772] Building Opts.inc...
+[290/772] Building InstallAPIOpts.inc...
+[291/772] Building SYCLLinkOpts.inc...
+[292/772] Building Opts.inc...
+[293/772] Building Opts.inc...
+[294/772] Building CXX object tools/clang/lib/Tooling/DependencyScanning/CMakeFiles/obj.clangDependencyScanning.dir/DependencyScanningTool.cpp.o
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/ModuleDepCollector.h:19,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/DependencyScanningWorker.h:17,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/DependencyScanningTool.h:13,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/DependencyScanning/DependencyScanningTool.cpp:9:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:245:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  245 |   virtual bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:306:8: note:   by ‘virtual bool clang::ChainedASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’
+  306 |   bool visitInputFile(StringRef Filename, bool isSystem,
+      |        ^~~~~~~~~~~~~~
+[295/772] Building CXX object tools/clang/lib/Tooling/DependencyScanning/CMakeFiles/obj.clangDependencyScanning.dir/ModuleDepCollector.cpp.o
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/ModuleDepCollector.h:19,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/DependencyScanning/ModuleDepCollector.cpp:9:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:245:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  245 |   virtual bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:306:8: note:   by ‘virtual bool clang::ChainedASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’
+  306 |   bool visitInputFile(StringRef Filename, bool isSystem,
+      |        ^~~~~~~~~~~~~~
+[296/772] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/Parsing.cpp.o
+[297/772] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/Transformer.cpp.o
+[298/772] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/RewriteRule.cpp.o
+[299/772] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/RangeSelector.cpp.o
+[300/772] Building CXX object tools/llvm-objcopy/CMakeFiles/llvm-objcopy.dir/llvm-objcopy-driver.cpp.o
+[301/772] Building CXX object tools/clang/lib/Tooling/DependencyScanning/CMakeFiles/obj.clangDependencyScanning.dir/DependencyScanningWorker.cpp.o
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/ModuleDepCollector.h:19,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/DependencyScanningWorker.h:17,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/DependencyScanning/DependencyScanningWorker.cpp:9:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:245:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  245 |   virtual bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:306:8: note:   by ‘virtual bool clang::ChainedASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’
+  306 |   bool visitInputFile(StringRef Filename, bool isSystem,
+      |        ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:234:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  234 |   virtual bool visitInputFile(StringRef Filename, bool isSystem,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/DependencyScanning/DependencyScanningWorker.cpp:131:8: note:   by ‘virtual bool {anonymous}::PrebuiltModuleListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’
+  131 |   bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |        ^~~~~~~~~~~~~~
+[302/772] Building CXX object tools/llvm-rc/CMakeFiles/llvm-rc.dir/ResourceScriptCppFilter.cpp.o
+[303/772] Building CXX object tools/clang/lib/Tooling/ASTDiff/CMakeFiles/obj.clangToolingASTDiff.dir/ASTDiff.cpp.o
+In file included from /usr/include/c++/13/memory:78,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTVector.h:27,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTUnresolvedSet.h:17,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/DeclCXX.h:18,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTTypeTraits.h:19,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/ASTDiff/ASTDiffInternal.h:13,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/ASTDiff/ASTDiff.h:22,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/ASTDiff/ASTDiff.cpp:13:
+In function ‘std::__detail::__unique_ptr_array_t<_Tp> std::make_unique(size_t) [with _Tp = double []]’,
+    inlined from ‘clang::diff::ZhangShashaMatcher::ZhangShashaMatcher(const clang::diff::ASTDiff::Impl&, const clang::diff::SyntaxTree::Impl&, const clang::diff::SyntaxTree::Impl&, clang::diff::NodeId, clang::diff::NodeId)’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/ASTDiff/ASTDiff.cpp:574:49,
+    inlined from ‘void clang::diff::ASTDiff::Impl::addOptimalMapping(clang::diff::{anonymous}::Mapping&, clang::diff::NodeId, clang::diff::NodeId) const’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Tooling/ASTDiff/ASTDiff.cpp:786:53:
+/usr/include/c++/13/bits/unique_ptr.h:1085:30: warning: argument 1 range [18446744073709551615, 18446744073709551615] exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
+ 1085 |     { return unique_ptr<_Tp>(new remove_extent_t<_Tp>[__num]()); }
+      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/13/bits/stl_tempbuf.h:59,
+                 from /usr/include/c++/13/bits/stl_algo.h:69,
+                 from /usr/include/c++/13/algorithm:61,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTVector.h:22:
+/usr/include/c++/13/new: In member function ‘void clang::diff::ASTDiff::Impl::addOptimalMapping(clang::diff::{anonymous}::Mapping&, clang::diff::NodeId, clang::diff::NodeId) const’:
+/usr/include/c++/13/new:128:26: note: in a call to allocation function ‘void* operator new [](std::size_t)’ declared here
+  128 | _GLIBCXX_NODISCARD void* operator new[](std::size_t) _GLIBCXX_THROW (std::bad_alloc)
+      |                          ^~~~~~~~
+[304/772] Building TapiOpts.inc...
+[305/772] Building Opts.inc...
+[306/772] Building CXX object tools/clang/lib/Tooling/Syntax/CMakeFiles/obj.clangToolingSyntax.dir/BuildTree.cpp.o
+[307/772] Building CXX object tools/llvm-rc/CMakeFiles/llvm-rc.dir/llvm-rc-driver.cpp.o
+[308/772] Linking CXX static library lib/libLLVMFuzzerCLI.a
+[309/772] Linking CXX static library lib/libLLVMInterfaceStub.a
+[310/772] Building CXX object tools/clang/lib/Tooling/Transformer/CMakeFiles/obj.clangTransformer.dir/Stencil.cpp.o
+[311/772] Building CXX object tools/llvm-rc/CMakeFiles/llvm-rc.dir/ResourceScriptToken.cpp.o
+[312/772] Linking CXX static library lib/libLLVMMIRParser.a
+[313/772] Linking CXX static library lib/libLLVMLineEditor.a
+[314/772] Linking CXX static library lib/libLLVMDWARFCFIChecker.a
+[315/772] Linking CXX static library lib/libLLVMDlltoolDriver.a
+[316/772] Linking CXX static library lib/libLLVMTestingAnnotations.a
+[317/772] Linking CXX static library lib/libLLVMTestingSupport.a
+[318/772] Linking CXX static library lib/libllvm_gtest_main.a
+[319/772] Building CXX object tools/llvm-rc/CMakeFiles/llvm-rc.dir/ResourceScriptStmt.cpp.o
+[320/772] Building CXX object tools/llvm-ar/CMakeFiles/llvm-ar.dir/llvm-ar-driver.cpp.o
+[321/772] Building CXX object tools/llvm-objcopy/CMakeFiles/llvm-objcopy.dir/llvm-objcopy.cpp.o
+[322/772] Building CXX object tools/llvm-rc/CMakeFiles/llvm-rc.dir/llvm-rc.cpp.o
+[323/772] Building CXX object tools/llvm-profdata/CMakeFiles/llvm-profdata.dir/llvm-profdata-driver.cpp.o
+[324/772] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/InterpreterValuePrinter.cpp.o
+[325/772] Linking CXX static library lib/libclangAnalysisFlowSensitiveModels.a
+[326/772] Building CXX object tools/llvm-rc/CMakeFiles/llvm-rc.dir/ResourceFileWriter.cpp.o
+[327/772] Linking CXX static library lib/libclangToolingInclusionsStdlib.a
+[328/772] Linking CXX static library lib/libclangToolingASTDiff.a
+[329/772] Building CXX object tools/llvm-rc/CMakeFiles/llvm-rc.dir/ResourceScriptParser.cpp.o
+[330/772] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/IncrementalParser.cpp.o
+In file included from /usr/include/c++/13/string:51,
+                 from /usr/include/c++/13/bits/locale_classes.h:40,
+                 from /usr/include/c++/13/bits/ios_base.h:41,
+                 from /usr/include/c++/13/streambuf:43,
+                 from /usr/include/c++/13/bits/streambuf_iterator.h:35,
+                 from /usr/include/c++/13/iterator:66,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/ADL.h:13,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/iterator_range.h:21,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/include/llvm/ADT/StringRef.h:14,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Interpreter/IncrementalParser.h:16,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Interpreter/IncrementalParser.cpp:13:
+In static member function ‘static _Up* std::__copy_move<_IsMove, true, std::random_access_iterator_tag>::__copy_m(_Tp*, _Tp*, _Up*) [with _Tp = clang::Decl* const; _Up = clang::Decl*; bool _IsMove = false]’,
+    inlined from ‘_OI std::__copy_move_a2(_II, _II, _OI) [with bool _IsMove = false; _II = clang::Decl* const*; _OI = clang::Decl**]’ at /usr/include/c++/13/bits/stl_algobase.h:506:30,
+    inlined from ‘_OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = false; _II = clang::Decl* const*; _OI = clang::Decl**]’ at /usr/include/c++/13/bits/stl_algobase.h:533:42,
+    inlined from ‘_OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = false; _II = clang::Decl* const*; _OI = clang::Decl**]’ at /usr/include/c++/13/bits/stl_algobase.h:540:31,
+    inlined from ‘_OI std::copy(_II, _II, _OI) [with _II = clang::Decl* const*; _OI = clang::Decl**]’ at /usr/include/c++/13/bits/stl_algobase.h:633:7,
+    inlined from ‘static _ForwardIterator std::__uninitialized_copy<true>::__uninit_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = clang::Decl* const*; _ForwardIterator = clang::Decl**]’ at /usr/include/c++/13/bits/stl_uninitialized.h:147:27,
+    inlined from ‘_ForwardIterator std::uninitialized_copy(_InputIterator, _InputIterator, _ForwardIterator) [with _InputIterator = clang::Decl* const*; _ForwardIterator = clang::Decl**]’ at /usr/include/c++/13/bits/stl_uninitialized.h:185:15,
+    inlined from ‘_ForwardIterator std::__uninitialized_copy_a(_InputIterator, _InputIterator, _ForwardIterator, allocator<_Tp>&) [with _InputIterator = clang::Decl* const*; _ForwardIterator = clang::Decl**; _Tp = clang::Decl*]’ at /usr/include/c++/13/bits/stl_uninitialized.h:373:37,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_assign_aux(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = clang::Decl* const*; _Tp = clang::Decl*; _Alloc = std::allocator<clang::Decl*>]’ at /usr/include/c++/13/bits/vector.tcc:345:35,
+    inlined from ‘std::vector<_Tp, _Alloc>& std::vector<_Tp, _Alloc>::operator=(std::initializer_list<_Tp>) [with _Tp = clang::Decl*; _Alloc = std::allocator<clang::Decl*>]’ at /usr/include/c++/13/bits/stl_vector.h:790:21,
+    inlined from ‘void clang::ASTContext::addTranslationUnitDecl()’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTContext.h:1200:34,
+    inlined from ‘llvm::Expected<clang::TranslationUnitDecl*> clang::IncrementalParser::ParseOrWrapTopLevelDecl()’ at /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Interpreter/IncrementalParser.cpp:50:27:
+/usr/include/c++/13/bits/stl_algobase.h:437:30: warning: ‘void* __builtin_memcpy(void*, const void*, long unsigned int)’ forming offset [8, 9] is out of the bounds [0, 8] of object ‘<anonymous>’ with type ‘clang::Decl* const [1]’ [-Warray-bounds=]
+  437 |             __builtin_memmove(__result, __first, sizeof(_Tp) * _Num);
+      |             ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/DeclContextInternals.h:17,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/lib/Interpreter/IncrementalParser.cpp:15:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTContext.h: In member function ‘llvm::Expected<clang::TranslationUnitDecl*> clang::IncrementalParser::ParseOrWrapTopLevelDecl()’:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/AST/ASTContext.h:1200:34: note: ‘<anonymous>’ declared here
+ 1200 |       TraversalScope = {NewTUDecl};
+      |                                  ^
+[331/772] Linking CXX static library lib/libclangDependencyScanning.a
+[332/772] Linking CXX static library lib/libclangDirectoryWatcher.a
+[333/772] Linking CXX static library lib/libclangToolingSyntax.a
+[334/772] Linking CXX static library lib/libclangTesting.a
+[335/772] Linking CXX static library lib/libclangTransformer.a
+[336/772] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/RemoteJITUtils.cpp.o
+[337/772] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/Value.cpp.o
+[338/772] Building CXX object tools/clang/tools/diagtool/CMakeFiles/diagtool.dir/diagtool_main.cpp.o
+[339/772] Building CXX object tools/clang/tools/diagtool/CMakeFiles/diagtool.dir/DiagTool.cpp.o
+[340/772] Building CXX object tools/llvm-ar/CMakeFiles/llvm-ar.dir/llvm-ar.cpp.o
+[341/772] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/CodeCompletion.cpp.o
+[342/772] Building CXX object tools/clang/tools/diagtool/CMakeFiles/diagtool.dir/FindDiagnosticID.cpp.o
+[343/772] Building CXX object tools/clang/tools/diagtool/CMakeFiles/diagtool.dir/ListWarnings.cpp.o
+[344/772] Building CXX object tools/clang/tools/diagtool/CMakeFiles/diagtool.dir/DiagnosticNames.cpp.o
+[345/772] Building C object tools/clang/tools/clang-fuzzer/dictionary/CMakeFiles/clang-fuzzer-dictionary.dir/dictionary.c.o
+[346/772] Building CXX object tools/clang/tools/apinotes-test/CMakeFiles/apinotes-test.dir/APINotesTest.cpp.o
+[347/772] Building CXX object tools/clang/tools/diagtool/CMakeFiles/diagtool.dir/TreeView.cpp.o
+[348/772] Building CXX object tools/llvm-objcopy/CMakeFiles/llvm-objcopy.dir/ObjcopyOptions.cpp.o
+[349/772] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/InterpreterUtils.cpp.o
+[350/772] Building CXX object tools/clang/tools/clang-scan-deps/CMakeFiles/clang-scan-deps.dir/clang-scan-deps-driver.cpp.o
+[351/772] Building CXX object tools/clang/lib/Interpreter/CMakeFiles/obj.clangInterpreter.dir/Interpreter.cpp.o
+[352/772] Linking CXX static library lib/libclangInterpreter.a
+[353/772] Building CXX object tools/clang/tools/clang-offload-bundler/CMakeFiles/clang-offload-bundler.dir/ClangOffloadBundler.cpp.o
+[354/772] Building CXX object tools/clang/lib/Analysis/plugins/SampleAnalyzer/CMakeFiles/SampleAnalyzerPlugin.dir/MainCallChecker.cpp.o
+[355/772] Building CXX object tools/clang/lib/Analysis/plugins/CheckerDependencyHandling/CMakeFiles/CheckerDependencyHandlingAnalyzerPlugin.dir/CheckerDependencyHandling.cpp.o
+[356/772] Building CXX object tools/clang/tools/clang-offload-packager/CMakeFiles/clang-offload-packager.dir/ClangOffloadPackager.cpp.o
+[357/772] Building CXX object tools/clang/lib/Analysis/plugins/CheckerOptionHandling/CMakeFiles/CheckerOptionHandlingAnalyzerPlugin.dir/CheckerOptionHandling.cpp.o
+[358/772] Building CXX object tools/clang/tools/clang-installapi/CMakeFiles/clang-installapi.dir/clang-installapi-driver.cpp.o
+[359/772] Building CXX object tools/llvm-lto/CMakeFiles/llvm-lto.dir/llvm-lto.cpp.o
+[360/772] Building CXX object tools/clang/tools/clang-format/CMakeFiles/clang-format.dir/ClangFormat.cpp.o
+[361/772] Building CXX object tools/opt/CMakeFiles/LLVMOptDriver.dir/optdriver.cpp.o
+[362/772] Building CXX object tools/opt/CMakeFiles/LLVMOptDriver.dir/NewPMDriver.cpp.o
+[363/772] Building CXX object tools/clang/tools/diagtool/CMakeFiles/diagtool.dir/ShowEnabledWarnings.cpp.o
+[364/772] Building C object tools/clang/tools/c-index-test/CMakeFiles/c-index-test.dir/c-index-test.c.o
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang-c/Documentation.h:20,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/tools/c-index-test/c-index-test.c:10:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang-c/Index.h:6964:1: warning: ‘CXRemapping’ is deprecated [-Wdeprecated-declarations]
+ 6964 | CINDEX_DEPRECATED CINDEX_LINKAGE unsigned clang_remap_getNumFiles(CXRemapping);
+      | ^~~~~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang-c/Index.h:6967:1: warning: ‘CXRemapping’ is deprecated [-Wdeprecated-declarations]
+ 6967 | clang_remap_getFilenames(CXRemapping, unsigned, CXString *, CXString *);
+      | ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang-c/Index.h:6969:1: warning: ‘CXRemapping’ is deprecated [-Wdeprecated-declarations]
+ 6969 | CINDEX_DEPRECATED CINDEX_LINKAGE void clang_remap_dispose(CXRemapping);
+      | ^~~~~~~~~~~~~~~~~
+[365/772] Building CXX object tools/clang/tools/clang-diff/CMakeFiles/clang-diff.dir/ClangDiff.cpp.o
+[366/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/HeaderMapTest.cpp.o
+[367/772] Building CXX object tools/clang/tools/clang-import-test/CMakeFiles/clang-import-test.dir/clang-import-test.cpp.o
+[368/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/DependencyDirectivesScannerTest.cpp.o
+[369/772] Building CXX object tools/clang/tools/clang-refactor/CMakeFiles/clang-refactor.dir/TestSupport.cpp.o
+[370/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/LexHLSLRootSignatureTest.cpp.o
+[371/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/HeaderSearchTest.cpp.o
+[372/772] Building CXX object tools/clang/tools/clang-installapi/CMakeFiles/clang-installapi.dir/Options.cpp.o
+[373/772] Building CXX object tools/clang/tools/clang-sycl-linker/CMakeFiles/clang-sycl-linker.dir/ClangSYCLLinker.cpp.o
+[374/772] Building CXX object tools/clang/tools/clang-extdef-mapping/CMakeFiles/clang-extdef-mapping.dir/ClangExtDefMapGen.cpp.o
+[375/772] Building CXX object tools/clang/tools/clang-nvlink-wrapper/CMakeFiles/clang-nvlink-wrapper.dir/ClangNVLinkWrapper.cpp.o
+[376/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/ModuleDeclStateTest.cpp.o
+[377/772] Building CXX object tools/clang/tools/clang-linker-wrapper/CMakeFiles/clang-linker-wrapper.dir/ClangLinkerWrapper.cpp.o
+[378/772] Building CXX object tools/llvm-profdata/CMakeFiles/llvm-profdata.dir/llvm-profdata.cpp.o
+[379/772] Building CXX object tools/clang/tools/clang-check/CMakeFiles/clang-check.dir/ClangCheck.cpp.o
+[380/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/NoTrivialPPDirectiveTracerTest.cpp.o
+[381/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/PPMemoryAllocationsTest.cpp.o
+[382/772] Building CXX object tools/clang/tools/clang-installapi/CMakeFiles/clang-installapi.dir/ClangInstallAPI.cpp.o
+[383/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/PPConditionalDirectiveRecordTest.cpp.o
+[384/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/GCCVersionTest.cpp.o
+[385/772] Building CXX object tools/clang/tools/c-index-test/CMakeFiles/c-index-test.dir/core_main.cpp.o
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/tools/c-index-test/core_main.cpp:20:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:245:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  245 |   virtual bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:306:8: note:   by ‘virtual bool clang::ChainedASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’
+  306 |   bool visitInputFile(StringRef Filename, bool isSystem,
+      |        ^~~~~~~~~~~~~~
+[386/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/DistroTest.cpp.o
+[387/772] Building CXX object tools/clang/tools/clang-refactor/CMakeFiles/clang-refactor.dir/ClangRefactor.cpp.o
+[388/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/ModuleCacheTest.cpp.o
+[389/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/LexerTest.cpp.o
+[390/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/PPDependencyDirectivesTest.cpp.o
+[391/772] Building CXX object tools/clang/tools/clang-scan-deps/CMakeFiles/clang-scan-deps.dir/ClangScanDeps.cpp.o
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/ModuleDepCollector.h:19,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/DependencyScanningWorker.h:17,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/DependencyScanningTool.h:13,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/tools/clang-scan-deps/ClangScanDeps.cpp:15:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:245:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  245 |   virtual bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:306:8: note:   by ‘virtual bool clang::ChainedASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’
+  306 |   bool visitInputFile(StringRef Filename, bool isSystem,
+      |        ^~~~~~~~~~~~~~
+[392/772] Building CXX object tools/clang/tools/clang-repl/CMakeFiles/clang-repl.dir/ClangRepl.cpp.o
+[393/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/MultilibBuilderTest.cpp.o
+[394/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/SanitizerArgsTest.cpp.o
+[395/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/MultilibTest.cpp.o
+[396/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Parse/ParseHLSLRootSignatureTest.cpp.o
+[397/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/DXCModeTest.cpp.o
+[398/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/UnsafeBufferUsageTest.cpp.o
+[399/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/ArenaTest.cpp.o
+[400/772] Linking CXX shared library lib/libclang.so.21.1.1
+[401/772] Creating library symlink lib/libclang.so.21.1 lib/libclang.so
+[402/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Lex/PPCallbacksTest.cpp.o
+[403/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/DataflowAnalysisContextTest.cpp.o
+[404/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Driver/ToolChainTest.cpp.o
+[405/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/CloneDetectionTest.cpp.o
+[406/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/MacroExpansionContextTest.cpp.o
+[407/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/CFGTest.cpp.o
+[408/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/CFGMatchSwitchTest.cpp.o
+[409/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/CachedConstAccessorsLatticeTest.cpp.o
+[410/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/CFGDominatorTree.cpp.o
+[411/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/ASTOpsTest.cpp.o
+[412/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/MapLatticeTest.cpp.o
+[413/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/DeterminismTest.cpp.o
+[414/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/LoggerTest.cpp.o
+[415/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/IntervalPartitionTest.cpp.o
+[416/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/DebugSupportTest.cpp.o
+[417/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/ChromiumCheckModelTest.cpp.o
+[418/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/ExprMutationAnalyzerTest.cpp.o
+[419/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/DataflowEnvironmentTest.cpp.o
+[420/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/RecordOpsTest.cpp.o
+[421/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/MatchSwitchTest.cpp.o
+[422/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/ValueTest.cpp.o
+[423/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/SimplifyConstraintsTest.cpp.o
+[424/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/SmartPointerAccessorCachingTest.cpp.o
+[425/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/MultiVarConstantPropagationTest.cpp.o
+[426/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/SingleVarConstantPropagationTest.cpp.o
+[427/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/AnalyzerOptionsTest.cpp.o
+[428/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/SignAnalysisTest.cpp.o
+[429/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/APSIntTypeTest.cpp.o
+[430/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/TestingSupport.cpp.o
+[431/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/BlockEntranceCallbackTest.cpp.o
+[432/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/TestingSupportTest.cpp.o
+[433/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/ConflictingEvalCallsTest.cpp.o
+[434/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/ExprEngineVisitTest.cpp.o
+[435/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/CallEventTest.cpp.o
+[436/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/TransferBranchTest.cpp.o
+[437/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/MemRegionDescriptiveNameTest.cpp.o
+[438/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/NoStateChangeFuncVisitorTest.cpp.o
+[439/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/ObjcBug-124477.cpp.o
+[440/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/CallDescriptionTest.cpp.o
+[441/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/WatchedLiteralsSolverTest.cpp.o
+[442/772] Building CXX object tools/clang/lib/ASTMatchers/Dynamic/CMakeFiles/obj.clangDynamicASTMatchers.dir/Registry.cpp.o
+[443/772] Linking CXX static library lib/libclangDynamicASTMatchers.a
+[444/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/FalsePositiveRefutationBRVisitorTest.cpp.o
+[445/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/BugReportInterestingnessTest.cpp.o
+[446/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/UncheckedOptionalAccessModelTest.cpp.o
+[447/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/Z3CrosscheckOracleTest.cpp.o
+[448/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/SValSimplifyerTest.cpp.o
+[449/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/ParamRegionTest.cpp.o
+[450/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/IsCLibraryFunctionTest.cpp.o
+[451/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/TestReturnValueUnderConstruction.cpp.o
+[452/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/TypeErasedDataflowAnalysisTest.cpp.o
+[453/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/RegisterCustomCheckersTest.cpp.o
+[454/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ByteCode/BitcastBuffer.cpp.o
+[455/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/SValTest.cpp.o
+[456/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/SymbolReaperTest.cpp.o
+[457/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/ASTMatchers/ASTMatchersInternalTest.cpp.o
+[458/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/StoreTest.cpp.o
+[459/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/StaticAnalyzer/RangeSetTest.cpp.o
+[460/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/ASTMatchers/Dynamic/VariantValueTest.cpp.o
+[461/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/ASTMatchers/GtestMatchersTest.cpp.o
+[462/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/ASTMatchers/Dynamic/RegistryTest.cpp.o
+[463/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Analysis/FlowSensitive/TransferTest.cpp.o
+[464/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ASTVectorTest.cpp.o
+[465/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/ASTMatchers/Dynamic/ParserTest.cpp.o
+[466/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ASTDumperTest.cpp.o
+[467/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ASTExprTest.cpp.o
+[468/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ByteCode/Descriptor.cpp.o
+[469/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ByteCode/toAPValue.cpp.o
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/AST/ByteCode/toAPValue.cpp: In member function ‘virtual void ToAPValue_Pointers_Test::TestBody()’:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/AST/ByteCode/toAPValue.cpp:97:20: warning: possibly dangling reference to a temporary [-Wdangling-reference]
+   97 |     const Pointer &GP = getGlobalPtr("arrp").deref<Pointer>();
+      |                    ^~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/AST/ByteCode/toAPValue.cpp:97:60: note: the temporary was destroyed at the end of the full expression ‘ToAPValue_Pointers_Test::TestBody()::<lambda(const char*)>(((const char*)"arrp")).clang::interp::Pointer::deref<clang::interp::Pointer>()’
+   97 |     const Pointer &GP = getGlobalPtr("arrp").deref<Pointer>();
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+[470/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ASTImporterFixtures.cpp.o
+[471/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ASTContextParentMapTest.cpp.o
+[472/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/CommentTextTest.cpp.o
+[473/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ASTImporterObjCTest.cpp.o
+[474/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/CommentParser.cpp.o
+[475/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/CommentLexer.cpp.o
+[476/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/EvaluateAsRValueTest.cpp.o
+[477/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ASTTypeTraitsTest.cpp.o
+[478/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ExternalASTSourceTest.cpp.o
+[479/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/AttrTest.cpp.o
+[480/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ConceptPrinterTest.cpp.o
+[481/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ASTImporterVisibilityTest.cpp.o
+[482/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/DeclBaseTest.cpp.o
+[483/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/DeclTest.cpp.o
+[484/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/ASTMatchers/ASTMatchersNodeTest.cpp.o
+[485/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/DataCollectionTest.cpp.o
+[486/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ASTImporterODRStrategiesTest.cpp.o
+[487/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/DeclPrinterTest.cpp.o
+[488/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ASTTraverserTest.cpp.o
+[489/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/RandstructTest.cpp.o
+[490/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ProfilingTest.cpp.o
+[491/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/NamedDeclPrinterTest.cpp.o
+[492/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/UnresolvedSetTest.cpp.o
+[493/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ASTImporterGenericRedeclTest.cpp.o
+[494/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/ASTMatchers/ASTMatchersNarrowingTest.cpp.o
+[495/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/CommentHandlerTest.cpp.o
+[496/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/RawCommentForDeclTest.cpp.o
+[497/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/CrossTU/CrossTranslationUnitTest.cpp.o
+[498/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/SizelessTypesTest.cpp.o
+[499/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/CastExprTest.cpp.o
+[500/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/HeaderIncludesTest.cpp.o
+[501/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/HeaderAnalysisTest.cpp.o
+[502/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/DiagnosticsYamlTest.cpp.o
+[503/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/DependencyScanning/DependencyScanningFilesystemTest.cpp.o
+[504/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/ASTSelectionTest.cpp.o
+[505/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/ExecutionTest.cpp.o
+[506/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/CompilationDatabaseTest.cpp.o
+[507/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/TemplateNameTest.cpp.o
+[508/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/TypePrinterTest.cpp.o
+[509/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/StandardLibraryTest.cpp.o
+[510/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/StmtPrinterTest.cpp.o
+[511/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/RecursiveASTVisitorTest.cpp.o
+[512/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/FixItTest.cpp.o
+[513/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/QualTypeNamesTest.cpp.o
+[514/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/LookupTest.cpp.o
+[515/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/ASTMatchers/ASTMatchersTraversalTest.cpp.o
+[516/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/BitfieldInitializer.cpp.o
+[517/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/SourceLocationTest.cpp.o
+[518/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/StructuralEquivalenceTest.cpp.o
+[519/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/DependencyScanning/DependencyScannerTest.cpp.o
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/ModuleDepCollector.h:19,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/DependencyScanningWorker.h:17,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Tooling/DependencyScanning/DependencyScanningTool.h:13,
+                 from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Tooling/DependencyScanning/DependencyScannerTest.cpp:17:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:245:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  245 |   virtual bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:306:8: note:   by ‘virtual bool clang::ChainedASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’
+  306 |   bool visitInputFile(StringRef Filename, bool isSystem,
+      |        ^~~~~~~~~~~~~~
+[520/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/CXXBoolLiteralExpr.cpp.o
+[521/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/Class.cpp.o
+[522/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/CXXMemberCall.cpp.o
+[523/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/Concept.cpp.o
+[524/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/ConstructExpr.cpp.o
+[525/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/CXXMethodDecl.cpp.o
+[526/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/LexicallyOrderedRecursiveASTVisitorTest.cpp.o
+[527/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RangeSelectorTest.cpp.o
+[528/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/Attr.cpp.o
+[529/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/DeductionGuide.cpp.o
+[530/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/CXXOperatorCallExprTraverser.cpp.o
+[531/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/ImplicitCtorInitializer.cpp.o
+[532/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/DeclRefExpr.cpp.o
+[533/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/ImplicitCtor.cpp.o
+[534/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/IntegerLiteral.cpp.o
+[535/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/InitListExprPreOrder.cpp.o
+[536/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/InitListExprPreOrderNoQueue.cpp.o
+[537/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/LambdaDefaultCapture.cpp.o
+[538/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/LambdaTemplateParams.cpp.o
+[539/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/ParenExpr.cpp.o
+[540/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/TraversalScope.cpp.o
+[541/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/LambdaExpr.cpp.o
+[542/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/MemberPointerTypeLoc.cpp.o
+[543/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/NestedNameSpecifiers.cpp.o
+[544/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/TemplateArgumentLocTraverser.cpp.o
+[545/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/CallbacksLeaf.cpp.o
+[546/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RewriterTest.cpp.o
+[547/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTestDeclVisitor.cpp.o
+[548/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTestTypeLocVisitor.cpp.o
+[549/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/InitListExprPostOrder.cpp.o
+[550/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/CallbacksUnaryOperator.cpp.o
+[551/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/CallbacksCompoundAssignOperator.cpp.o
+[552/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/InitListExprPostOrderNoQueue.cpp.o
+[553/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RefactoringActionRulesTest.cpp.o
+[554/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/ReplacementsYamlTest.cpp.o
+[555/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/CallbacksCallExpr.cpp.o
+[556/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTests/CallbacksBinaryOperator.cpp.o
+[557/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/FixedPointString.cpp.o
+[558/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/Syntax/MutationsTest.cpp.o
+[559/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AST/ASTImporterTest.cpp.o
+[560/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/Syntax/TreeTestBase.cpp.o
+[561/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/Syntax/SynthesisTest.cpp.o
+[562/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/ParsedSourceLocationTest.cpp.o
+[563/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/CompilerInstanceTest.cpp.o
+[564/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RefactoringCallbacksTest.cpp.o
+[565/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RefactoringTest.cpp.o
+[566/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/ASTUnitTest.cpp.o
+[567/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/RecursiveASTVisitorTestPostOrderVisitor.cpp.o
+[568/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/SourceCodeBuildersTest.cpp.o
+[569/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/Syntax/TreeTest.cpp.o
+[570/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/ToolingTest.cpp.o
+[571/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/SourceCodeTest.cpp.o
+[572/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/TextDiagnosticTest.cpp.o
+[573/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/CompilerInvocationTest.cpp.o
+[574/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/StencilTest.cpp.o
+[575/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/CodeGenActionTest.cpp.o
+[576/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/Syntax/BuildTreeTest.cpp.o
+[577/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/SearchPathTest.cpp.o
+[578/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/FrontendActionTest.cpp.o
+[579/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/PCHPreambleTest.cpp.o
+[580/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/Syntax/TokensTest.cpp.o
+[581/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/CodeGen/CheckTargetFeaturesTest.cpp.o
+[582/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/UtilsTest.cpp.o
+[583/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/OutputStreamTest.cpp.o
+[584/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Rewrite/RewriterTest.cpp.o
+[585/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/ReparseWorkingDirTest.cpp.o
+[586/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/InstallAPI/HeaderFileTest.cpp.o
+[587/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Serialization/InMemoryModuleCacheTest.cpp.o
+[588/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/DirectoryWatcher/DirectoryWatcherTest.cpp.o
+[589/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/libclang/LibclangTest.cpp.o
+[590/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/InstallAPI/FileListTest.cpp.o
+[591/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Serialization/SourceLocationEncodingTest.cpp.o
+[592/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/AllClangUnitTests.cpp.o
+[593/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Sema/ExternalSemaSourceTest.cpp.o
+[594/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Sema/SemaLookupTest.cpp.o
+[595/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Sema/CodeCompleteTest.cpp.o
+[596/772] Building CXX object tools/clang/unittests/Basic/CMakeFiles/BasicTests.dir/DarwinSDKInfoTest.cpp.o
+[597/772] Building CXX object tools/clang/unittests/Basic/CMakeFiles/BasicTests.dir/CharInfoTest.cpp.o
+[598/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Tooling/TransformerTest.cpp.o
+[599/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Sema/GslOwnerPointerInference.cpp.o
+[600/772] Building CXX object tools/clang/unittests/Basic/CMakeFiles/BasicTests.dir/OffloadArchTest.cpp.o
+[601/772] Building CXX object tools/clang/unittests/Basic/CMakeFiles/BasicTests.dir/FileEntryTest.cpp.o
+[602/772] Building CXX object tools/clang/unittests/Basic/CMakeFiles/BasicTests.dir/LineOffsetMappingTest.cpp.o
+[603/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Frontend/NoAlterCodeGenActionTest.cpp.o
+[604/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Sema/SemaNoloadLookupTest.cpp.o
+[605/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Serialization/ModuleCacheTest.cpp.o
+[606/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/CodeGen/TBAAMetadataTest.cpp.o
+[607/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/CodeGen/BufferSourceTest.cpp.o
+[608/772] Building CXX object tools/clang/unittests/Basic/CMakeFiles/BasicTests.dir/SanitizersTest.cpp.o
+[609/772] Building CXX object tools/clang/unittests/Basic/CMakeFiles/BasicTests.dir/DiagnosticTest.cpp.o
+[610/772] Building CXX object tools/clang/unittests/Basic/CMakeFiles/BasicTests.dir/FileManagerTest.cpp.o
+[611/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Serialization/PreambleInNamedModulesTest.cpp.o
+[612/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Serialization/LoadSpecLazilyTest.cpp.o
+[613/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/CodeGen/CodeGenExternalTest.cpp.o
+[614/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/BracesInserterTest.cpp.o
+[615/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/BracesRemoverTest.cpp.o
+[616/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Index/IndexTests.cpp.o
+[617/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Sema/HeuristicResolverTest.cpp.o
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Sema/HeuristicResolverTest.cpp: In instantiation of ‘void clang::{anonymous}::expectResolution(llvm::StringRef, ResolveFnT<InputNode>, const InputMatcher&, const OutputMatchers& ...) [with InputNode = clang::CXXDependentScopeMemberExpr; InputMatcher = clang::ast_matchers::internal::Matcher<clang::Stmt>; OutputMatchers = {}; ResolveFnT<InputNode> = std::function<std::vector<const clang::NamedDecl*>(const clang::HeuristicResolver*, const clang::CXXDependentScopeMemberExpr*)>]’:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Sema/HeuristicResolverTest.cpp:74:19:   required from ‘void clang::{anonymous}::expectResolution(llvm::StringRef, std::vector<const clang::NamedDecl*> (clang::HeuristicResolver::*)(const InputNode*) const, const InputMatcher&, const OutputMatchers& ...) [with InputNode = clang::CXXDependentScopeMemberExpr; InputMatcher = clang::ast_matchers::internal::Matcher<clang::Stmt>; OutputMatchers = {}]’
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Sema/HeuristicResolverTest.cpp:408:19:   required from here
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Sema/HeuristicResolverTest.cpp:50:8: warning: variable ‘OutputNodeMatches’ set but not used [-Wunused-but-set-variable]
+   50 |   auto OutputNodeMatches = [&](auto &OutputMatcher, auto &Actual) {
+      |        ^~~~~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Sema/HeuristicResolverTest.cpp: In instantiation of ‘void clang::{anonymous}::expectResolution(llvm::StringRef, ResolveFnT<InputNode>, const InputMatcher&, const OutputMatchers& ...) [with InputNode = clang::DependentScopeDeclRefExpr; InputMatcher = clang::ast_matchers::internal::Matcher<clang::Stmt>; OutputMatchers = {}; ResolveFnT<InputNode> = std::function<std::vector<const clang::NamedDecl*>(const clang::HeuristicResolver*, const clang::DependentScopeDeclRefExpr*)>]’:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Sema/HeuristicResolverTest.cpp:74:19:   required from ‘void clang::{anonymous}::expectResolution(llvm::StringRef, std::vector<const clang::NamedDecl*> (clang::HeuristicResolver::*)(const InputNode*) const, const InputMatcher&, const OutputMatchers& ...) [with InputNode = clang::DependentScopeDeclRefExpr; InputMatcher = clang::ast_matchers::internal::Matcher<clang::Stmt>; OutputMatchers = {}]’
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Sema/HeuristicResolverTest.cpp:531:19:   required from here
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Sema/HeuristicResolverTest.cpp:50:8: warning: variable ‘OutputNodeMatches’ set but not used [-Wunused-but-set-variable]
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Sema/HeuristicResolverTest.cpp: In instantiation of ‘void clang::{anonymous}::expectResolution(llvm::StringRef, ResolveFnT<InputNode>, const InputMatcher&, const OutputMatchers& ...) [with InputNode = clang::DependentNameType; InputMatcher = clang::ast_matchers::internal::BindableMatcher<clang::Decl>; OutputMatchers = {}; ResolveFnT<InputNode> = std::function<std::vector<const clang::NamedDecl*>(const clang::HeuristicResolver*, const clang::DependentNameType*)>]’:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Sema/HeuristicResolverTest.cpp:74:19:   required from ‘void clang::{anonymous}::expectResolution(llvm::StringRef, std::vector<const clang::NamedDecl*> (clang::HeuristicResolver::*)(const InputNode*) const, const InputMatcher&, const OutputMatchers& ...) [with InputNode = clang::DependentNameType; InputMatcher = clang::ast_matchers::internal::BindableMatcher<clang::Decl>; OutputMatchers = {}]’
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Sema/HeuristicResolverTest.cpp:602:19:   required from here
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Sema/HeuristicResolverTest.cpp:50:8: warning: variable ‘OutputNodeMatches’ set but not used [-Wunused-but-set-variable]
+[618/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/DefinitionBlockSeparatorTest.cpp.o
+[619/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTestJson.cpp.o
+[620/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Serialization/NoCommentsTest.cpp.o
+[621/772] Building CXX object tools/clang/unittests/Basic/CMakeFiles/BasicTests.dir/SarifTest.cpp.o
+[622/772] Building CXX object tools/clang/unittests/Basic/CMakeFiles/BasicTests.dir/SourceManagerTest.cpp.o
+[623/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/CleanupTest.cpp.o
+[624/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTestJava.cpp.o
+[625/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Support/TimeProfilerTest.cpp.o
+[626/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTestCSharp.cpp.o
+[627/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTestJS.cpp.o
+[628/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTestProto.cpp.o
+[629/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTestMacroExpansion.cpp.o
+[630/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTestSelective.cpp.o
+[631/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTestTableGen.cpp.o
+[632/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Serialization/VarDeclConstantInitTest.cpp.o
+[633/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTestObjC.cpp.o
+[634/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTestRawStrings.cpp.o
+[635/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTestTextProto.cpp.o
+[636/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTestVerilog.cpp.o
+[637/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/MatchFilePathTest.cpp.o
+[638/772] Building CXX object tools/clang/unittests/CMakeFiles/AllClangUnitTests.dir/Serialization/ForceCheckFileInputTest.cpp.o
+In file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/Serialization/ForceCheckFileInputTest.cpp:18:
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:245:16: warning: ‘virtual bool clang::ASTReaderListener::visitInputFile(llvm::StringRef, llvm::StringRef, bool, bool, bool)’ was hidden [-Woverloaded-virtual=]
+  245 |   virtual bool visitInputFile(StringRef FilenameAsRequested, StringRef Filename,
+      |                ^~~~~~~~~~~~~~
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/include/clang/Serialization/ASTReader.h:306:8: note:   by ‘virtual bool clang::ChainedASTReaderListener::visitInputFile(llvm::StringRef, bool, bool, bool)’
+  306 |   bool visitInputFile(StringRef Filename, bool isSystem,
+      |        ^~~~~~~~~~~~~~
+[639/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/SortImportsTestJS.cpp.o
+[640/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/IntegerLiteralSeparatorTest.cpp.o
+[641/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTestComments.cpp.o
+[642/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/SortImportsTestJava.cpp.o
+[643/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatReplacementTest.cpp.o
+[644/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/UsingDeclarationsSorterTest.cpp.o
+[645/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTokenSourceTest.cpp.o
+[646/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/NamespaceEndCommentsFixerTest.cpp.o
+[647/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/ObjCPropertyAttributeOrderFixerTest.cpp.o
+[648/772] Building CXX object tools/clang/unittests/libclang/CrashTests/CMakeFiles/libclangCrashTests.dir/LibclangCrashTest.cpp.o
+[649/772] Building CXX object tools/llvm-bcanalyzer/CMakeFiles/llvm-bcanalyzer.dir/llvm-bcanalyzer.cpp.o
+[650/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/MacroExpanderTest.cpp.o
+[651/772] Building CXX object tools/llvm-cxxfilt/CMakeFiles/llvm-cxxfilt.dir/llvm-cxxfilt-driver.cpp.o
+[652/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/SortIncludesTest.cpp.o
+[653/772] Building CXX object tools/llvm-cxxfilt/CMakeFiles/llvm-cxxfilt.dir/llvm-cxxfilt.cpp.o
+[654/772] Building CXX object tools/llvm-dwarfdump/CMakeFiles/llvm-dwarfdump.dir/SectionSizes.cpp.o
+[655/772] Building CXX object tools/llvm-as/CMakeFiles/llvm-as.dir/llvm-as.cpp.o
+[656/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/MacroCallReconstructorTest.cpp.o
+[657/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/QualifierFixerTest.cpp.o
+[658/772] Building CXX object tools/llvm-cat/CMakeFiles/llvm-cat.dir/llvm-cat.cpp.o
+[659/772] Building CXX object tools/llvm-ifs/CMakeFiles/llvm-ifs.dir/llvm-ifs-driver.cpp.o
+[660/772] Building CXX object tools/llvm-ifs/CMakeFiles/llvm-ifs.dir/ErrorCollector.cpp.o
+[661/772] Building CXX object tools/llvm-dwarfdump/CMakeFiles/llvm-dwarfdump.dir/Statistics.cpp.o
+[662/772] Building CXX object tools/llvm-mc/CMakeFiles/llvm-mc.dir/Disassembler.cpp.o
+[663/772] Building CXX object tools/llvm-modextract/CMakeFiles/llvm-modextract.dir/llvm-modextract.cpp.o
+[664/772] Building CXX object tools/llc/CMakeFiles/llc.dir/llc.cpp.o
+[665/772] Building CXX object tools/llvm-ifs/CMakeFiles/llvm-ifs.dir/llvm-ifs.cpp.o
+[666/772] Building CXX object tools/llvm-dis/CMakeFiles/llvm-dis.dir/llvm-dis.cpp.o
+[667/772] Building CXX object tools/llvm-dwarfdump/CMakeFiles/llvm-dwarfdump.dir/llvm-dwarfdump.cpp.o
+[668/772] Building CXX object tools/llvm-mc/CMakeFiles/llvm-mc.dir/llvm-mc.cpp.o
+[669/772] Building CXX object tools/llvm-link/CMakeFiles/llvm-link.dir/llvm-link.cpp.o
+[670/772] Linking CXX executable bin/llvm-objcopy
+[671/772] Building CXX object tools/clang/unittests/Interpreter/CMakeFiles/ClangReplInterpreterTests.dir/IncrementalCompilerBuilderTest.cpp.o
+[672/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/PrettyBuiltinDumper.cpp.o
+[673/772] Building CXX object tools/llc/CMakeFiles/llc.dir/NewPMDriver.cpp.o
+[674/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/PrettyClassDefinitionDumper.cpp.o
+[675/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/PrettyClassLayoutGraphicalDumper.cpp.o
+[676/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/BytesOutputStyle.cpp.o
+[677/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/PrettyCompilandDumper.cpp.o
+[678/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/PrettyEnumDumper.cpp.o
+[679/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/PrettyExternalSymbolDumper.cpp.o
+[680/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/ExplainOutputStyle.cpp.o
+[681/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/PdbYaml.cpp.o
+[682/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/PrettyTypedefDumper.cpp.o
+[683/772] Building CXX object tools/clang/unittests/Interpreter/ExceptionTests/CMakeFiles/ClangReplInterpreterExceptionTests.dir/InterpreterExceptionTest.cpp.o
+[684/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/PrettyFunctionDumper.cpp.o
+[685/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/PrettyVariableDumper.cpp.o
+[686/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/MinimalSymbolDumper.cpp.o
+[687/772] Linking CXX executable bin/llvm-rc
+[688/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/PrettyTypeDumper.cpp.o
+[689/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/StreamUtil.cpp.o
+[690/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/MinimalTypeDumper.cpp.o
+[691/772] Building CXX object tools/llvm-symbolizer/CMakeFiles/llvm-symbolizer.dir/llvm-symbolizer-driver.cpp.o
+[692/772] Building CXX object tools/clang/unittests/Interpreter/CMakeFiles/ClangReplInterpreterTests.dir/IncrementalProcessingTest.cpp.o
+[693/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/TypeReferenceTracker.cpp.o
+[694/772] Building CXX object tools/llvm-lto2/CMakeFiles/llvm-lto2.dir/llvm-lto2.cpp.o
+[695/772] Building CXX object tools/clang/unittests/Interpreter/CMakeFiles/ClangReplInterpreterTests.dir/CodeCompletionTest.cpp.o
+[696/772] Building CXX object tools/clang/unittests/Interpreter/CMakeFiles/ClangReplInterpreterTests.dir/InterpreterExtensionsTest.cpp.o
+[697/772] Building CXX object tools/obj2yaml/CMakeFiles/obj2yaml.dir/archive2yaml.cpp.o
+[698/772] Building CXX object tools/obj2yaml/CMakeFiles/obj2yaml.dir/obj2yaml.cpp.o
+[699/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/ConfigParseTest.cpp.o
+[700/772] Building CXX object tools/llvm-readtapi/CMakeFiles/llvm-readtapi.dir/llvm-readtapi.cpp.o
+[701/772] Building CXX object tools/obj2yaml/CMakeFiles/obj2yaml.dir/minidump2yaml.cpp.o
+[702/772] Building CXX object tools/obj2yaml/CMakeFiles/obj2yaml.dir/coff2yaml.cpp.o
+[703/772] Building CXX object tools/obj2yaml/CMakeFiles/obj2yaml.dir/offload2yaml.cpp.o
+[704/772] Linking CXX static library lib/libLLVMOptDriver.a
+[705/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/YAMLOutputStyle.cpp.o
+[706/772] Building CXX object tools/llvm-symbolizer/CMakeFiles/llvm-symbolizer.dir/llvm-symbolizer.cpp.o
+[707/772] Building CXX object tools/opt/CMakeFiles/opt.dir/opt.cpp.o
+[708/772] Building CXX object tools/clang/unittests/Interpreter/CMakeFiles/ClangReplInterpreterTests.dir/InterpreterTest.cpp.o
+[709/772] Building CXX object tools/llvm-readtapi/CMakeFiles/llvm-readtapi.dir/DiffEngine.cpp.o
+[710/772] Building CXX object tools/obj2yaml/CMakeFiles/obj2yaml.dir/dwarf2yaml.cpp.o
+[711/772] Building CXX object tools/obj2yaml/CMakeFiles/obj2yaml.dir/dxcontainer2yaml.cpp.o
+[712/772] Building CXX object tools/obj2yaml/CMakeFiles/obj2yaml.dir/xcoff2yaml.cpp.o
+[713/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/llvm-pdbutil.cpp.o
+[714/772] Building CXX object tools/obj2yaml/CMakeFiles/obj2yaml.dir/wasm2yaml.cpp.o
+[715/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/FormatTest.cpp.o
+[716/772] Building CXX object tools/llvm-pdbutil/CMakeFiles/llvm-pdbutil.dir/DumpOutputStyle.cpp.o
+[717/772] Building CXX object tools/yaml2obj/CMakeFiles/yaml2obj.dir/yaml2obj.cpp.o
+[718/772] Building CXX object tools/obj2yaml/CMakeFiles/obj2yaml.dir/macho2yaml.cpp.o
+[719/772] Linking CXX executable bin/apinotes-test
+[720/772] Linking CXX executable bin/llvm-profdata
+[721/772] Linking CXX executable bin/clang-format
+[722/772] Linking CXX executable bin/clang-offload-bundler
+[723/772] Linking CXX executable bin/clang-fuzzer-dictionary
+[724/772] Linking CXX executable bin/clang-offload-packager
+[725/772] Linking CXX executable bin/llvm-ar
+[726/772] Building CXX object tools/obj2yaml/CMakeFiles/obj2yaml.dir/elf2yaml.cpp.o
+[727/772] Linking CXX executable tools/clang/unittests/Basic/BasicTests
+[728/772] Building CXX object tools/clang/unittests/Format/CMakeFiles/FormatTests.dir/TokenAnnotatorTest.cpp.o
+[729/772] Linking CXX shared module lib/CheckerDependencyHandlingAnalyzerPlugin.so
+[730/772] Linking CXX shared module lib/CheckerOptionHandlingAnalyzerPlugin.so
+[731/772] Linking CXX shared module lib/SampleAnalyzerPlugin.so
+[732/772] Linking CXX executable tools/clang/unittests/Format/FormatTests
+[733/772] Linking CXX executable tools/clang/unittests/libclang/CrashTests/libclangCrashTests
+[734/772] Linking CXX executable bin/llvm-bcanalyzer
+[735/772] Linking CXX executable bin/diagtool
+[736/772] Linking CXX executable bin/llvm-cxxfilt
+[737/772] Linking CXX executable bin/llvm-as
+[738/772] Linking CXX executable bin/llvm-dis
+[739/772] Linking CXX executable bin/llvm-cat
+[740/772] Linking CXX executable bin/llvm-ifs
+[741/772] Linking CXX executable bin/llvm-link
+[742/772] Linking CXX executable bin/llvm-dwarfdump
+[743/772] Linking CXX executable bin/llvm-mc
+[744/772] Generating ../../bin/llvm-strip
+[745/772] Linking CXX executable bin/llvm-modextract
+[746/772] Generating ../../bin/llvm-windres
+[747/772] Generating ../../bin/llvm-readelf
+[748/772] Linking CXX executable bin/clang-sycl-linker
+[749/772] Linking CXX executable bin/clang-scan-deps
+[750/772] Linking CXX executable bin/clang-diff
+[751/772] Linking CXX executable bin/c-index-test
+[752/772] Linking CXX executable bin/clang-extdef-mapping
+[753/772] Linking CXX executable bin/llvm-readtapi
+[754/772] Linking CXX executable bin/clang-refactor
+[755/772] Linking CXX executable bin/clang-installapi
+[756/772] Linking CXX executable bin/llvm-pdbutil
+[757/772] Linking CXX executable bin/clang-linker-wrapper
+[758/772] Linking CXX executable bin/yaml2obj
+[759/772] Linking CXX executable bin/llvm-symbolizer
+[760/772] Linking CXX executable bin/obj2yaml
+[761/772] Linking CXX executable bin/clang-import-test
+[762/772] Linking CXX executable bin/llvm-lto
+[763/772] Linking CXX executable bin/clang-nvlink-wrapper
+[764/772] Linking CXX executable bin/clang-check
+[765/772] Linking CXX executable bin/llc
+[766/772] Linking CXX executable bin/llvm-lto2
+[767/772] Linking CXX executable bin/opt
+[768/772] Linking CXX executable bin/clang-repl
+[769/772] Linking CXX executable tools/clang/unittests/Interpreter/ClangReplInterpreterTests
+[770/772] Linking CXX executable tools/clang/unittests/Interpreter/ExceptionTests/ClangReplInterpreterExceptionTests
+[771/772] Linking CXX executable tools/clang/unittests/AllClangUnitTests
+[771/772] Running the Clang regression tests
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using clang: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find cir-opt in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using ld.lld: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/ld.lld
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using lld-link: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/lld-link
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using ld64.lld: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/ld64.lld
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using wasm-ld: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/wasm-ld
+-- Testing: 21991 tests, 20 workers --
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 
+FAIL: Clang :: Index/targeted-annotation.c (13577 of 21991)
+******************** TEST 'Clang :: Index/targeted-annotation.c' FAILED ********************
+Exit Code: 2
+
+Command Output (stderr):
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-annotation.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h # RUN: at line 8
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-annotation.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h
+env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -test-annotate-tokens=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:1:7:1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-annotation.c.tmp.h     -Xclang -error-on-deserialized-decl=NestedVar1      -Xclang -error-on-deserialized-decl=TopVar    | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -check-prefix=LOCAL # RUN: at line 9
++ env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -test-annotate-tokens=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:1:7:1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-annotation.c.tmp.h -Xclang -error-on-deserialized-decl=NestedVar1 -Xclang -error-on-deserialized-decl=TopVar
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -check-prefix=LOCAL
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:11:12: error: 'TopVar' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+Number FIX-ITs = 0
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:1: note: in file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:
+Number FIX-ITs = 0
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:5:10: note: in file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:5:
+Number FIX-ITs = 0
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:11:12: error: 'TopVar' was deserialized
+Number FIX-ITs = 0
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:1: note: in file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:
+Number FIX-ITs = 0
+FileCheck error: '<stdin>' is empty.
+FileCheck command line:  /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -check-prefix=LOCAL
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 
+FAIL: Clang :: Index/targeted-cursor.c (13580 of 21991)
+******************** TEST 'Clang :: Index/targeted-cursor.c' FAILED ********************
+Exit Code: 2
+
+Command Output (stderr):
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-cursor.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h # RUN: at line 8
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-cursor.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h
+env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -cursor-at=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c:5:10 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-cursor.c.tmp.h     -Xclang -error-on-deserialized-decl=NestedVar1      -Xclang -error-on-deserialized-decl=TopVar    | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -check-prefix=LOCAL-CURSOR1 # RUN: at line 9
++ env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -cursor-at=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c:5:10 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-cursor.c.tmp.h -Xclang -error-on-deserialized-decl=NestedVar1 -Xclang -error-on-deserialized-decl=TopVar
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -check-prefix=LOCAL-CURSOR1
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:11:12: error: 'TopVar' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+FileCheck error: '<stdin>' is empty.
+FileCheck command line:  /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -check-prefix=LOCAL-CURSOR1
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 
+FAIL: Clang :: Index/targeted-file-refs.c (13581 of 21991)
+******************** TEST 'Clang :: Index/targeted-file-refs.c' FAILED ********************
+Exit Code: 2
+
+Command Output (stderr):
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-file-refs.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h -Xclang -detailed-preprocessing-record # RUN: at line 8
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-file-refs.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h -Xclang -detailed-preprocessing-record
+env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -file-refs-at=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c:5:17 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-file-refs.c.tmp.h     -Xclang -error-on-deserialized-decl=NestedVar1      -Xclang -error-on-deserialized-decl=TopVar    | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -check-prefix=LOCAL # RUN: at line 9
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -check-prefix=LOCAL
++ env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -file-refs-at=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c:5:17 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-file-refs.c.tmp.h -Xclang -error-on-deserialized-decl=NestedVar1 -Xclang -error-on-deserialized-decl=TopVar
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:11:12: error: 'TopVar' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+FileCheck error: '<stdin>' is empty.
+FileCheck command line:  /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -check-prefix=LOCAL
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60
+FAIL: Clang :: Modules/compare-record.c (14083 of 21991)
+******************** TEST 'Clang :: Modules/compare-record.c' FAILED ********************
+Exit Code: 1
+
+Command Output (stderr):
+--
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp # RUN: at line 1
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp
+split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Modules/compare-record.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp # RUN: at line 2
++ split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Modules/compare-record.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp
+echo "#define FIRST" >> /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/first.h # RUN: at line 5
++ echo '#define FIRST'
+cat /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/test.c        >> /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/first.h # RUN: at line 6
++ cat /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/test.c
+echo "#undef FIRST"  >> /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/first.h # RUN: at line 7
++ echo '#undef FIRST'
+echo "#define SECOND" >> /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/second.h # RUN: at line 10
++ echo '#define SECOND'
+cat /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/test.c         >> /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/second.h # RUN: at line 11
++ cat /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/test.c
+echo "#undef SECOND"  >> /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/second.h # RUN: at line 12
++ echo '#undef SECOND'
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -fsyntax-only -x objective-c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/first.h -fblocks -fobjc-arc # RUN: at line 15
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -fsyntax-only -x objective-c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/first.h -fblocks -fobjc-arc
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -fsyntax-only -x objective-c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/second.h -fblocks -fobjc-arc # RUN: at line 16
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -fsyntax-only -x objective-c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/second.h -fblocks -fobjc-arc
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -I/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include -verify /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/test.c -fblocks -fobjc-arc             -fmodules -fimplicit-module-maps -fmodules-cache-path=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/modules.cache # RUN: at line 19
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -I/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include -verify /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/test.c -fblocks -fobjc-arc -fmodules -fimplicit-module-maps -fmodules-cache-path=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/modules.cache
+error: 'expected-error' diagnostics seen but not expected: 
+  File /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/second-nested-struct.h Line 10: 'IndirectStruct::mismatchingField' from module 'Second' is not present in definition of 'struct IndirectStruct' in module 'First.Hidden'
+error: 'expected-note' diagnostics seen but not expected: 
+  File /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Modules/Output/compare-record.c.tmp/include/first-nested-struct.h Line 10: declaration of 'mismatchingField' does not match
+2 errors generated.
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70
+FAIL: Clang :: PCH/ignored-pch.c (16586 of 21991)
+******************** TEST 'Clang :: PCH/ignored-pch.c' FAILED ********************
+Exit Code: 1
+
+Command Output (stdout):
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+
+--
+Command Output (stderr):
+--
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 1
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 2
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 3
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 4
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 5
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 7
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 8
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -emit-ast -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 9
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -emit-ast -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 10
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 11
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 14
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 15
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 16
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 17
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 18
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 20
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -emit-ast /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 21
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -emit-ast /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 22
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll': No such file or directory
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 26
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -building-pch-with-obj -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 27
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -building-pch-with-obj -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -building-pch-with-obj -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 28
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -building-pch-with-obj -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 29
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 30
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 33
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fallow-pch-with-compiler-errors -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 34
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fallow-pch-with-compiler-errors -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -fallow-pch-with-compiler-errors -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 35
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -fallow-pch-with-compiler-errors -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 36
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 37
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 40
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fallow-pch-with-different-modules-cache-path -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 41
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fallow-pch-with-different-modules-cache-path -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -ignore-pch -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -Xclang -fallow-pch-with-different-modules-cache-path -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 42
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -ignore-pch -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -Xclang -fallow-pch-with-different-modules-cache-path -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 43
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 44
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 47
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -fpch-codegen -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 48
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -fpch-codegen -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -fpch-codegen -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 49
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -fpch-codegen -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 50
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 51
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 54
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -fpch-debuginfo -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 55
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -fpch-debuginfo -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -fpch-debuginfo -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 56
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -fpch-debuginfo -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 57
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 58
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 61
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -fpch-instantiate-templates -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 62
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -fpch-instantiate-templates -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -fpch-instantiate-templates -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 63
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -fpch-instantiate-templates -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 64
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 65
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 68
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fno-pch-timestamp -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 69
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fno-pch-timestamp -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -fno-pch-timestamp -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 70
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -fno-pch-timestamp -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 71
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 72
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 75
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fno-validate-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 76
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -fno-validate-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -fno-validate-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 77
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -fno-validate-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 78
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 79
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 82
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -relocatable-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 83
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -relocatable-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -relocatable-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 84
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -relocatable-pch -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 85
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 86
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 89
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -pch-through-hdrstop-create -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 90
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -ignore-pch -Xclang -pch-through-hdrstop-create -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -pch-through-hdrstop-use -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 91
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -S -emit-llvm /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -ignore-pch -Xclang -pch-through-hdrstop-use -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 92
++ not ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+ls: cannot access '/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch': No such file or directory
+ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 93
++ ls /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll # RUN: at line 97
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.ll
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch # RUN: at line 98
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -x c-header /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/Inputs/ignored-pch.h -o /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -Xclang -ast-dump-all -c | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck --check-prefix=CHECK-AST-PCH /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c # RUN: at line 99
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c -include-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/ignored-pch.c.tmp.pch -Xclang -ast-dump-all -c
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck --check-prefix=CHECK-AST-PCH /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c:102:19: error: CHECK-AST-PCH: expected string not found in input
+// CHECK-AST-PCH: <undeserialized declarations>
+                  ^
+<stdin>:1:1: note: scanning from here
+TranslationUnitDecl 0x5ffd75d09188 <<invalid sloc>> <invalid sloc>
+^
+<stdin>:1:53: note: possible intended match here
+TranslationUnitDecl 0x5ffd75d09188 <<invalid sloc>> <invalid sloc>
+                                                    ^
+
+Input file: <stdin>
+Check file: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/ignored-pch.c
+
+-dump-input=help explains the following input dump.
+
+Input was:
+<<<<<<
+             1: TranslationUnitDecl 0x5ffd75d09188 <<invalid sloc>> <invalid sloc> 
+check:102'0     X~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ error: no match found
+check:102'1                                                         ?               possible intended match
+             2: |-TypedefDecl 0x5ffd75d0a0f0 <<invalid sloc>> <invalid sloc> implicit __int128_t '__int128' 
+check:102'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             3: | `-BuiltinType 0x5ffd75d09750 '__int128' 
+check:102'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             4: |-TypedefDecl 0x5ffd75d32c30 <<invalid sloc>> <invalid sloc> implicit __uint128_t 'unsigned __int128' 
+check:102'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             5: | `-BuiltinType 0x5ffd75d09770 'unsigned __int128' 
+check:102'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             6: |-TypedefDecl 0x5ffd75d09ca0 <<invalid sloc>> <invalid sloc> implicit __NSConstantString 'struct __NSConstantString_tag' 
+check:102'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             .
+             .
+             .
+>>>>>>
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90.. 
+********************
+Failed Tests (5):
+  Clang :: Index/targeted-annotation.c
+  Clang :: Index/targeted-cursor.c
+  Clang :: Index/targeted-file-refs.c
+  Clang :: Modules/compare-record.c
+  Clang :: PCH/ignored-pch.c
+
+
+Testing Time: 123.54s
+
+Total Discovered Tests: 47751
+  Skipped          :     4 (0.01%)
+  Unsupported      :  3386 (7.09%)
+  Passed           : 44327 (92.83%)
+  Expectedly Failed:    29 (0.06%)
+  Failed           :     5 (0.01%)
+FAILED: [code=1] tools/clang/test/CMakeFiles/check-clang /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CMakeFiles/check-clang 
+cd /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test && /usr/bin/python3.12 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/./bin/llvm-lit -sv /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test
+ninja: build stopped: subcommand failed.
+CHECK_CLANG_EXIT=1

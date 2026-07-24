@@ -1,0 +1,3 @@
+docs/test_logs/phase_3_resident_final/cases/uneval_sizeof_address.c:1:12: warning: emitting hidden COMDAT fallback definition for C99 inline function 'f' [-Wc99-inline-fallback]
+    1 | inline int f(int x) { return x + 1; }
+      |            ^

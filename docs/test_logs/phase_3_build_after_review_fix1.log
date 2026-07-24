@@ -1,0 +1,9 @@
+[1/9] Building CXX object tools/clang/lib/Basic/CMakeFiles/obj.clangBasic.dir/Diagnostic.cpp.o
+[2/9] Linking CXX static library lib/libclangBasic.a
+[3/9] Building CXX object tools/clang/lib/Sema/CMakeFiles/obj.clangSema.dir/Sema.cpp.o
+[4/9] Linking CXX static library lib/libclangSema.a
+[5/9] Linking CXX shared library lib/libclang.so.21.1.1
+[6/9] Creating library symlink lib/libclang.so.21.1 lib/libclang.so
+[7/9] Linking CXX executable bin/c-index-test
+[8/9] Linking CXX executable bin/clang-21
+[9/9] Creating executable symlink bin/clang

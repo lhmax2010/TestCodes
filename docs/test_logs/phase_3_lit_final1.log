@@ -1,0 +1,183 @@
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using clang: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find apinotes-test in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find c-index-test in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find cir-opt in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-diff in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-format in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-repl in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-offload-packager in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-scan-deps in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-installapi in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find opt in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find llvm-ifs in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find yaml2obj in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-linker-wrapper in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-nvlink-wrapper in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-sycl-linker in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find llvm-lto in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find llvm-lto2 in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find llvm-profdata in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find llvm-readtapi in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find clang-check in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using ld.lld: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/ld.lld
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using lld-link: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/lld-link
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using ld64.lld: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/ld64.lld
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using wasm-ld: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/wasm-ld
+-- Testing: 6 tests, 6 workers --
+Testing: 
+FAIL: Clang :: Sema/c99-inline-fallback-location.c (1 of 6)
+******************** TEST 'Clang :: Sema/c99-inline-fallback-location.c' FAILED ********************
+Exit Code: 127
+
+Command Output (stderr):
+--
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Sema/Output/c99-inline-fallback-location.c.tmp && split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-location.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Sema/Output/c99-inline-fallback-location.c.tmp # RUN: at line 3
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Sema/Output/c99-inline-fallback-location.c.tmp
++ split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-location.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Sema/Output/c99-inline-fallback-location.c.tmp
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Sema/Output/c99-inline-fallback-location.c.script: line 1: split-file: command not found
+
+--
+
+********************
+Testing:  0.. 10.
+FAIL: Clang :: CodeGen/c99-inline-fallback.c (2 of 6)
+******************** TEST 'Clang :: CodeGen/c99-inline-fallback.c' FAILED ********************
+Exit Code: 127
+
+Command Output (stderr):
+--
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp && split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp # RUN: at line 3
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp
++ split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.tmp
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback.c.script: line 1: split-file: command not found
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30
+FAIL: Clang :: PCH/c99-inline-fallback.c (3 of 6)
+******************** TEST 'Clang :: PCH/c99-inline-fallback.c' FAILED ********************
+Exit Code: 127
+
+Command Output (stderr):
+--
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/c99-inline-fallback.c.tmp && split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/c99-inline-fallback.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/c99-inline-fallback.c.tmp # RUN: at line 3
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/c99-inline-fallback.c.tmp
++ split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/c99-inline-fallback.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/c99-inline-fallback.c.tmp
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/PCH/Output/c99-inline-fallback.c.script: line 1: split-file: command not found
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 
+FAIL: Clang :: CodeGen/c99-inline-fallback-release.c (4 of 6)
+******************** TEST 'Clang :: CodeGen/c99-inline-fallback-release.c' FAILED ********************
+Exit Code: 127
+
+Command Output (stderr):
+--
+rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback-release.c.tmp && split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-release.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback-release.c.tmp # RUN: at line 3
++ rm -rf /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback-release.c.tmp
++ split-file /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-release.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback-release.c.tmp
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/CodeGen/Output/c99-inline-fallback-release.c.script: line 1: split-file: command not found
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.
+FAIL: Clang :: Sema/c99-inline-fallback-static.c (5 of 6)
+******************** TEST 'Clang :: Sema/c99-inline-fallback-static.c' FAILED ********************
+Exit Code: 1
+
+Command Output (stderr):
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -std=c11 -fsyntax-only -Wc99-inline-static    -Wno-static-in-inline -DTEST_MUTABLE /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-static.c -verify=mutable # RUN: at line 3
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -cc1 -internal-isystem /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/lib/clang/21/include -nostdsysteminc -std=c11 -fsyntax-only -Wc99-inline-static -Wno-static-in-inline -DTEST_MUTABLE /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-static.c -verify=mutable
+error: 'mutable-warning' diagnostics seen but not expected: 
+  File /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-static.c Line 35: non-constant static local variable in inline function may be different in different files
+  File /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-static.c Line 40: non-constant static local variable in inline function may be different in different files
+error: 'mutable-note' diagnostics seen but not expected: 
+  File /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-static.c Line 34: use 'static' to give inline function 'local_mutable' internal linkage
+  File /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-static.c Line 39: use 'static' to give inline function 'local_thread' internal linkage
+4 errors generated.
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80
+FAIL: Clang :: Driver/c99-inline-fallback.c (6 of 6)
+******************** TEST 'Clang :: Driver/c99-inline-fallback.c' FAILED ********************
+Exit Code: 1
+
+Command Output (stderr):
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -### -std=c11 -fc99-inline-fallback -c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c 2>&1    | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c --check-prefix=FEATURE # RUN: at line 3
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -### -std=c11 -fc99-inline-fallback -c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c --check-prefix=FEATURE
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -### -std=c11 -fc99-inline-fallback    -fno-c99-inline-fallback -c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c 2>&1    | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c --check-prefix=DISABLED # RUN: at line 5
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang -### -std=c11 -fc99-inline-fallback -fno-c99-inline-fallback -c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c --check-prefix=DISABLED
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang --help | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c --check-prefix=HELP # RUN: at line 8
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang --help
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c --check-prefix=HELP
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c:23:15: error: HELP-SAME: expected string not found in input
+// HELP-SAME: Generate hidden COMDAT fallback definitions
+              ^
+<stdin>:131:23: note: scanning from here
+ -fc99-inline-fallback Emit renamed hidden COMDAT fallback definitions for C99 inline definitions
+                      ^
+<stdin>:131:29: note: possible intended match here
+ -fc99-inline-fallback Emit renamed hidden COMDAT fallback definitions for C99 inline definitions
+                            ^
+
+Input file: <stdin>
+Check file: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c
+
+-dump-input=help explains the following input dump.
+
+Input was:
+<<<<<<
+           .
+           .
+           .
+         126:  Time when the current build session started 
+         127:  -fbuiltin-module-map Load the clang builtins module map file. 
+         128:  -fc++-abi=<value> C++ ABI to use. This will override the target C++ ABI. 
+         129:  -fc++-static-destructors=<value> 
+         130:  Controls which variables C++ static destructors are registered for 
+         131:  -fc99-inline-fallback Emit renamed hidden COMDAT fallback definitions for C99 inline definitions 
+same:23'0                           X~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ error: no match found
+same:23'1                                 ?                                                                      possible intended match
+         132:  -fcall-saved-x10 Make the x10 register call-saved (AArch64 only) 
+same:23'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         133:  -fcall-saved-x11 Make the x11 register call-saved (AArch64 only) 
+same:23'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         134:  -fcall-saved-x12 Make the x12 register call-saved (AArch64 only) 
+same:23'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         135:  -fcall-saved-x13 Make the x13 register call-saved (AArch64 only) 
+same:23'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         136:  -fcall-saved-x14 Make the x14 register call-saved (AArch64 only) 
+same:23'0     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           .
+           .
+           .
+>>>>>>
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90.. 
+********************
+Failed Tests (6):
+  Clang :: CodeGen/c99-inline-fallback-release.c
+  Clang :: CodeGen/c99-inline-fallback.c
+  Clang :: Driver/c99-inline-fallback.c
+  Clang :: PCH/c99-inline-fallback.c
+  Clang :: Sema/c99-inline-fallback-location.c
+  Clang :: Sema/c99-inline-fallback-static.c
+
+
+Testing Time: 0.17s
+
+Total Discovered Tests: 6
+  Failed: 6 (100.00%)

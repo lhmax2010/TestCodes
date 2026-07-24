@@ -1,0 +1,4 @@
+docs/test_logs/phase_3_resident_review_final/cases/attr_visibility_internal.c:1:52: warning: not emitting C99 inline fallback for 'f' (excluded: visibility) [-Wc99-inline-fallback]
+    1 | __attribute__((visibility("internal"))) inline int f(void) { return 7; }
+      |                                                    ^
+1 warning generated.

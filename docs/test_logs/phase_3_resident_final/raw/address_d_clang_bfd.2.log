@@ -1,0 +1,4 @@
+docs/test_logs/phase_3_resident_final/cases/address_d_2.c:1:12: warning: C99 inline function 'f' emitted a renamed fallback external definition [-Wc99-inline-fallback]
+    1 | inline int f(void) { return 3; }
+      |            ^
+1 warning generated.

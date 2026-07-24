@@ -1,0 +1,89 @@
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using clang: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find cir-opt in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+-- Testing: 5 tests, 5 workers --
+Testing: 
+FAIL: Clang :: Index/targeted-file-refs.c (1 of 5)
+******************** TEST 'Clang :: Index/targeted-file-refs.c' FAILED ********************
+Exit Code: 2
+
+Command Output (stderr):
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-file-refs.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h -Xclang -detailed-preprocessing-record # RUN: at line 8
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-file-refs.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h -Xclang -detailed-preprocessing-record
+env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -file-refs-at=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c:5:17 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-file-refs.c.tmp.h     -Xclang -error-on-deserialized-decl=NestedVar1      -Xclang -error-on-deserialized-decl=TopVar    | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -check-prefix=LOCAL # RUN: at line 9
++ env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -file-refs-at=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c:5:17 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-file-refs.c.tmp.h -Xclang -error-on-deserialized-decl=NestedVar1 -Xclang -error-on-deserialized-decl=TopVar
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -check-prefix=LOCAL
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:11:12: error: 'TopVar' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+FileCheck error: '<stdin>' is empty.
+FileCheck command line:  /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-file-refs.c -check-prefix=LOCAL
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 
+FAIL: Clang :: Index/targeted-annotation.c (2 of 5)
+******************** TEST 'Clang :: Index/targeted-annotation.c' FAILED ********************
+Exit Code: 2
+
+Command Output (stderr):
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-annotation.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h # RUN: at line 8
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-annotation.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h
+env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -test-annotate-tokens=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:1:7:1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-annotation.c.tmp.h     -Xclang -error-on-deserialized-decl=NestedVar1      -Xclang -error-on-deserialized-decl=TopVar    | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -check-prefix=LOCAL # RUN: at line 9
++ env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -test-annotate-tokens=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:1:7:1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-annotation.c.tmp.h -Xclang -error-on-deserialized-decl=NestedVar1 -Xclang -error-on-deserialized-decl=TopVar
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -check-prefix=LOCAL
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:11:12: error: 'TopVar' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+Number FIX-ITs = 0
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:1: note: in file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:
+Number FIX-ITs = 0
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:5:10: note: in file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:5:
+Number FIX-ITs = 0
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:11:12: error: 'TopVar' was deserialized
+Number FIX-ITs = 0
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:1: note: in file included from /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c:1:
+Number FIX-ITs = 0
+FileCheck error: '<stdin>' is empty.
+FileCheck command line:  /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-annotation.c -check-prefix=LOCAL
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80
+FAIL: Clang :: Index/targeted-cursor.c (3 of 5)
+******************** TEST 'Clang :: Index/targeted-cursor.c' FAILED ********************
+Exit Code: 2
+
+Command Output (stderr):
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-cursor.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h # RUN: at line 8
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -write-pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-cursor.c.tmp.h.pch /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h
+env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -cursor-at=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c:5:10 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-cursor.c.tmp.h     -Xclang -error-on-deserialized-decl=NestedVar1      -Xclang -error-on-deserialized-decl=TopVar    | /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -check-prefix=LOCAL-CURSOR1 # RUN: at line 9
++ env CINDEXTEST_FAILONERROR=1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/c-index-test -cursor-at=/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c:5:10 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -include /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/test/Index/Output/targeted-cursor.c.tmp.h -Xclang -error-on-deserialized-decl=NestedVar1 -Xclang -error-on-deserialized-decl=TopVar
++ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -check-prefix=LOCAL-CURSOR1
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-top.h:11:12: error: 'TopVar' was deserialized
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-nested1.h:2:12: error: 'NestedVar1' was deserialized
+FileCheck error: '<stdin>' is empty.
+FileCheck command line:  /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/FileCheck /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Index/targeted-cursor.c -check-prefix=LOCAL-CURSOR1
+
+--
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90.. 
+********************
+Failed Tests (3):
+  Clang :: Index/targeted-annotation.c
+  Clang :: Index/targeted-cursor.c
+  Clang :: Index/targeted-file-refs.c
+
+
+Testing Time: 1.35s
+
+Total Discovered Tests: 5
+  Passed: 2 (40.00%)
+  Failed: 3 (60.00%)

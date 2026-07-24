@@ -1,0 +1,26 @@
+--- llvm/clang/lib/Basic/Diagnostic.cpp	2026-07-24 11:54:28.935592411 +0800
++++ /dev/fd/63	2026-07-24 13:23:15.239803720 +0800
+@@ -121,8 +121,7 @@
+ 
+ void DiagnosticsEngine::ResetPragmas() { DiagStatesByLoc.clear(/*Soft=*/true); }
+ 
+-bool DiagnosticsEngine::hasAnyNonIgnoredDiagnosticState(
+-    unsigned DiagID) const {
++bool DiagnosticsEngine::hasAnyNonIgnoredDiagnosticState(unsigned DiagID) const {
+   for (const DiagState &State : DiagStates) {
+     DiagnosticMapping Mapping =
+         State.lookupMapping(static_cast<diag::kind>(DiagID));
+--- llvm/clang/lib/Sema/Sema.cpp	2026-07-24 11:54:28.936592411 +0800
++++ /dev/fd/63	2026-07-24 13:23:15.255803721 +0800
+@@ -1257,9 +1257,8 @@
+       continue;
+ 
+     SourceLocation Loc = Def->getLocation();
+-    bool DiagnoseMutable =
+-        !S.getDiagnostics().isIgnored(diag::warn_c99_inline_static_mutable,
+-                                     Loc);
++    bool DiagnoseMutable = !S.getDiagnostics().isIgnored(
++        diag::warn_c99_inline_static_mutable, Loc);
+     bool DiagnoseImmutable =
+         !S.getDiagnostics().isIgnored(diag::warn_c99_inline_static_immutable,
+                                      Loc);

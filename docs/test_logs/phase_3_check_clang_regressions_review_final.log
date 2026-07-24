@@ -1,0 +1,13 @@
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using clang: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find cir-opt in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+-- Testing: 5 tests, 4 workers --
+PASS: Clang :: Index/targeted-cursor.c (1 of 5)
+PASS: Clang :: Index/targeted-annotation.c (2 of 5)
+PASS: Clang :: Modules/compare-record.c (3 of 5)
+PASS: Clang :: Index/targeted-file-refs.c (4 of 5)
+PASS: Clang :: PCH/ignored-pch.c (5 of 5)
+
+Testing Time: 0.30s
+
+Total Discovered Tests: 5
+  Passed: 5 (100.00%)

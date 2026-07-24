@@ -1,0 +1,2 @@
+[1/2] Building CXX object tools/llvm-config/CMakeFiles/llvm-config.dir/llvm-config.cpp.o
+[2/2] Linking CXX executable bin/llvm-config

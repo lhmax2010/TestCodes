@@ -1,0 +1,160 @@
+status,name,detail
+PASS,default-off.rc,rc=0
+PASS,default-off.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,mutable-local.rc,rc=0
+PASS,mutable-local.diag,count=1 pattern=mutable static or internal state
+PASS,thread-local.rc,rc=0
+PASS,thread-local.diag,count=1 pattern=mutable static or internal state
+PASS,const-local.rc,rc=0
+PASS,const-local.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,mutable-internal.rc,rc=0
+PASS,mutable-internal.diag,count=1 pattern=mutable static or internal state
+PASS,const-internal.rc,rc=0
+PASS,const-internal.diag,count=1 pattern=transitive state-binding risk
+PASS,function-internal.rc,rc=0
+PASS,function-internal.diag,count=1 pattern=transitive state-binding risk
+PASS,string-literal.rc,rc=0
+PASS,string-literal.diag,count=1 pattern=transitive state-binding risk
+PASS,external-state.rc,rc=0
+PASS,external-state.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,both-state.rc,rc=0
+PASS,both-state.diag,count=2 pattern=\[-Wc99-inline-static\]
+PASS,late-extern.rc,rc=0
+PASS,late-extern.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,early-extern.rc,rc=0
+PASS,early-extern.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,r8-weak.rc,rc=0
+PASS,r8-weak.diag,count=1 pattern=\[-Wc99-inline-static\]
+PASS,r9-address.rc,rc=0
+PASS,r9-address.diag,count=1 pattern=\[-Wc99-inline-static\]
+PASS,r8-r9.rc,rc=0
+PASS,r8-r9.diag,count=1 pattern=\[-Wc99-inline-static\]
+PASS,unreferenced.rc,rc=0
+PASS,unreferenced.diag,count=1 pattern=\[-Wc99-inline-static\]
+PASS,static-inline.rc,rc=0
+PASS,static-inline.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,extern-inline.rc,rc=0
+PASS,extern-inline.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,gnu89.rc,rc=0
+PASS,gnu89.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,gnu-attr.rc,rc=0
+PASS,gnu-attr.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,cxx.rc,rc=0
+PASS,cxx.diag,count=0 pattern=c99-inline-static|unknown-warning-option
+PASS,cxx-all-options.rc,rc=0
+PASS,cxx-all-options.diag,count=0 pattern=c99-inline|unknown-warning-option|argument unused
+PASS,block-extern.rc,rc=0
+PASS,block-extern.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,block-extern-thread.rc,rc=0
+PASS,block-extern-thread.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,block-redecl-internal.rc,rc=0
+PASS,block-redecl-internal.diag,count=1 pattern=mutable static or internal state
+PASS,local-immutable-forms.rc,rc=0
+PASS,local-immutable-forms.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,multiple-functions.rc,rc=0
+PASS,multiple-functions.diag,count=2 pattern=transitive state-binding risk
+PASS,internal-immutable-forms.rc,rc=0
+PASS,internal-immutable-forms.diag,count=2 pattern=transitive state-binding risk
+PASS,macro-header-location.rc,rc=0
+PASS,macro-header-location.diag,count=1 pattern=mutable static or internal state
+PASS,macro-header-location.source,count=1 pattern=macro-header\.h:2:1: warning:
+PASS,macro-header-location.note,count=1 pattern=macro-defs\.h:2:14: note: expanded from macro
+PASS,pragma-push-pop.rc,rc=0
+PASS,pragma-push-pop.diag,count=1 pattern=\[-Wc99-inline-static\]
+PASS,pragma-push-pop.warned-function,count=1 pattern=C99 inline function 'warned_function'
+PASS,pragma-push-pop.ignored-function,count=0 pattern=C99 inline function 'ignored_function'
+PASS,gnu-attr-early.rc,rc=0
+PASS,gnu-attr-early.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,gnu-attr-definition.rc,rc=0
+PASS,gnu-attr-definition.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,gnu-attr-late.rc,rc=0
+PASS,gnu-attr-late.native-ignore,count=1 pattern=attribute declaration must precede definition
+PASS,gnu-attr-late.static,count=1 pattern=\[-Wc99-inline-static\]
+PASS,c23.rc,rc=0
+PASS,c23.diag,count=1 pattern=\[-Wc99-inline-static\]
+PASS,o0.rc,rc=0
+PASS,o0.diag,count=1 pattern=\[-Wc99-inline-static\]
+PASS,werror.rc,rc=1
+PASS,werror.diag,count=1 pattern=\[-Werror;-Wc99-inline-static\]
+PASS,werror.no-object,absent=docs/test_logs/phase_3_diagnostics_final/work/werror.o
+PASS,noerror.rc,rc=0
+PASS,noerror.diag,count=1 pattern=\[-Wc99-inline-static\]
+PASS,noerror.object,exists=docs/test_logs/phase_3_diagnostics_final/work/noerror.o
+PASS,immutable-werror-const-internal.rc,rc=0
+PASS,immutable-werror-const-internal.warning,count=1 pattern=\[-Wc99-inline-static\]
+PASS,immutable-werror-const-internal.not-error,count=0 pattern=\[-Werror;-Wc99-inline-static\]
+PASS,immutable-werror-function-internal.rc,rc=0
+PASS,immutable-werror-function-internal.warning,count=1 pattern=\[-Wc99-inline-static\]
+PASS,immutable-werror-function-internal.not-error,count=0 pattern=\[-Werror;-Wc99-inline-static\]
+PASS,immutable-werror-string-literal.rc,rc=0
+PASS,immutable-werror-string-literal.warning,count=1 pattern=\[-Wc99-inline-static\]
+PASS,immutable-werror-string-literal.not-error,count=0 pattern=\[-Werror;-Wc99-inline-static\]
+PASS,mutable-global-werror.rc,rc=1
+PASS,mutable-global-werror.diag,count=1 pattern=\[-Werror;-Wc99-inline-static\]
+PASS,immutable-global-werror.rc,rc=0
+PASS,immutable-global-werror.warning,count=1 pattern=\[-Wc99-inline-static\]
+PASS,immutable-global-werror.not-error,count=0 pattern=\[-Werror;-Wc99-inline-static\]
+PASS,immutable-noerror.rc,rc=0
+PASS,immutable-noerror.warning,count=1 pattern=\[-Wc99-inline-static\]
+PASS,pragma-ignore.rc,rc=0
+PASS,pragma-ignore.diag,count=0 pattern=\[-Wc99-inline-static\]
+PASS,pragma-error.rc,rc=1
+PASS,pragma-error.diag,count=1 pattern=\[-Werror;-Wc99-inline-static\]
+PASS,pragma-error-immutable.rc,rc=0
+PASS,pragma-error-immutable.warning,count=1 pattern=\[-Wc99-inline-static\]
+PASS,pragma-error-immutable.not-error,count=0 pattern=\[-Werror;-Wc99-inline-static\]
+PASS,immutable-after-pragma.rc,rc=0
+PASS,immutable-after-pragma.warning,count=1 pattern=\[-Wc99-inline-static\]
+PASS,immutable-after-pragma.not-error,count=0 pattern=\[-Werror;-Wc99-inline-static\]
+PASS,immutable-header-after-pragma.rc,rc=0
+PASS,immutable-header-after-pragma.warning,count=1 pattern=\[-Wc99-inline-static\]
+PASS,immutable-header-after-pragma.not-error,count=0 pattern=\[-Werror;-Wc99-inline-static\]
+PASS,immutable-between-pragmas.rc,rc=0
+PASS,immutable-between-pragmas.warning,count=2 pattern=\[-Wc99-inline-static\]
+PASS,immutable-between-pragmas.not-error,count=0 pattern=\[-Werror;-Wc99-inline-static\]
+PASS,pch-generate-blocked.rc,rc=1
+PASS,pch-generate-blocked.diag,count=1 pattern=not supported when generating or consuming a precompiled header
+PASS,pch-generate-blocked.no-pch,absent=docs/test_logs/phase_3_diagnostics_final/work/blocked.pch
+PASS,pch-generate-baseline.rc,rc=0
+PASS,pch-generate-baseline.pch,exists=docs/test_logs/phase_3_diagnostics_final/work/base.pch
+PASS,pch-consume-blocked.rc,rc=1
+PASS,pch-consume-blocked.diag,count=1 pattern=not supported when generating or consuming a precompiled header
+PASS,pch-consume-blocked.no-object,absent=docs/test_logs/phase_3_diagnostics_final/work/pch-use.o
+PASS,pch-chain-blocked.rc,rc=1
+PASS,pch-chain-blocked.diag,count=1 pattern=not supported when generating or consuming a precompiled header
+PASS,pch-direct-ast-blocked.rc,rc=1
+PASS,pch-direct-ast-blocked.diag,count=1 pattern=not supported when generating or consuming a precompiled header
+PASS,pch-consume-fno-allowed.rc,rc=0
+PASS,pch-consume-fno-allowed.diag,count=0 pattern=not supported when generating or consuming a precompiled header
+PASS,pch-consume-baseline.rc,rc=0
+PASS,pch-consume-baseline.object,exists=docs/test_logs/phase_3_diagnostics_final/work/pch-baseline-use.o
+PASS,pch-cxx-generate-options.rc,rc=0
+PASS,pch-cxx-generate-options.diag,count=0 pattern=c99-inline|unknown-warning-option|argument unused
+PASS,pch-cxx-generate-options.pch,exists=docs/test_logs/phase_3_diagnostics_final/work/cxx-base.pch
+PASS,pch-cxx-consume-options.rc,rc=0
+PASS,pch-cxx-consume-options.diag,count=0 pattern=c99-inline|unknown-warning-option|argument unused|mismatch
+PASS,pch-cxx-consume-options.object,exists=docs/test_logs/phase_3_diagnostics_final/work/cxx-pch-use.o
+PASS,pch-cxx-direct-ast-options.rc,rc=0
+PASS,pch-cxx-direct-ast-options.diag,count=0 pattern=c99-inline|unknown-warning-option|argument unused|mismatch
+PASS,pch-cxx-chain-options.rc,rc=0
+PASS,pch-cxx-chain-options.diag,count=0 pattern=c99-inline|unknown-warning-option|argument unused|mismatch
+PASS,pch-cxx-options-consume-plain.rc,rc=0
+PASS,pch-cxx-options-consume-plain.diag,count=0 pattern=c99-inline|unknown-warning-option|argument unused|mismatch
+PASS,pch-cxx-options-consume-plain.object,exists=docs/test_logs/phase_3_diagnostics_final/work/cxx-options-plain-use.o
+PASS,pch-cxx-generate-plain.rc,rc=0
+PASS,pch-cxx-generate-plain.pch,exists=docs/test_logs/phase_3_diagnostics_final/work/cxx-plain.pch
+PASS,pch-cxx-plain-consume-options.rc,rc=0
+PASS,pch-cxx-plain-consume-options.diag,count=0 pattern=c99-inline|unknown-warning-option|argument unused|mismatch
+PASS,r8-r9-audit-plus-static.rc,rc=0
+PASS,r8-r9-audit-plus-static.static,count=1 pattern=mutable static or internal state
+PASS,r8-r9-audit-plus-static.exclusion,count=1 pattern=excluded: used;address-taken
+PASS,r8-r9-audit-plus-static.fallback-total,count=1 pattern=\[-Wc99-inline-fallback\]
+PASS,r8-r9-audit-plus-static.all-feature-diags,count=2 pattern=\[-Wc99-inline-(static|fallback)\]
+PASS,static-warning-identity-baseline.rc,rc=0
+PASS,static-warning-identity-enabled.rc,rc=0
+PASS,static-warning-identity-enabled.diag,count=1 pattern=\[-Wc99-inline-static\]
+PASS,static-warning-object-byte-identity,byte-identical=docs/test_logs/phase_3_diagnostics_final/work/identity-baseline.o:docs/test_logs/phase_3_diagnostics_final/work/identity-warning.o
+PASS,fallback-plus-static.rc,rc=0
+PASS,fallback-plus-static.diag,count=1 pattern=\[-Wc99-inline-static\]
+PASS,fallback-plus-static.object,exists=docs/test_logs/phase_3_diagnostics_final/work/fallback.o
+PASS,fallback-plus-static.symbol,count=1 pattern=FUNC +WEAK +HIDDEN.*f\.c99if$

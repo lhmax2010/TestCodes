@@ -1,0 +1,236 @@
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using clang: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/clang
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/subst.py:126: note: Did not find cir-opt in /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using ld.lld: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/ld.lld
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using lld-link: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/lld-link
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using ld64.lld: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/ld64.lld
+llvm-lit: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/llvm/utils/lit/lit/llvm/config.py:520: note: using wasm-ld: /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/bin/wasm-ld
+-- Testing: 21991 tests, 4 workers --
+Testing:  0..
+FAIL: Clang-Unit :: ./AllClangUnitTests/26/48 (129 of 21991)
+******************** TEST 'Clang-Unit :: ./AllClangUnitTests/26/48' FAILED ********************
+Script(shard):
+--
+GTEST_OUTPUT=json:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests-Clang-Unit-1889828-26-48.json GTEST_SHUFFLE=0 GTEST_TOTAL_SHARDS=48 GTEST_SHARD_INDEX=26 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests
+--
+
+Script:
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests --gtest_filter=DirectoryWatcherTest.InvalidatedWatcherAsync
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:495: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:495
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+
+********************
+Testing:  0.. 
+FAIL: Clang-Unit :: ./AllClangUnitTests/20/48 (163 of 21991)
+******************** TEST 'Clang-Unit :: ./AllClangUnitTests/20/48' FAILED ********************
+Script(shard):
+--
+GTEST_OUTPUT=json:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests-Clang-Unit-1889828-20-48.json GTEST_SHUFFLE=0 GTEST_TOTAL_SHARDS=48 GTEST_SHARD_INDEX=20 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests
+--
+
+Script:
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests --gtest_filter=DirectoryWatcherTest.InitialScanAsync
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:331: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:331
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+
+********************
+Testing:  0.. 
+FAIL: Clang-Unit :: ./AllClangUnitTests/21/48 (172 of 21991)
+******************** TEST 'Clang-Unit :: ./AllClangUnitTests/21/48' FAILED ********************
+Script(shard):
+--
+GTEST_OUTPUT=json:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests-Clang-Unit-1889828-21-48.json GTEST_SHUFFLE=0 GTEST_TOTAL_SHARDS=48 GTEST_SHARD_INDEX=21 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests
+--
+
+Script:
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests --gtest_filter=DirectoryWatcherTest.AddFiles
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:353: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:353
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+
+********************
+Testing:  0.. 10
+FAIL: Clang-Unit :: ./AllClangUnitTests/19/48 (200 of 21991)
+******************** TEST 'Clang-Unit :: ./AllClangUnitTests/19/48' FAILED ********************
+Script(shard):
+--
+GTEST_OUTPUT=json:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests-Clang-Unit-1889828-19-48.json GTEST_SHUFFLE=0 GTEST_TOTAL_SHARDS=48 GTEST_SHARD_INDEX=19 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests
+--
+
+Script:
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests --gtest_filter=DirectoryWatcherTest.InitialScanSync
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:298: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:298
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+
+********************
+Testing:  0.. 10
+FAIL: Clang-Unit :: ./AllClangUnitTests/23/48 (234 of 21991)
+******************** TEST 'Clang-Unit :: ./AllClangUnitTests/23/48' FAILED ********************
+Script(shard):
+--
+GTEST_OUTPUT=json:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests-Clang-Unit-1889828-23-48.json GTEST_SHUFFLE=0 GTEST_TOTAL_SHARDS=48 GTEST_SHARD_INDEX=23 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests
+--
+
+Script:
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests --gtest_filter=DirectoryWatcherTest.DeleteFile
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:412: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:412
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+
+********************
+Testing:  0.. 10
+FAIL: Clang-Unit :: ./AllClangUnitTests/22/48 (240 of 21991)
+******************** TEST 'Clang-Unit :: ./AllClangUnitTests/22/48' FAILED ********************
+Script(shard):
+--
+GTEST_OUTPUT=json:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests-Clang-Unit-1889828-22-48.json GTEST_SHUFFLE=0 GTEST_TOTAL_SHARDS=48 GTEST_SHARD_INDEX=22 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests
+--
+
+Script:
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests --gtest_filter=DirectoryWatcherTest.ModifyFile
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:380: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:380
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+
+********************
+Testing:  0.. 10
+FAIL: Clang-Unit :: ./AllClangUnitTests/24/48 (244 of 21991)
+******************** TEST 'Clang-Unit :: ./AllClangUnitTests/24/48' FAILED ********************
+Script(shard):
+--
+GTEST_OUTPUT=json:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests-Clang-Unit-1889828-24-48.json GTEST_SHUFFLE=0 GTEST_TOTAL_SHARDS=48 GTEST_SHARD_INDEX=24 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests
+--
+
+Script:
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests --gtest_filter=DirectoryWatcherTest.DeleteWatchedDir
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:435: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:435
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+
+********************
+Testing:  0.. 10.
+FAIL: Clang-Unit :: ./AllClangUnitTests/25/48 (274 of 21991)
+******************** TEST 'Clang-Unit :: ./AllClangUnitTests/25/48' FAILED ********************
+Script(shard):
+--
+GTEST_OUTPUT=json:/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests-Clang-Unit-1889828-25-48.json GTEST_SHUFFLE=0 GTEST_TOTAL_SHARDS=48 GTEST_SHARD_INDEX=25 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests
+--
+
+Script:
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm-build/tools/clang/unittests/./AllClangUnitTests --gtest_filter=DirectoryWatcherTest.InvalidatedWatcher
+--
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:457: Failure
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+/home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/unittests/DirectoryWatcher/DirectoryWatcherTest.cpp:457
+Value of: llvm::detail::TakeError(DW.takeError())
+Expected: succeeded
+  Actual: failed  (No space left on device : inotify_add_watch())
+
+
+
+********************
+Testing:  0.. 10.. 20.. 30.. 40.. 50.. 60.. 70.. 80.. 90..
+********************
+Failed Tests (8):
+  Clang-Unit :: ./AllClangUnitTests/DirectoryWatcherTest/AddFiles
+  Clang-Unit :: ./AllClangUnitTests/DirectoryWatcherTest/DeleteFile
+  Clang-Unit :: ./AllClangUnitTests/DirectoryWatcherTest/DeleteWatchedDir
+  Clang-Unit :: ./AllClangUnitTests/DirectoryWatcherTest/InitialScanAsync
+  Clang-Unit :: ./AllClangUnitTests/DirectoryWatcherTest/InitialScanSync
+  Clang-Unit :: ./AllClangUnitTests/DirectoryWatcherTest/InvalidatedWatcher
+  Clang-Unit :: ./AllClangUnitTests/DirectoryWatcherTest/InvalidatedWatcherAsync
+  Clang-Unit :: ./AllClangUnitTests/DirectoryWatcherTest/ModifyFile
+
+
+Testing Time: 408.50s
+
+Total Discovered Tests: 47751
+  Skipped          :     4 (0.01%)
+  Unsupported      :  3386 (7.09%)
+  Passed           : 44324 (92.82%)
+  Expectedly Failed:    29 (0.06%)
+  Failed           :     8 (0.02%)

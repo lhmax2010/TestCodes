@@ -1,0 +1,24 @@
+INOTIFY_ENVIRONMENT_INVENTORY
+fs.inotify.max_user_watches = 65536
+fs.inotify.max_user_instances = 128
+fs.inotify.max_queued_events = 16384
+   62488    3  1887023 /snap/code/250/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --no-sandbox --crashpad-han
+    2512    2  1882967 /snap/code/250/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --no-sandbox --dns-result-o
+      87    1     3253 /usr/libexec/xdg-desktop-portal-gnome 
+      42    2     3081 /usr/libexec/gvfsd-trash --spawner :1.20 /org/gtk/gvfs/exec_spaw/0 
+      35    1     3556 /usr/libexec/gsd-xsettings 
+      34    1     3273 /usr/libexec/xdg-desktop-portal-gtk 
+      33    2  1887090 /home/toolchain/.vscode/extensions/openai.chatgpt-26.721.30844-linux-x64/bin/linux-x86_64/codex -c features.code_mode_host=true app-server --analytics-default-e
+      33    2  1883378 /home/toolchain/.vscode/extensions/openai.chatgpt-26.721.30844-linux-x64/bin/linux-x86_64/codex -c features.code_mode_host=true app-server --analytics-default-e
+      13    1     4013 /usr/bin/update-notifier 
+      13    1     3374 /snap/snapd-desktop-integration/391/usr/bin/snapd-desktop-integration 
+      13    1     2597 /usr/bin/gnome-shell 
+      12    2  1882910 /snap/code/250/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --no-sandbox --crashpad-han
+       9    2  1882628 /snap/code/250/usr/share/code/code --no-sandbox --force-user-env --ozone-platform=x11 --ozone-platform=x11 
+       9    2    68032 /opt/google/chrome/chrome --ozone-platform=x11 --gtk-version=3 
+       9    1     3236 /usr/libexec/xdg-desktop-portal 
+       5    2     2558 /usr/libexec/gnome-session-binary --systemd-service --session=ubuntu 
+       5    1     4565 /usr/bin/gnome-text-editor /home/toolchain/test.txt 
+       4    2  1887000 /snap/code/250/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --no-sandbox --dns-result-o
+       4    2  1882909 /snap/code/250/usr/share/code/code --type=utility --utility-sub-type=node.mojom.NodeService --lang=en-US --service-sandbox-type=none --no-sandbox --crashpad-han
+       4    1   665641 gjs /usr/share/gnome-shell/extensions/ding@rastersoft.com/app/ding.js -E -P /usr/share/gnome-shell/extensions/ding@rastersoft.com/app 

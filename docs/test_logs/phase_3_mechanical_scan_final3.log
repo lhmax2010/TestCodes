@@ -1,0 +1,440 @@
+phase_contract_mechanical_scan
+workspace=/home/toolchain/development/AI_Comparision/Codex_Workspace
+results=docs/test_logs/phase_3_resident_review_final
+
+CATEGORY=baseline_annotation
+CHECK=llvm-r6-diff-sha-recorded
+COMMAND= rg -q 670e0153a834df628505d61b800e4f72929f677fbaf159fd92db43c7379330bd /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/dev_memory/phase_0_baseline.md
+RESULT=PASS
+
+CATEGORY=baseline_annotation
+CHECK=gcc-r6-diff-sha-recorded
+COMMAND= rg -q a3c0affb0ec6283aeccd8fb50c78d583ea85b9ff5168251a5155dd489b557b34 /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/dev_memory/phase_0_baseline.md
+RESULT=PASS
+
+CATEGORY=section_reference
+CHECK=spec-section-3.2-exists
+COMMAND= rg -q \^###\ 3\\.2\  /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/llvm_optimize_docs/c99-inline-fallback-spec-v1.6-final.md
+RESULT=PASS
+
+CATEGORY=section_reference
+CHECK=spec-section-3.4-exists
+COMMAND= rg -q \^###\ 3\\.4\  /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/llvm_optimize_docs/c99-inline-fallback-spec-v1.6-final.md
+RESULT=PASS
+
+CATEGORY=section_reference
+CHECK=spec-section-3.6-exists
+COMMAND= rg -q \^###\ 3\\.6\  /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/llvm_optimize_docs/c99-inline-fallback-spec-v1.6-final.md
+RESULT=PASS
+
+CATEGORY=section_reference
+CHECK=spec-section-5-exists
+COMMAND= rg -q \^##\ 5\\. /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/llvm_optimize_docs/c99-inline-fallback-spec-v1.6-final.md
+RESULT=PASS
+
+CATEGORY=section_reference
+CHECK=design-phase-2-exists
+COMMAND= rg -q \^###\ Phase\ 2: /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/design.md
+RESULT=PASS
+
+CATEGORY=section_reference
+CHECK=design-phase-3-exists
+COMMAND= rg -q \^###\ Phase\ 3: /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/design.md
+RESULT=PASS
+
+CATEGORY=old_hook
+CHECK=no-handle-translation-unit
+COMMAND= bash -c \!\ rg\ -n\ \"HandleTranslationUnit\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=old_hook
+CHECK=no-rauw-or-replacement
+COMMAND= bash -c \!\ rg\ -n\ \"replaceAllUsesWith\|RAUW\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=old_hook
+CHECK=no-user-granularity-called-operand
+COMMAND= bash -c \!\ rg\ -n\ \"getCalledOperand\\\\\(\\\\\)\[\[:space:\]\]\*==\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=old_hook
+CHECK=release-finalizer-present
+COMMAND= rg -q finalizeC99InlineFallbacks\\\(\\\*this\\\) docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=old_hook
+CHECK=per-use-callee-present
+COMMAND= rg -q isCallee\\\(\&U\\\) docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=phase_2_hook
+CHECK=tu-final-static-diagnostic-present
+COMMAND= rg -q diagnoseC99InlineStaticState\\\(\\\*this\\\) docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=phase_2_hook
+CHECK=r7a-warning-only-without-state-mutation
+COMMAND= rg -q setWarningOnly\\\(\\\) docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=phase_2_hook
+CHECK=pch-generation-guard-present
+COMMAND= rg -q ProgramAction\ ==\ frontend::GeneratePCH docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=phase_2_hook
+CHECK=pch-consumption-guard-present
+COMMAND= rg -q ImplicitPCHInclude\\.empty\\\(\\\) docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=phase_2_hook
+CHECK=pch-chain-guard-present
+COMMAND= rg -q ChainedIncludes\\.empty\\\(\\\) docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=phase_2_hook
+CHECK=pch-direct-ast-guard-present
+COMMAND= rg -q RequestedC99InlineFallback.\*getLangOpts\\\(\\\)\\.CPlusPlus docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=phase_2_hook
+CHECK=r7a-transitive-risk-wording-present
+COMMAND= rg -q transitive\ state-binding\ risk docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=phase_3_hook
+CHECK=deferred-diagnostic-state-gate-present
+COMMAND= rg -q hasAnyNonIgnoredDiagnosticState docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=phase_3_hook
+CHECK=lazy-ast-preservation-comment-present
+COMMAND= rg -q preserves\ lazy\ AST docs/test_logs/phase_3_resident_review_final/mechanical_added_implementation_lines.txt
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=address_matrix-row-count-44
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_3_resident_review_final/address_matrix.csv 44
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=address_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_3_resident_review_final/address_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=address_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/address_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=t21_scan-row-count-5
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_3_resident_review_final/t21_scan.csv 5
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=t21_scan-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_3_resident_review_final/t21_scan.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=t21_scan-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/t21_scan.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=targeted_matrix-row-count-16
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_3_resident_review_final/targeted_matrix.csv 16
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=targeted_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_3_resident_review_final/targeted_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=targeted_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/targeted_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=dual_compiler_contracts-row-count-4
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_3_resident_review_final/dual_compiler_contracts.csv 4
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=dual_compiler_contracts-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_3_resident_review_final/dual_compiler_contracts.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=dual_compiler_contracts-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/dual_compiler_contracts.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=warning_matrix-row-count-76
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_3_resident_review_final/warning_matrix.csv 76
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=warning_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_3_resident_review_final/warning_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=warning_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/warning_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=extra_contracts-row-count-25
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_3_resident_review_final/extra_contracts.csv 25
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=extra_contracts-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_3_resident_review_final/extra_contracts.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=extra_contracts-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/extra_contracts.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=reason_matrix-row-count-6
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_3_resident_review_final/reason_matrix.csv 6
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=reason_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_3_resident_review_final/reason_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=reason_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/reason_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=gnu_inline_matrix-row-count-6
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_3_resident_review_final/gnu_inline_matrix.csv 6
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=gnu_inline_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_3_resident_review_final/gnu_inline_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=gnu_inline_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/gnu_inline_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=parity_matrix-row-count-6
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_3_resident_review_final/parity_matrix.csv 6
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=parity_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_3_resident_review_final/parity_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=parity_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/parity_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=vla_matrix-row-count-48
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_3_resident_review_final/vla_matrix.csv 48
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=vla_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_3_resident_review_final/vla_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=vla_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/vla_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=attribute_matrix-row-count-32
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_3_resident_review_final/attribute_matrix.csv 32
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=attribute_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_3_resident_review_final/attribute_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=attribute_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/attribute_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=release_matrix-row-count-12
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_3_resident_review_final/release_matrix.csv 12
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=release_matrix-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_3_resident_review_final/release_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=release_matrix-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/release_matrix.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=record_cells-row-count-4
+COMMAND= bash -c \[\[\ \$\(\(\$\(wc\ -l\ \<\"\$1\"\)\ -\ 1\)\)\ -eq\ \"\$2\"\ \]\] _ docs/test_logs/phase_3_resident_review_final/record_cells.csv 4
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=record_cells-unique-ids
+COMMAND= bash -c \[\[\ \$\(tail\ -n\ +2\ \"\$1\"\ \|\ cut\ -d\,\ -f1\ \|\ sort\ \|\ uniq\ -d\ \|\ wc\ -l\)\ -eq\ 0\ \]\] _ docs/test_logs/phase_3_resident_review_final/record_cells.csv
+RESULT=PASS
+
+CATEGORY=test_id
+CHECK=record_cells-zero-failures
+COMMAND= bash -c \!\ rg\ -q\ \"\,fail\,\"\ \"\$1\" _ docs/test_logs/phase_3_resident_review_final/record_cells.csv
+RESULT=PASS
+
+CATEGORY=phase_3_test
+CHECK=diagnostics-total-159
+COMMAND= rg -q \^PHASE_2_DIAGNOSTICS_TOTAL=159\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_3_diagnostics_review_final/summary.txt
+RESULT=PASS
+
+CATEGORY=phase_3_test
+CHECK=diagnostics-zero-failures
+COMMAND= rg -q \^PHASE_2_DIAGNOSTICS_FAIL=0\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_3_diagnostics_review_final/summary.txt
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=seven-native-test-files-present
+COMMAND= bash -c for\ path\;\ do\ \[\[\ -f\ \"\$path\"\ \]\]\ \|\|\ exit\ 1\;\ done _ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-static.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-location.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-release.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/c99-inline-fallback.c
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=native-test-lines-at-least-500
+COMMAND= bash -c \[\[\ \$\(cat\ \"\$@\"\ \|\ wc\ -l\)\ -ge\ 500\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-static.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-location.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-release.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/c99-inline-fallback.c
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=native-run-lines-at-least-130
+COMMAND= bash -c \[\[\ \$\(rg\ --no-filename\ \"\^//\ RUN:\"\ \"\$@\"\ \|\ wc\ -l\)\ -ge\ 130\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Driver/c99-inline-fallback.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-static.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-location.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-release.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/c99-inline-fallback.c
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=lazy-pch-deserialization-guard-covered
+COMMAND= rg -q -- -error-on-deserialized-decl=pch_c_function /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/c99-inline-fallback.c
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=warning-error-w-suppression-covered
+COMMAND= rg -q -- -Werror=c99-inline-static\ -w /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/PCH/c99-inline-fallback.c
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=diagnostic-state-history-covered
+COMMAND= rg -q TEST_PRAGMA_HISTORY /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/Sema/c99-inline-fallback-static.c
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=global-tail-negative-windows-present
+COMMAND= rg -q -- --implicit-check-not /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback.c
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=integration-vla-covered
+COMMAND= rg -q vla-sizeof\\.c /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=integration-fortify-header-covered
+COMMAND= rg -q _FORTIFY_SOURCE /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=integration-thin-lto-covered
+COMMAND= rg -q -- -flto=thin /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=integration-archive-boundary-covered
+COMMAND= rg -q libfallback\\.a /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=integration-canonical-reasons-covered
+COMMAND= rg -q REASON-ALL /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=integration-collision-covered
+COMMAND= rg -q COLLISION-NOT:\ f\\.c99if\\.1 /home/toolchain/development/AI_Comparision/Codex_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback-integration.c
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=spec-test-mapping-present
+COMMAND= rg -q VLA/VM\ 48\ 格 /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/phase_3_spec_test_mapping.md
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=directed-seven-tests-pass
+COMMAND= rg -q \^\ \ Passed:\ 7\ \\\(100\\.00%\\\)\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_3_lit_review_fix_final1.log
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=filecheck-mutation-gate-pass
+COMMAND= rg -q \^MUTATION_GATE=PASS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_3_filecheck_mutation.log
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=prior-five-regressions-pass
+COMMAND= rg -q \^\ \ Passed:\ 5\ \\\(100\\.00%\\\)\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_3_check_clang_failures_after_fix_final.log
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=full-suite-total-47751
+COMMAND= rg -q \^Total\ Discovered\ Tests:\ 47751\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_3_check_clang_final_low_resource.log
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=full-suite-only-eight-directory-watcher-failures
+COMMAND= bash -c \[\[\ \$\(rg\ -c\ \"\^\ \ Clang-Unit\ ::\ ./AllClangUnitTests/DirectoryWatcherTest/\"\ \"\$1\"\)\ -eq\ 8\ \&\&\ \$\(rg\ -c\ \"\^\ \ \(Clang\|Clang-Unit\)\ ::\"\ \"\$1\"\)\ -eq\ 8\ \]\] _ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_3_check_clang_final_low_resource.log
+RESULT=PASS
+
+CATEGORY=phase_3_lit
+CHECK=full-suite-summary-eight-failures
+COMMAND= rg -q \^\ \ Failed\[\[:space:\]\]+:\[\[:space:\]\]+8\ \\\(0\\.02%\\\)\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_3_check_clang_final_low_resource.log
+RESULT=PASS
+
+CATEGORY=phase_3_environment
+CHECK=inotify-limit-recorded
+COMMAND= rg -q \^fs\\.inotify\\.max_user_watches\ =\ 65536\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_3_inotify_inventory.log
+RESULT=PASS
+
+CATEGORY=phase_3_environment
+CHECK=vscode-watch-pressure-recorded
+COMMAND= awk \$1\ \>=\ 60000\ \&\&\ /code/\ \{found=1\}\ END\ \{exit\ \!found\} /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_3_inotify_inventory.log
+RESULT=PASS
+
+CATEGORY=phase_3_environment
+CHECK=directory-watcher-failure-reproduced
+COMMAND= rg -q \^\ 8\ FAILED\ TESTS\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_3_directory_watcher_env_rerun.log
+RESULT=PASS
+
+CATEGORY=phase_3_environment
+CHECK=inotify-limit-unchanged
+COMMAND= rg -q \^RESTORED_MAX_USER_WATCHES=65536\$ /home/toolchain/development/AI_Comparision/Codex_Workspace/docs/test_logs/phase_3_directory_watcher_env_rerun.log
+RESULT=PASS
+
+TOTAL_FAILURES=0

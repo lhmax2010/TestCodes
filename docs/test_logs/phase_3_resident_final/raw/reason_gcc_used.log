@@ -1,0 +1,6 @@
+docs/test_logs/phase_3_resident_final/cases/reason_used.c:3:14: warning: 'local_state' is static but declared in inline function 'f' which is not static
+    3 |   static int local_state;
+      |              ^~~~~~~~~~~
+docs/test_logs/phase_3_resident_final/cases/reason_used.c:2:12: warning: not emitting C99 inline fallback for 'f' (excluded: used) [-Wc99-inline-fallback]
+    2 | inline int f(int x) {
+      |            ^

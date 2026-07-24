@@ -1,0 +1,2 @@
+error: -fc99-inline-fallback is not supported when generating or consuming a precompiled header
+1 error generated.

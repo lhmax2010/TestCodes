@@ -1,0 +1,4 @@
+docs/test_logs/phase_3_resident_review_final/cases/target_main_plain.c:1:1: error: 'main' is not allowed to be declared inline
+    1 | inline int main(void) { return 0; }
+      | ^~~~~~
+1 error generated.
