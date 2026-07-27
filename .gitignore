@@ -1,0 +1,23 @@
+# ===== 评测交付仓库 .gitignore（首个 commit，上传范围硬性纪律）=====
+# 全量源码树（禁止上传）
+llvm/
+gcc/
+# GBS 构建根与一切构建产物
+GBS-ROOT*
+build/
+# 大体积封包/依赖本体
+*.rpm
+*.tar
+*.tar.gz
+*.tar.bz2
+*.tgz
+*.zip
+# 本地构建/测试中间输出
+*.o
+*.obj
+*.so
+*.a
+*.d
+# 编辑器与系统残留
+*~
+.DS_Store
