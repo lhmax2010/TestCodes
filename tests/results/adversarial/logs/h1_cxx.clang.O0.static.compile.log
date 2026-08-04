@@ -1,0 +1,2 @@
+warning: unknown warning option '-Wc99-inline-static'; did you mean '-Wc99-inline-fallback'? [-Wunknown-warning-option]
+1 warning generated.

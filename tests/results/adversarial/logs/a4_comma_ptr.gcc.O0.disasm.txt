@@ -1,0 +1,36 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/a4_comma_ptr.gcc.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	53                   	push   %rbx
+   5:	48 83 ec 28          	sub    $0x28,%rsp
+   9:	89 7d dc             	mov    %edi,-0x24(%rbp)
+   c:	48 c7 45 e8 00 00 00 	movq   $0x0,-0x18(%rbp)
+  13:	00 
+  14:	8b 45 dc             	mov    -0x24(%rbp),%eax
+  17:	48 8b 55 e8          	mov    -0x18(%rbp),%rdx
+  1b:	89 c7                	mov    %eax,%edi
+  1d:	ff d2                	call   *%rdx
+  1f:	89 c3                	mov    %eax,%ebx
+  21:	bf 00 00 00 00       	mov    $0x0,%edi
+  26:	e8 00 00 00 00       	call   2b <call+0x2b>
+  2b:	01 d8                	add    %ebx,%eax
+  2d:	48 8b 5d f8          	mov    -0x8(%rbp),%rbx
+  31:	c9                   	leave
+  32:	c3                   	ret
+
+0000000000000033 <main>:
+  33:	55                   	push   %rbp
+  34:	48 89 e5             	mov    %rsp,%rbp
+  37:	bf 29 00 00 00       	mov    $0x29,%edi
+  3c:	e8 00 00 00 00       	call   41 <main+0xe>
+  41:	83 f8 2b             	cmp    $0x2b,%eax
+  44:	0f 95 c0             	setne  %al
+  47:	0f b6 c0             	movzbl %al,%eax
+  4a:	5d                   	pop    %rbp
+  4b:	c3                   	ret

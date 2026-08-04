@@ -1,0 +1,7 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/a2_comma_call.c:2:27: warning: left operand of comma operator has no effect [-Wunused-value]
+    2 | int call(int x) { return (0, f)(x); }
+      |                           ^
+1 warning generated.
+/usr/bin/ld: /tmp/a2_comma_call-214df5.o: in function `call':
+a2_comma_call.c:(.text+0xf): undefined reference to `f'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

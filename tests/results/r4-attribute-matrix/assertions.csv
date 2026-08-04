@@ -1,0 +1,15 @@
+compiler,case,status,detail
+gcc,literal_visibility_default,pass,byte-identical-to-baseline; no fallback; visibility exclusion warning
+gcc,literal_visibility_protected,pass,byte-identical-to-baseline; no fallback; visibility exclusion warning
+gcc,literal_visibility_internal,pass,byte-identical-to-baseline; no fallback; visibility exclusion warning
+gcc,pragma_visibility_default,pass,implicit pragma visibility still emits hidden f.c99if COMDAT
+gcc,weak_attr,fail,weak source did not preserve baseline shape
+gcc,pragma_weak,pass,byte-identical-to-baseline; no fallback; weak exclusion warning
+clang,literal_visibility_default,pass,byte-identical-to-baseline; no fallback; visibility exclusion warning
+clang,literal_visibility_protected,pass,byte-identical-to-baseline; no fallback; visibility exclusion warning
+clang,literal_visibility_internal,pass,byte-identical-to-baseline; no fallback; visibility exclusion warning
+clang,pragma_visibility_default,pass,implicit pragma visibility still emits hidden f.c99if COMDAT
+clang,weak_attr,pass,byte-identical-to-baseline; no fallback; weak exclusion warning
+clang,pragma_weak,pass,byte-identical-to-baseline; no fallback; weak exclusion warning
+clang,pragma_weak_landing,pass,pragma weak lands as an implicit WeakAttr before TU-final classification
+mixed,explicit_comdat_identity,pass,GCC and Clang symbol/group keys are byte-identical f.c99if

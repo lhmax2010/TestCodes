@@ -1,0 +1,46 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-baseline-differences/gcc.dead_if.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002011c0 <_start>:
+  2011c0:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011c5:	e8 15 00 00 00       	call   2011df <call>
+  2011ca:	83 f8 0b             	cmp    $0xb,%eax
+  2011cd:	74 07                	je     2011d6 <_start+0x16>
+  2011cf:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011d4:	eb 02                	jmp    2011d8 <_start+0x18>
+  2011d6:	31 ff                	xor    %edi,%edi
+  2011d8:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  2011dd:	0f 05                	syscall
+
+00000000002011df <call>:
+  2011df:	55                   	push   %rbp
+  2011e0:	48 89 e5             	mov    %rsp,%rbp
+  2011e3:	48 83 ec 10          	sub    $0x10,%rsp
+  2011e7:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  2011ea:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  2011ed:	89 c7                	mov    %eax,%edi
+  2011ef:	e8 0c 00 00 00       	call   201200 <f>
+  2011f4:	c9                   	leave
+  2011f5:	c3                   	ret
+  2011f6:	cc                   	int3
+  2011f7:	cc                   	int3
+  2011f8:	cc                   	int3
+  2011f9:	cc                   	int3
+  2011fa:	cc                   	int3
+  2011fb:	cc                   	int3
+  2011fc:	cc                   	int3
+  2011fd:	cc                   	int3
+  2011fe:	cc                   	int3
+  2011ff:	cc                   	int3
+
+0000000000201200 <f>:
+  201200:	55                   	push   %rbp
+  201201:	48 89 e5             	mov    %rsp,%rbp
+  201204:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  201207:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  20120a:	83 c0 0a             	add    $0xa,%eax
+  20120d:	5d                   	pop    %rbp
+  20120e:	c3                   	ret

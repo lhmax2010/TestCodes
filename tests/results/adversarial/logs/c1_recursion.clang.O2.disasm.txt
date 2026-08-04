@@ -1,0 +1,82 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/c1_recursion.clang.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <main>:
+   0:	50                   	push   %rax
+   1:	bf 05 00 00 00       	mov    $0x5,%edi
+   6:	e8 00 00 00 00       	call   b <main+0xb>
+   b:	31 c9                	xor    %ecx,%ecx
+   d:	83 f8 78             	cmp    $0x78,%eax
+  10:	0f 95 c1             	setne  %cl
+  13:	89 c8                	mov    %ecx,%eax
+  15:	59                   	pop    %rcx
+  16:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	b8 01 00 00 00       	mov    $0x1,%eax
+   5:	83 ff 02             	cmp    $0x2,%edi
+   8:	0f 8c df 00 00 00    	jl     ed <f.c99if+0xed>
+   e:	83 ff 09             	cmp    $0x9,%edi
+  11:	0f 82 c9 00 00 00    	jb     e0 <f.c99if+0xe0>
+  17:	8d 4f ff             	lea    -0x1(%rdi),%ecx
+  1a:	89 ca                	mov    %ecx,%edx
+  1c:	83 e2 f8             	and    $0xfffffff8,%edx
+  1f:	66 0f 6e c7          	movd   %edi,%xmm0
+  23:	29 d7                	sub    %edx,%edi
+  25:	66 0f 70 c0 00       	pshufd $0x0,%xmm0,%xmm0
+  2a:	66 0f fe 05 00 00 00 	paddd  0x0(%rip),%xmm0        # 32 <f.c99if+0x32>
+  31:	00 
+  32:	66 0f 6f 0d 00 00 00 	movdqa 0x0(%rip),%xmm1        # 3a <f.c99if+0x3a>
+  39:	00 
+  3a:	66 0f 6f 15 00 00 00 	movdqa 0x0(%rip),%xmm2        # 42 <f.c99if+0x42>
+  41:	00 
+  42:	66 0f 6f 25 00 00 00 	movdqa 0x0(%rip),%xmm4        # 4a <f.c99if+0x4a>
+  49:	00 
+  4a:	89 d0                	mov    %edx,%eax
+  4c:	66 0f 6f d9          	movdqa %xmm1,%xmm3
+  50:	66 0f 6f e8          	movdqa %xmm0,%xmm5
+  54:	66 0f fe ea          	paddd  %xmm2,%xmm5
+  58:	66 0f 6f f0          	movdqa %xmm0,%xmm6
+  5c:	66 0f f4 f1          	pmuludq %xmm1,%xmm6
+  60:	66 0f 70 c9 f5       	pshufd $0xf5,%xmm1,%xmm1
+  65:	66 0f 70 f6 e8       	pshufd $0xe8,%xmm6,%xmm6
+  6a:	66 0f 70 f8 f5       	pshufd $0xf5,%xmm0,%xmm7
+  6f:	66 0f f4 f9          	pmuludq %xmm1,%xmm7
+  73:	66 0f 70 ff e8       	pshufd $0xe8,%xmm7,%xmm7
+  78:	66 0f 6f ce          	movdqa %xmm6,%xmm1
+  7c:	66 0f 62 cf          	punpckldq %xmm7,%xmm1
+  80:	66 0f 70 f5 f5       	pshufd $0xf5,%xmm5,%xmm6
+  85:	66 0f f4 eb          	pmuludq %xmm3,%xmm5
+  89:	66 0f 70 db f5       	pshufd $0xf5,%xmm3,%xmm3
+  8e:	66 0f 70 ed e8       	pshufd $0xe8,%xmm5,%xmm5
+  93:	66 0f f4 de          	pmuludq %xmm6,%xmm3
+  97:	66 0f 70 f3 e8       	pshufd $0xe8,%xmm3,%xmm6
+  9c:	66 0f 6f dd          	movdqa %xmm5,%xmm3
+  a0:	66 0f 62 de          	punpckldq %xmm6,%xmm3
+  a4:	66 0f fe c4          	paddd  %xmm4,%xmm0
+  a8:	83 c0 f8             	add    $0xfffffff8,%eax
+  ab:	75 a3                	jne    50 <f.c99if+0x50>
+  ad:	66 0f 70 c1 f5       	pshufd $0xf5,%xmm1,%xmm0
+  b2:	66 0f 70 d3 f5       	pshufd $0xf5,%xmm3,%xmm2
+  b7:	66 0f f4 d0          	pmuludq %xmm0,%xmm2
+  bb:	66 0f f4 d9          	pmuludq %xmm1,%xmm3
+  bf:	66 0f 70 c3 ee       	pshufd $0xee,%xmm3,%xmm0
+  c4:	66 0f f4 c3          	pmuludq %xmm3,%xmm0
+  c8:	66 0f 70 ca aa       	pshufd $0xaa,%xmm2,%xmm1
+  cd:	66 0f f4 ca          	pmuludq %xmm2,%xmm1
+  d1:	66 0f f4 c8          	pmuludq %xmm0,%xmm1
+  d5:	66 0f 7e c8          	movd   %xmm1,%eax
+  d9:	39 d1                	cmp    %edx,%ecx
+  db:	74 10                	je     ed <f.c99if+0xed>
+  dd:	0f 1f 00             	nopl   (%rax)
+  e0:	0f af c7             	imul   %edi,%eax
+  e3:	83 ff 02             	cmp    $0x2,%edi
+  e6:	8d 4f ff             	lea    -0x1(%rdi),%ecx
+  e9:	89 cf                	mov    %ecx,%edi
+  eb:	77 f3                	ja     e0 <f.c99if+0xe0>
+  ed:	c3                   	ret

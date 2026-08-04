@@ -1,0 +1,3 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/d5_pragma_weak_after.c:1:12: warning: not emitting C99 inline fallback for ‘f’ (excluded: weak) [-Wc99-inline-fallback]
+    1 | inline int f(void) { return 9; }
+      |            ^

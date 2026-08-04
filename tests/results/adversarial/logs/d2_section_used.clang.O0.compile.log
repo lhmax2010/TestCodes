@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/d2_section_used.c:2:12: warning: not emitting C99 inline fallback for 'f' (excluded: used,section) [-Wc99-inline-fallback]
+    2 | inline int f(void) { return 3; }
+      |            ^
+1 warning generated.

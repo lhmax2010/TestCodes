@@ -1,0 +1,5 @@
+case,compiler,classification,expected,status,c99if_defs,original_und,call_binding,runtime_exit,symbol_evidence,disasm_evidence,runtime_evidence,diagnostic_evidence,detail
+void_expr,gcc,record,exit_external,pass,0,1,external_f,0,pass,pass,pass,pass,expected_archived_divergence
+void_expr,clang,record,rewrite_fallback,pass,1,0,c99if,0,pass,pass,pass,pass,expected_archived_divergence
+dead_if,gcc,record,exit_external,pass,0,1,external_f,0,pass,pass,pass,pass,expected_archived_divergence
+dead_if,clang,record,rewrite_fallback,pass,1,0,c99if,0,pass,pass,pass,pass,expected_archived_divergence

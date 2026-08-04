@@ -1,0 +1,91 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/clang.typeof_vla.O0.nonlto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000201270 <_start>:
+  201270:	e8 2b 00 00 00       	call   2012a0 <probe>
+  201275:	83 f8 17             	cmp    $0x17,%eax
+  201278:	75 0e                	jne    201288 <_start+0x18>
+  20127a:	e8 a1 00 00 00       	call   201320 <identity>
+  20127f:	83 f8 01             	cmp    $0x1,%eax
+  201282:	75 04                	jne    201288 <_start+0x18>
+  201284:	31 ff                	xor    %edi,%edi
+  201286:	eb 05                	jmp    20128d <_start+0x1d>
+  201288:	bf 01 00 00 00       	mov    $0x1,%edi
+  20128d:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  201292:	0f 05                	syscall
+  201294:	cc                   	int3
+  201295:	cc                   	int3
+  201296:	cc                   	int3
+  201297:	cc                   	int3
+  201298:	cc                   	int3
+  201299:	cc                   	int3
+  20129a:	cc                   	int3
+  20129b:	cc                   	int3
+  20129c:	cc                   	int3
+  20129d:	cc                   	int3
+  20129e:	cc                   	int3
+  20129f:	cc                   	int3
+
+00000000002012a0 <probe>:
+  2012a0:	55                   	push   %rbp
+  2012a1:	48 89 e5             	mov    %rsp,%rbp
+  2012a4:	48 83 ec 20          	sub    $0x20,%rsp
+  2012a8:	48 8d 3d 41 00 00 00 	lea    0x41(%rip),%rdi        # 2012f0 <f>
+  2012af:	e8 4c 00 00 00       	call   201300 <consume>
+  2012b4:	89 c0                	mov    %eax,%eax
+  2012b6:	48 89 e1             	mov    %rsp,%rcx
+  2012b9:	48 89 4d f8          	mov    %rcx,-0x8(%rbp)
+  2012bd:	48 89 45 f0          	mov    %rax,-0x10(%rbp)
+  2012c1:	48 c1 e0 02          	shl    $0x2,%rax
+  2012c5:	48 89 45 e8          	mov    %rax,-0x18(%rbp)
+  2012c9:	bf 01 00 00 00       	mov    $0x1,%edi
+  2012ce:	e8 1d 00 00 00       	call   2012f0 <f>
+  2012d3:	89 c1                	mov    %eax,%ecx
+  2012d5:	48 8b 45 e8          	mov    -0x18(%rbp),%rax
+  2012d9:	48 63 c9             	movslq %ecx,%rcx
+  2012dc:	48 01 c8             	add    %rcx,%rax
+  2012df:	48 8b 4d f8          	mov    -0x8(%rbp),%rcx
+  2012e3:	48 89 cc             	mov    %rcx,%rsp
+  2012e6:	48 89 ec             	mov    %rbp,%rsp
+  2012e9:	5d                   	pop    %rbp
+  2012ea:	c3                   	ret
+  2012eb:	cc                   	int3
+  2012ec:	cc                   	int3
+  2012ed:	cc                   	int3
+  2012ee:	cc                   	int3
+  2012ef:	cc                   	int3
+
+00000000002012f0 <f>:
+  2012f0:	55                   	push   %rbp
+  2012f1:	48 89 e5             	mov    %rsp,%rbp
+  2012f4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  2012f7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  2012fa:	83 c0 0a             	add    $0xa,%eax
+  2012fd:	5d                   	pop    %rbp
+  2012fe:	c3                   	ret
+  2012ff:	90                   	nop
+
+0000000000201300 <consume>:
+  201300:	55                   	push   %rbp
+  201301:	48 89 e5             	mov    %rsp,%rbp
+  201304:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  201308:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  20130c:	48 89 05 2d 20 00 00 	mov    %rax,0x202d(%rip)        # 203340 <seen>
+  201313:	b8 03 00 00 00       	mov    $0x3,%eax
+  201318:	5d                   	pop    %rbp
+  201319:	c3                   	ret
+  20131a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000201320 <identity>:
+  201320:	55                   	push   %rbp
+  201321:	48 89 e5             	mov    %rsp,%rbp
+  201324:	48 8d 05 c5 ff ff ff 	lea    -0x3b(%rip),%rax        # 2012f0 <f>
+  20132b:	48 39 05 0e 20 00 00 	cmp    %rax,0x200e(%rip)        # 203340 <seen>
+  201332:	0f 94 c0             	sete   %al
+  201335:	24 01                	and    $0x1,%al
+  201337:	0f b6 c0             	movzbl %al,%eax
+  20133a:	5d                   	pop    %rbp
+  20133b:	c3                   	ret

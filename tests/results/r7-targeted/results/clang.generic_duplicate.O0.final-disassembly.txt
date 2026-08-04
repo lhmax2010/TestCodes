@@ -1,0 +1,47 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/clang.generic_duplicate.O0.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000201250 <_start>:
+  201250:	e8 2b 00 00 00       	call   201280 <g>
+  201255:	83 f8 01             	cmp    $0x1,%eax
+  201258:	75 15                	jne    20126f <_start+0x1f>
+  20125a:	e8 45 00 00 00       	call   2012a4 <provider_address>
+  20125f:	48 8b 0d 52 20 00 00 	mov    0x2052(%rip),%rcx        # 2032b8 <saved>
+  201266:	48 39 c8             	cmp    %rcx,%rax
+  201269:	75 04                	jne    20126f <_start+0x1f>
+  20126b:	31 ff                	xor    %edi,%edi
+  20126d:	eb 05                	jmp    201274 <_start+0x24>
+  20126f:	bf 01 00 00 00       	mov    $0x1,%edi
+  201274:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  201279:	0f 05                	syscall
+  20127b:	cc                   	int3
+  20127c:	cc                   	int3
+  20127d:	cc                   	int3
+  20127e:	cc                   	int3
+  20127f:	cc                   	int3
+
+0000000000201280 <g>:
+  201280:	55                   	push   %rbp
+  201281:	48 89 e5             	mov    %rsp,%rbp
+  201284:	48 8d 05 0e 00 00 00 	lea    0xe(%rip),%rax        # 201299 <f>
+  20128b:	48 89 05 26 20 00 00 	mov    %rax,0x2026(%rip)        # 2032b8 <saved>
+  201292:	e8 02 00 00 00       	call   201299 <f>
+  201297:	5d                   	pop    %rbp
+  201298:	c3                   	ret
+
+0000000000201299 <f>:
+  201299:	55                   	push   %rbp
+  20129a:	48 89 e5             	mov    %rsp,%rbp
+  20129d:	b8 01 00 00 00       	mov    $0x1,%eax
+  2012a2:	5d                   	pop    %rbp
+  2012a3:	c3                   	ret
+
+00000000002012a4 <provider_address>:
+  2012a4:	55                   	push   %rbp
+  2012a5:	48 89 e5             	mov    %rsp,%rbp
+  2012a8:	b8 99 12 20 00       	mov    $0x201299,%eax
+  2012ad:	5d                   	pop    %rbp
+  2012ae:	c3                   	ret

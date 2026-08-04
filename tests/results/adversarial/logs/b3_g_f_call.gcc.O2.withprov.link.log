@@ -1,0 +1,3 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/provider_provider_b3.c.gcc.O2.o: in function `pick':
+provider_b3.c:(.text+0x0): multiple definition of `pick'; /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/b3_g_f_call.gcc.O2.o:b3_g_f_call.c:(.text+0x0): first defined here
+collect2: error: ld returned 1 exit status

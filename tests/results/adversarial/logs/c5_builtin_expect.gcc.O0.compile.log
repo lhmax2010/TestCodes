@@ -1,0 +1,4 @@
+/usr/bin/ld: /tmp/ccQ2hj5l.o: in function `call':
+c5_builtin_expect.c:(.text+0x11): undefined reference to `f'
+/usr/bin/ld: c5_builtin_expect.c:(.text+0x29): undefined reference to `f'
+collect2: error: ld returned 1 exit status

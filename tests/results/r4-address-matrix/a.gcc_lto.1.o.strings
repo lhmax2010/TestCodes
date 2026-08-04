@@ -1,0 +1,50 @@
+0VQb
+T!$Vf&$
+"Zf]
+6*-#
+.)/Z
+}ffwf
+g|B(
+V*98?
+Sfr)$
+ML 9
+zF\r
+cg```ddbbd`
+mJRe
+jfu2
+<S $L	
+0ShUz&
+,+Z[
+-A"	%
+9]O%F
+LN>{adXOg
+C35=#_
+3eC5o
+i%gh
+rB1USV
+call_r5
+addr_r5
+'-fno-openmp' '-fno-openacc' '-fcf-protection=none' '-mtune=generic' '-march=x86-64' '-O0' '-fno-inline' '-fPIC' '-fno-unwind-tables' '-fno-asynchronous-unwind-tables' '-flto'
+GCC: (GNU) 14.2.0
+a.r5.c
+__gnu_lto_slim
+.symtab
+.strtab
+.shstrtab
+.text
+.data
+.bss
+.gnu.lto_.inline.bd2ace8cdcfb1e86
+.gnu.lto_.jmpfuncs.bd2ace8cdcfb1e86
+.gnu.lto_.ipa_modref.bd2ace8cdcfb1e86
+.gnu.lto_.lto.bd2ace8cdcfb1e86
+.gnu.lto_call_r5.1.bd2ace8cdcfb1e86
+.gnu.lto_addr_r5.2.bd2ace8cdcfb1e86
+.gnu.lto_.symbol_nodes.bd2ace8cdcfb1e86
+.gnu.lto_.refs.bd2ace8cdcfb1e86
+.gnu.lto_.decls.bd2ace8cdcfb1e86
+.gnu.lto_.symtab.bd2ace8cdcfb1e86
+.gnu.lto_.ext_symtab.bd2ace8cdcfb1e86
+.gnu.lto_.opts
+.comment
+.note.GNU-stack

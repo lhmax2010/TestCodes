@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-warning-matrix/cases/used.referenced.c:1:34: warning: not emitting C99 inline fallback for 'f' (excluded: used) [-Wc99-inline-fallback]
+    1 | __attribute__((used)) inline int f(void) { return 7; }
+      |                                  ^
+1 warning generated.

@@ -1,0 +1,36 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/c5_builtin_expect.clang.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	53                   	push   %rbx
+   1:	89 fb                	mov    %edi,%ebx
+   3:	e8 00 00 00 00       	call   8 <call+0x8>
+   8:	83 f8 29             	cmp    $0x29,%eax
+   b:	7c 08                	jl     15 <call+0x15>
+   d:	89 df                	mov    %ebx,%edi
+   f:	5b                   	pop    %rbx
+  10:	e9 00 00 00 00       	jmp    15 <call+0x15>
+  15:	31 c0                	xor    %eax,%eax
+  17:	5b                   	pop    %rbx
+  18:	c3                   	ret
+  19:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000000020 <main>:
+  20:	50                   	push   %rax
+  21:	bf 29 00 00 00       	mov    $0x29,%edi
+  26:	e8 00 00 00 00       	call   2b <main+0xb>
+  2b:	31 c9                	xor    %ecx,%ecx
+  2d:	83 f8 2a             	cmp    $0x2a,%eax
+  30:	0f 95 c1             	setne  %cl
+  33:	89 c8                	mov    %ecx,%eax
+  35:	59                   	pop    %rcx
+  36:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	8d 47 01             	lea    0x1(%rdi),%eax
+   3:	c3                   	ret

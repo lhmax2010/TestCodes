@@ -1,0 +1,6 @@
+
+Symbol table '.symtab' contains 3 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS d.b.c
+     2: 0000000000000001     1 OBJECT  GLOBAL DEFAULT  COM __gnu_lto_slim

@@ -1,0 +1,53 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/gcc.sizeof_vla.O2.nonlto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000401000 <_start>:
+  401000:	e8 2b 00 00 00       	call   401030 <probe>
+  401005:	83 f8 17             	cmp    $0x17,%eax
+  401008:	75 0e                	jne    401018 <_start+0x18>
+  40100a:	e8 61 00 00 00       	call   401070 <identity>
+  40100f:	83 f8 01             	cmp    $0x1,%eax
+  401012:	75 04                	jne    401018 <_start+0x18>
+  401014:	31 ff                	xor    %edi,%edi
+  401016:	eb 05                	jmp    40101d <_start+0x1d>
+  401018:	bf 01 00 00 00       	mov    $0x1,%edi
+  40101d:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401022:	0f 05                	syscall
+  401024:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40102b:	00 00 00 
+  40102e:	66 90                	xchg   %ax,%ax
+
+0000000000401030 <probe>:
+  401030:	53                   	push   %rbx
+  401031:	bf 50 10 40 00       	mov    $0x401050,%edi
+  401036:	e8 25 00 00 00       	call   401060 <consume>
+  40103b:	bf 01 00 00 00       	mov    $0x1,%edi
+  401040:	89 c3                	mov    %eax,%ebx
+  401042:	e8 09 00 00 00       	call   401050 <f>
+  401047:	8d 04 98             	lea    (%rax,%rbx,4),%eax
+  40104a:	5b                   	pop    %rbx
+  40104b:	c3                   	ret
+  40104c:	0f 1f 40 00          	nopl   0x0(%rax)
+
+0000000000401050 <f>:
+  401050:	8d 47 0a             	lea    0xa(%rdi),%eax
+  401053:	c3                   	ret
+  401054:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+  40105b:	00 00 00 00 
+  40105f:	90                   	nop
+
+0000000000401060 <consume>:
+  401060:	48 89 3d 99 1f 00 00 	mov    %rdi,0x1f99(%rip)        # 403000 <seen>
+  401067:	b8 03 00 00 00       	mov    $0x3,%eax
+  40106c:	c3                   	ret
+  40106d:	0f 1f 00             	nopl   (%rax)
+
+0000000000401070 <identity>:
+  401070:	31 c0                	xor    %eax,%eax
+  401072:	48 81 3d 83 1f 00 00 	cmpq   $0x401050,0x1f83(%rip)        # 403000 <seen>
+  401079:	50 10 40 00 
+  40107d:	0f 94 c0             	sete   %al
+  401080:	c3                   	ret

@@ -1,0 +1,82 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/clang.typeof_vla.O2.lto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002011d0 <_start>:
+  2011d0:	e8 2b 00 00 00       	call   201200 <probe>
+  2011d5:	83 f8 17             	cmp    $0x17,%eax
+  2011d8:	75 0e                	jne    2011e8 <_start+0x18>
+  2011da:	e8 61 00 00 00       	call   201240 <identity>
+  2011df:	83 f8 01             	cmp    $0x1,%eax
+  2011e2:	75 04                	jne    2011e8 <_start+0x18>
+  2011e4:	31 ff                	xor    %edi,%edi
+  2011e6:	eb 05                	jmp    2011ed <_start+0x1d>
+  2011e8:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011ed:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  2011f2:	0f 05                	syscall
+  2011f4:	cc                   	int3
+  2011f5:	cc                   	int3
+  2011f6:	cc                   	int3
+  2011f7:	cc                   	int3
+  2011f8:	cc                   	int3
+  2011f9:	cc                   	int3
+  2011fa:	cc                   	int3
+  2011fb:	cc                   	int3
+  2011fc:	cc                   	int3
+  2011fd:	cc                   	int3
+  2011fe:	cc                   	int3
+  2011ff:	cc                   	int3
+
+0000000000201200 <probe>:
+  201200:	50                   	push   %rax
+  201201:	e8 2a 00 00 00       	call   201230 <consume>
+  201206:	bf 01 00 00 00       	mov    $0x1,%edi
+  20120b:	e8 10 00 00 00       	call   201220 <f>
+  201210:	83 c0 0c             	add    $0xc,%eax
+  201213:	59                   	pop    %rcx
+  201214:	c3                   	ret
+  201215:	cc                   	int3
+  201216:	cc                   	int3
+  201217:	cc                   	int3
+  201218:	cc                   	int3
+  201219:	cc                   	int3
+  20121a:	cc                   	int3
+  20121b:	cc                   	int3
+  20121c:	cc                   	int3
+  20121d:	cc                   	int3
+  20121e:	cc                   	int3
+  20121f:	cc                   	int3
+
+0000000000201220 <f>:
+  201220:	8d 47 0a             	lea    0xa(%rdi),%eax
+  201223:	c3                   	ret
+  201224:	cc                   	int3
+  201225:	cc                   	int3
+  201226:	cc                   	int3
+  201227:	cc                   	int3
+  201228:	cc                   	int3
+  201229:	cc                   	int3
+  20122a:	cc                   	int3
+  20122b:	cc                   	int3
+  20122c:	cc                   	int3
+  20122d:	cc                   	int3
+  20122e:	cc                   	int3
+  20122f:	cc                   	int3
+
+0000000000201230 <consume>:
+  201230:	48 c7 05 1d 10 00 00 	movq   $0x201220,0x101d(%rip)        # 202258 <seen>
+  201237:	20 12 20 00 
+  20123b:	c3                   	ret
+  20123c:	cc                   	int3
+  20123d:	cc                   	int3
+  20123e:	cc                   	int3
+  20123f:	cc                   	int3
+
+0000000000201240 <identity>:
+  201240:	31 c0                	xor    %eax,%eax
+  201242:	48 81 3d 0b 10 00 00 	cmpq   $0x201220,0x100b(%rip)        # 202258 <seen>
+  201249:	20 12 20 00 
+  20124d:	0f 94 c0             	sete   %al
+  201250:	c3                   	ret

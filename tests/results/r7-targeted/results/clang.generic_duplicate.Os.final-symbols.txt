@@ -1,0 +1,12 @@
+
+Symbol table '.symtab' contains 9 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS generic_duplicate.c
+     2: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS generic_provider.c
+     3: 0000000000201224    43 FUNC    GLOBAL DEFAULT    2 _start
+     4: 0000000000201250    19 FUNC    GLOBAL DEFAULT    2 g
+     5: 0000000000201269     6 FUNC    GLOBAL DEFAULT    2 provider_address
+     6: 0000000000203278     8 OBJECT  GLOBAL DEFAULT    6 saved
+     7: 0000000000201263     6 FUNC    GLOBAL DEFAULT    2 f
+     8: 0000000000203270     4 OBJECT  GLOBAL DEFAULT    5 qemu_data_anchor

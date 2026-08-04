@@ -1,0 +1,36 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/gcc.sizeof_fixed.O2.nonlto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000401000 <_start>:
+  401000:	e8 2b 00 00 00       	call   401030 <probe>
+  401005:	83 f8 0a             	cmp    $0xa,%eax
+  401008:	74 07                	je     401011 <_start+0x11>
+  40100a:	bf 01 00 00 00       	mov    $0x1,%edi
+  40100f:	eb 02                	jmp    401013 <_start+0x13>
+  401011:	31 ff                	xor    %edi,%edi
+  401013:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401018:	0f 05                	syscall
+  40101a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000401020 <metadata>:
+  401020:	b8 08 00 00 00       	mov    $0x8,%eax
+  401025:	c3                   	ret
+  401026:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40102d:	00 00 00 
+
+0000000000401030 <probe>:
+  401030:	48 83 ec 08          	sub    $0x8,%rsp
+  401034:	bf 01 00 00 00       	mov    $0x1,%edi
+  401039:	e8 12 00 00 00       	call   401050 <f.c99if>
+  40103e:	48 83 c4 08          	add    $0x8,%rsp
+  401042:	83 c0 08             	add    $0x8,%eax
+  401045:	c3                   	ret
+  401046:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  40104d:	00 00 00 
+
+0000000000401050 <f.c99if>:
+  401050:	8d 47 01             	lea    0x1(%rdi),%eax
+  401053:	c3                   	ret

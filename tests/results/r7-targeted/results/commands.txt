@@ -1,0 +1,12 @@
+gcc direct_call_argument O0
+gcc generic_duplicate O0
+gcc direct_call_argument O2
+gcc generic_duplicate O2
+gcc direct_call_argument Os
+gcc generic_duplicate Os
+clang direct_call_argument O0
+clang generic_duplicate O0
+clang direct_call_argument O2
+clang generic_duplicate O2
+clang direct_call_argument Os
+clang generic_duplicate Os

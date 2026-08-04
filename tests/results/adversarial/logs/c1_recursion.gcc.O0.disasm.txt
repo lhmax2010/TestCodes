@@ -1,0 +1,35 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/c1_recursion.gcc.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <main>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	bf 05 00 00 00       	mov    $0x5,%edi
+   9:	e8 00 00 00 00       	call   e <main+0xe>
+   e:	83 f8 78             	cmp    $0x78,%eax
+  11:	0f 95 c0             	setne  %al
+  14:	0f b6 c0             	movzbl %al,%eax
+  17:	5d                   	pop    %rbp
+  18:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   b:	83 7d fc 01          	cmpl   $0x1,-0x4(%rbp)
+   f:	7e 13                	jle    24 <f.c99if+0x24>
+  11:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  14:	83 e8 01             	sub    $0x1,%eax
+  17:	89 c7                	mov    %eax,%edi
+  19:	e8 00 00 00 00       	call   1e <f.c99if+0x1e>
+  1e:	0f af 45 fc          	imul   -0x4(%rbp),%eax
+  22:	eb 05                	jmp    29 <f.c99if+0x29>
+  24:	b8 01 00 00 00       	mov    $0x1,%eax
+  29:	c9                   	leave
+  2a:	c3                   	ret

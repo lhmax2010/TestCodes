@@ -1,0 +1,26 @@
+TranslationUnitDecl 0x5b272d34d808 <<invalid sloc>> <invalid sloc>
+|-TypedefDecl 0x5b272d34e3e0 <<invalid sloc>> <invalid sloc> implicit __int128_t '__int128'
+| `-BuiltinType 0x5b272d34ddd0 '__int128'
+|-TypedefDecl 0x5b272d34e450 <<invalid sloc>> <invalid sloc> implicit __uint128_t 'unsigned __int128'
+| `-BuiltinType 0x5b272d34ddf0 'unsigned __int128'
+|-TypedefDecl 0x5b272d34e760 <<invalid sloc>> <invalid sloc> implicit __NSConstantString 'struct __NSConstantString_tag'
+| `-RecordType 0x5b272d34e530 'struct __NSConstantString_tag'
+|   `-Record 0x5b272d34e4a8 '__NSConstantString_tag'
+|-TypedefDecl 0x5b272d34e088 <<invalid sloc>> <invalid sloc> implicit __builtin_ms_va_list 'char *'
+| `-PointerType 0x5b272d34e040 'char *'
+|   `-BuiltinType 0x5b272d34d8b0 'char'
+|-TypedefDecl 0x5b272d34e370 <<invalid sloc>> <invalid sloc> implicit __builtin_va_list 'struct __va_list_tag[1]'
+| `-ConstantArrayType 0x5b272d34e320 'struct __va_list_tag[1]' 1 
+|   `-RecordType 0x5b272d34e160 'struct __va_list_tag'
+|     `-Record 0x5b272d34e0e0 '__va_list_tag'
+|-FunctionDecl 0x5b272d3b4eb8 </home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-attribute-matrix/cases/pragma_weak.c:2:1, col:32> col:12 used f 'int (void)' inline
+| |-CompoundStmt 0x5b272d3b5030 <col:20, col:32>
+| | `-ReturnStmt 0x5b272d3b5020 <col:22, col:29>
+| |   `-IntegerLiteral 0x5b272d3b5000 <col:29> 'int' 7
+| `-WeakAttr 0x5b272d3b4fa8 <line:1:14> Implicit
+`-FunctionDecl 0x5b272d3b50e8 <line:3:1, col:30> col:5 call 'int (void)'
+  `-CompoundStmt 0x5b272d3b5230 <col:16, col:30>
+    `-ReturnStmt 0x5b272d3b5220 <col:18, col:27>
+      `-CallExpr 0x5b272d3b51f8 <col:25, col:27> 'int'
+        `-ImplicitCastExpr 0x5b272d3b51e0 <col:25> 'int (*)(void)' <FunctionToPointerDecay>
+          `-DeclRefExpr 0x5b272d3b5190 <col:25> 'int (void)' Function 0x5b272d3b4eb8 'f' 'int (void)'

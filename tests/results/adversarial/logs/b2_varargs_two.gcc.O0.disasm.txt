@@ -1,0 +1,26 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/b2_varargs_two.gcc.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	ba 00 00 00 00       	mov    $0x0,%edx
+   9:	be 00 00 00 00       	mov    $0x0,%esi
+   e:	bf 07 00 00 00       	mov    $0x7,%edi
+  13:	b8 00 00 00 00       	mov    $0x0,%eax
+  18:	e8 00 00 00 00       	call   1d <call+0x1d>
+  1d:	5d                   	pop    %rbp
+  1e:	c3                   	ret
+
+000000000000001f <main>:
+  1f:	55                   	push   %rbp
+  20:	48 89 e5             	mov    %rsp,%rbp
+  23:	e8 00 00 00 00       	call   28 <main+0x9>
+  28:	83 f8 07             	cmp    $0x7,%eax
+  2b:	0f 95 c0             	setne  %al
+  2e:	0f b6 c0             	movzbl %al,%eax
+  31:	5d                   	pop    %rbp
+  32:	c3                   	ret

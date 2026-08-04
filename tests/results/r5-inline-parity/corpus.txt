@@ -1,0 +1,5 @@
+corpus: compiler-rt production sources
+source_root: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins
+files: extendsfdf2.c extendhfsf2.c truncdfsf2.c
+header_inline_implementations: fp_extend_impl.inc fp_trunc_impl.inc
+note: full libtpl-egl source was not present in the restored workspace

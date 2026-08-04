@@ -1,0 +1,33 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/k4_vm_sizeof_call.gcc.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	53                   	push   %rbx
+   1:	e8 00 00 00 00       	call   6 <call+0x6>
+   6:	31 ff                	xor    %edi,%edi
+   8:	89 c3                	mov    %eax,%ebx
+   a:	e8 00 00 00 00       	call   f <call+0xf>
+   f:	8d 04 98             	lea    (%rax,%rbx,4),%eax
+  12:	5b                   	pop    %rbx
+  13:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	8d 47 01             	lea    0x1(%rdi),%eax
+   3:	c3                   	ret
+
+Disassembly of section .text.startup:
+
+0000000000000000 <main>:
+   0:	48 83 ec 08          	sub    $0x8,%rsp
+   4:	bf 0a 00 00 00       	mov    $0xa,%edi
+   9:	e8 00 00 00 00       	call   e <main+0xe>
+   e:	83 f8 2d             	cmp    $0x2d,%eax
+  11:	0f 95 c0             	setne  %al
+  14:	48 83 c4 08          	add    $0x8,%rsp
+  18:	0f b6 c0             	movzbl %al,%eax
+  1b:	c3                   	ret

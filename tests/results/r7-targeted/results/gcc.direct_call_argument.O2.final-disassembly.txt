@@ -1,0 +1,79 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/gcc.direct_call_argument.O2.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002011c0 <_start>:
+  2011c0:	e8 1b 00 00 00       	call   2011e0 <g>
+  2011c5:	83 f8 07             	cmp    $0x7,%eax
+  2011c8:	74 07                	je     2011d1 <_start+0x11>
+  2011ca:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011cf:	eb 02                	jmp    2011d3 <_start+0x13>
+  2011d1:	31 ff                	xor    %edi,%edi
+  2011d3:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  2011d8:	0f 05                	syscall
+  2011da:	cc                   	int3
+  2011db:	cc                   	int3
+  2011dc:	cc                   	int3
+  2011dd:	cc                   	int3
+  2011de:	cc                   	int3
+  2011df:	cc                   	int3
+
+00000000002011e0 <g>:
+  2011e0:	be f0 11 20 00       	mov    $0x2011f0,%esi
+  2011e5:	31 ff                	xor    %edi,%edi
+  2011e7:	31 c0                	xor    %eax,%eax
+  2011e9:	e9 02 00 00 00       	jmp    2011f0 <f>
+  2011ee:	cc                   	int3
+  2011ef:	cc                   	int3
+
+00000000002011f0 <f>:
+  2011f0:	48 83 ec 58          	sub    $0x58,%rsp
+  2011f4:	48 89 74 24 a8       	mov    %rsi,-0x58(%rsp)
+  2011f9:	48 89 54 24 b0       	mov    %rdx,-0x50(%rsp)
+  2011fe:	48 89 4c 24 b8       	mov    %rcx,-0x48(%rsp)
+  201203:	4c 89 44 24 c0       	mov    %r8,-0x40(%rsp)
+  201208:	4c 89 4c 24 c8       	mov    %r9,-0x38(%rsp)
+  20120d:	84 c0                	test   %al,%al
+  20120f:	74 27                	je     201238 <f+0x48>
+  201211:	0f 29 44 24 d0       	movaps %xmm0,-0x30(%rsp)
+  201216:	0f 29 4c 24 e0       	movaps %xmm1,-0x20(%rsp)
+  20121b:	0f 29 54 24 f0       	movaps %xmm2,-0x10(%rsp)
+  201220:	0f 29 1c 24          	movaps %xmm3,(%rsp)
+  201224:	0f 29 64 24 10       	movaps %xmm4,0x10(%rsp)
+  201229:	0f 29 6c 24 20       	movaps %xmm5,0x20(%rsp)
+  20122e:	0f 29 74 24 30       	movaps %xmm6,0x30(%rsp)
+  201233:	0f 29 7c 24 40       	movaps %xmm7,0x40(%rsp)
+  201238:	48 8d 44 24 a0       	lea    -0x60(%rsp),%rax
+  20123d:	48 89 44 24 90       	mov    %rax,-0x70(%rsp)
+  201242:	48 8d 44 24 60       	lea    0x60(%rsp),%rax
+  201247:	48 89 44 24 88       	mov    %rax,-0x78(%rsp)
+  20124c:	48 b8 08 00 00 00 30 	movabs $0x3000000008,%rax
+  201253:	00 00 00 
+  201256:	48 89 44 24 80       	mov    %rax,-0x80(%rsp)
+  20125b:	b9 08 00 00 00       	mov    $0x8,%ecx
+  201260:	48 83 f9 28          	cmp    $0x28,%rcx
+  201264:	77 13                	ja     201279 <f+0x89>
+  201266:	b8 08 00 00 00       	mov    $0x8,%eax
+  20126b:	48 03 44 24 90       	add    -0x70(%rsp),%rax
+  201270:	83 c1 08             	add    $0x8,%ecx
+  201273:	89 4c 24 80          	mov    %ecx,-0x80(%rsp)
+  201277:	eb 0e                	jmp    201287 <f+0x97>
+  201279:	48 8b 44 24 88       	mov    -0x78(%rsp),%rax
+  20127e:	48 8d 48 08          	lea    0x8(%rax),%rcx
+  201282:	48 89 4c 24 88       	mov    %rcx,-0x78(%rsp)
+  201287:	48 8d 0d 62 ff ff ff 	lea    -0x9e(%rip),%rcx        # 2011f0 <f>
+  20128e:	83 c7 07             	add    $0x7,%edi
+  201291:	48 39 08             	cmp    %rcx,(%rax)
+  201294:	b8 63 00 00 00       	mov    $0x63,%eax
+  201299:	0f 44 c7             	cmove  %edi,%eax
+  20129c:	48 83 c4 58          	add    $0x58,%rsp
+  2012a0:	c3                   	ret
+  2012a1:	66 66 66 66 66 66 2e 	data16 data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  2012a8:	0f 1f 84 00 00 00 00 
+  2012af:	00 
+
+00000000002012b0 <provider_address>:
+  2012b0:	48 8d 05 39 ff ff ff 	lea    -0xc7(%rip),%rax        # 2011f0 <f>
+  2012b7:	c3                   	ret

@@ -1,0 +1,18 @@
+
+;; Function f (null)
+;; enabled by -tree-original
+
+
+{
+  return 1;
+}
+
+
+;; Function g (null)
+;; enabled by -tree-original
+
+
+{
+  return saved = f;, f ();;
+}
+

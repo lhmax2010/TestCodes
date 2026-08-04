@@ -1,0 +1,14 @@
+GCC: (GNU) 14.2.0
+b.r3.c
+f.localalias
+call_r3
+addr_r3
+_GLOBAL_OFFSET_TABLE_
+.symtab
+.strtab
+.shstrtab
+.rela.text
+.data
+.bss
+.comment
+.note.GNU-stack

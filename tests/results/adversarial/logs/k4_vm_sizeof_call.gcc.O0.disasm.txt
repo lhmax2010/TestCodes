@@ -1,0 +1,45 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/k4_vm_sizeof_call.gcc.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	53                   	push   %rbx
+   5:	48 83 ec 18          	sub    $0x18,%rsp
+   9:	89 7d ec             	mov    %edi,-0x14(%rbp)
+   c:	8b 45 ec             	mov    -0x14(%rbp),%eax
+   f:	89 c7                	mov    %eax,%edi
+  11:	e8 00 00 00 00       	call   16 <call+0x16>
+  16:	c1 e0 02             	shl    $0x2,%eax
+  19:	89 c3                	mov    %eax,%ebx
+  1b:	bf 00 00 00 00       	mov    $0x0,%edi
+  20:	e8 00 00 00 00       	call   25 <call+0x25>
+  25:	01 d8                	add    %ebx,%eax
+  27:	48 8b 5d f8          	mov    -0x8(%rbp),%rbx
+  2b:	c9                   	leave
+  2c:	c3                   	ret
+
+000000000000002d <main>:
+  2d:	55                   	push   %rbp
+  2e:	48 89 e5             	mov    %rsp,%rbp
+  31:	bf 0a 00 00 00       	mov    $0xa,%edi
+  36:	e8 00 00 00 00       	call   3b <main+0xe>
+  3b:	83 f8 2d             	cmp    $0x2d,%eax
+  3e:	0f 95 c0             	setne  %al
+  41:	0f b6 c0             	movzbl %al,%eax
+  44:	5d                   	pop    %rbp
+  45:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+   a:	83 c0 01             	add    $0x1,%eax
+   d:	5d                   	pop    %rbp
+   e:	c3                   	ret

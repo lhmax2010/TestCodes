@@ -1,0 +1,39 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/k5_noinline_attr.clang.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	55                   	push   %rbp
+   1:	53                   	push   %rbx
+   2:	50                   	push   %rax
+   3:	89 fb                	mov    %edi,%ebx
+   5:	e8 00 00 00 00       	call   a <call+0xa>
+   a:	89 c5                	mov    %eax,%ebp
+   c:	ff c3                	inc    %ebx
+   e:	89 df                	mov    %ebx,%edi
+  10:	e8 00 00 00 00       	call   15 <call+0x15>
+  15:	01 e8                	add    %ebp,%eax
+  17:	48 83 c4 08          	add    $0x8,%rsp
+  1b:	5b                   	pop    %rbx
+  1c:	5d                   	pop    %rbp
+  1d:	c3                   	ret
+  1e:	66 90                	xchg   %ax,%ax
+
+0000000000000020 <main>:
+  20:	50                   	push   %rax
+  21:	bf 14 00 00 00       	mov    $0x14,%edi
+  26:	e8 00 00 00 00       	call   2b <main+0xb>
+  2b:	31 c9                	xor    %ecx,%ecx
+  2d:	83 f8 2b             	cmp    $0x2b,%eax
+  30:	0f 95 c1             	setne  %cl
+  33:	89 c8                	mov    %ecx,%eax
+  35:	59                   	pop    %rcx
+  36:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	8d 47 01             	lea    0x1(%rdi),%eax
+   3:	c3                   	ret

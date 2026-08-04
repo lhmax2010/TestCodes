@@ -1,0 +1,12 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/k5_noinline_attr.c:1:12: warning: inline function ‘f’ given attribute ‘noinline’ [-Wattributes]
+    1 | inline int f(int x) __attribute__((noinline));
+      |            ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/k5_noinline_attr.c:2:1: warning: inline declaration of ‘f’ follows declaration with attribute ‘noinline’ [-Wattributes]
+    2 | inline int f(int x) { return x + 1; }
+      | ^~~~~~
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/k5_noinline_attr.c:1:12: note: previous declaration of ‘f’ with type ‘int(int)’
+    1 | inline int f(int x) __attribute__((noinline));
+      |            ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/k5_noinline_attr.c:2:12: warning: emitting hidden COMDAT fallback definition for C99 inline function ‘f’ [-Wc99-inline-fallback]
+    2 | inline int f(int x) { return x + 1; }
+      |            ^

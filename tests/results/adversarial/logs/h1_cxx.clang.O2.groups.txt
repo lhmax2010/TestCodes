@@ -1,0 +1,4 @@
+
+COMDAT group section [    4] `.group' [_Z1fi] contains 1 sections:
+   [Index]    Name
+   [    5]   .text._Z1fi

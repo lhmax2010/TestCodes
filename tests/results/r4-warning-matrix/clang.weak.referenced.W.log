@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-warning-matrix/cases/weak.referenced.c:2:12: warning: C99 inline function 'f' is referenced in this translation unit and may need a fallback external definition (excluded: weak) [-Wc99-inline-fallback]
+    2 | inline int f(void) { return 7; }
+      |            ^
+1 warning generated.

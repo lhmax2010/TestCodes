@@ -1,0 +1,7 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-release-finalization/cases/late_candidate_user.c:1:12: warning: C99 inline function 'a' emitted a renamed fallback external definition [-Wc99-inline-fallback]
+    1 | inline int a(int n) { return n + 1; }
+      |            ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-release-finalization/cases/late_candidate_user.c:2:12: warning: C99 inline function 'b' emitted a renamed fallback external definition [-Wc99-inline-fallback]
+    2 | inline int b(int n) { return a(n) + 2; }
+      |            ^
+2 warnings generated.

@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-attribute-matrix/cases/weak_attr.c:1:34: warning: inline function ‘f’ declared weak [-Wattributes]
+    1 | __attribute__((weak)) inline int f(void) { return 7; }
+      |                                  ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-attribute-matrix/cases/weak_attr.c:1:34: warning: emitting hidden COMDAT fallback definition for C99 inline function ‘f’ [-Wc99-inline-fallback]

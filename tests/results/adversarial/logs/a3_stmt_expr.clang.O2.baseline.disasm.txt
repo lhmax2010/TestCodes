@@ -1,0 +1,29 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/a3_stmt_expr.clang.O2.baseline.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	48 8b 05 00 00 00 00 	mov    0x0(%rip),%rax        # 7 <call+0x7>
+   7:	48 89 05 00 00 00 00 	mov    %rax,0x0(%rip)        # e <call+0xe>
+   e:	e9 00 00 00 00       	jmp    13 <call+0x13>
+  13:	66 66 66 66 2e 0f 1f 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  1a:	84 00 00 00 00 00 
+
+0000000000000020 <main>:
+  20:	50                   	push   %rax
+  21:	bf 29 00 00 00       	mov    $0x29,%edi
+  26:	e8 00 00 00 00       	call   2b <main+0xb>
+  2b:	89 c1                	mov    %eax,%ecx
+  2d:	b8 01 00 00 00       	mov    $0x1,%eax
+  32:	83 f9 2a             	cmp    $0x2a,%ecx
+  35:	75 15                	jne    4c <main+0x2c>
+  37:	bf 01 00 00 00       	mov    $0x1,%edi
+  3c:	ff 15 00 00 00 00    	call   *0x0(%rip)        # 42 <main+0x22>
+  42:	89 c1                	mov    %eax,%ecx
+  44:	31 c0                	xor    %eax,%eax
+  46:	83 f9 02             	cmp    $0x2,%ecx
+  49:	0f 95 c0             	setne  %al
+  4c:	59                   	pop    %rcx
+  4d:	c3                   	ret

@@ -1,0 +1,6 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/f2_asm_collision.c:4:12: warning: emitting hidden COMDAT fallback definition for C99 inline function ‘f’ [-Wc99-inline-fallback]
+    4 | inline int f(void) { return 21; }
+      |            ^
+/usr/bin/ld: /lib/x86_64-linux-gnu/crt1.o: in function `_start':
+(.text+0x1b): undefined reference to `main'
+collect2: error: ld returned 1 exit status

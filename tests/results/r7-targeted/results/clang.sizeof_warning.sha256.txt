@@ -1,0 +1,2 @@
+da0535c08fba53c2868fc3b6728c25ca5e3abb37345878b08842c35b91ee4bf8  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/clang.sizeof_warning.baseline.o
+da0535c08fba53c2868fc3b6728c25ca5e3abb37345878b08842c35b91ee4bf8  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/clang.sizeof_warning.o

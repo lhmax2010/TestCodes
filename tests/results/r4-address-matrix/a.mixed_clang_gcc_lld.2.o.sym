@@ -1,0 +1,10 @@
+
+Symbol table '.symtab' contains 7 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS a.r3.c
+     2: 0000000000000000    11 FUNC    LOCAL  DEFAULT    1 f.localalias
+     3: 0000000000000000    11 FUNC    GLOBAL DEFAULT    1 f
+     4: 000000000000000b    11 FUNC    GLOBAL DEFAULT    1 call_r3
+     5: 0000000000000016    13 FUNC    GLOBAL DEFAULT    1 addr_r3
+     6: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND _GLOBAL_OFFSET_TABLE_

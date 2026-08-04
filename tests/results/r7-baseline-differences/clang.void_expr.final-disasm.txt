@@ -1,0 +1,54 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-baseline-differences/clang.void_expr.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002011a0 <_start>:
+  2011a0:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011a5:	e8 16 00 00 00       	call   2011c0 <call>
+  2011aa:	83 f8 02             	cmp    $0x2,%eax
+  2011ad:	74 07                	je     2011b6 <_start+0x16>
+  2011af:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011b4:	eb 02                	jmp    2011b8 <_start+0x18>
+  2011b6:	31 ff                	xor    %edi,%edi
+  2011b8:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  2011bd:	0f 05                	syscall
+  2011bf:	cc                   	int3
+
+00000000002011c0 <call>:
+  2011c0:	55                   	push   %rbp
+  2011c1:	48 89 e5             	mov    %rsp,%rbp
+  2011c4:	48 83 ec 10          	sub    $0x10,%rsp
+  2011c8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  2011cb:	8b 7d fc             	mov    -0x4(%rbp),%edi
+  2011ce:	e8 0d 00 00 00       	call   2011e0 <f.c99if>
+  2011d3:	48 83 c4 10          	add    $0x10,%rsp
+  2011d7:	5d                   	pop    %rbp
+  2011d8:	c3                   	ret
+  2011d9:	cc                   	int3
+  2011da:	cc                   	int3
+  2011db:	cc                   	int3
+  2011dc:	cc                   	int3
+  2011dd:	cc                   	int3
+  2011de:	cc                   	int3
+  2011df:	cc                   	int3
+
+00000000002011e0 <f.c99if>:
+  2011e0:	55                   	push   %rbp
+  2011e1:	48 89 e5             	mov    %rsp,%rbp
+  2011e4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  2011e7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  2011ea:	83 c0 01             	add    $0x1,%eax
+  2011ed:	5d                   	pop    %rbp
+  2011ee:	c3                   	ret
+  2011ef:	cc                   	int3
+
+00000000002011f0 <f>:
+  2011f0:	55                   	push   %rbp
+  2011f1:	48 89 e5             	mov    %rsp,%rbp
+  2011f4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  2011f7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  2011fa:	83 c0 0a             	add    $0xa,%eax
+  2011fd:	5d                   	pop    %rbp
+  2011fe:	c3                   	ret

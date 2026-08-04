@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-release-matrix/cases/late_address.c:1:12: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken) [-Wc99-inline-fallback]
+    1 | inline int f(int n) { return n + 1; }
+      |            ^
+1 warning generated.

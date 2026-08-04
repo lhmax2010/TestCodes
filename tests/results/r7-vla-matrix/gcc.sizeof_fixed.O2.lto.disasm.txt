@@ -1,0 +1,29 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/gcc.sizeof_fixed.O2.lto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000401000 <_start>:
+  401000:	e8 2b 00 00 00       	call   401030 <probe>
+  401005:	83 f8 0a             	cmp    $0xa,%eax
+  401008:	74 07                	je     401011 <_start+0x11>
+  40100a:	bf 01 00 00 00       	mov    $0x1,%edi
+  40100f:	eb 02                	jmp    401013 <_start+0x13>
+  401011:	31 ff                	xor    %edi,%edi
+  401013:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401018:	0f 05                	syscall
+  40101a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000401020 <f.c99if>:
+  401020:	8d 47 01             	lea    0x1(%rdi),%eax
+  401023:	c3                   	ret
+  401024:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+  40102b:	00 00 00 00 
+  40102f:	90                   	nop
+
+0000000000401030 <probe>:
+  401030:	bf 01 00 00 00       	mov    $0x1,%edi
+  401035:	e8 e6 ff ff ff       	call   401020 <f.c99if>
+  40103a:	83 c0 08             	add    $0x8,%eax
+  40103d:	c3                   	ret

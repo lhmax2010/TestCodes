@@ -1,0 +1,9 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/k2_dead_static_caller.gcc.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.startup:
+
+0000000000000000 <main>:
+   0:	31 c0                	xor    %eax,%eax
+   2:	c3                   	ret

@@ -1,0 +1,8 @@
+remark: 'clz_in_sig_frac' inlined into '__extendXfYf2__' with (cost=-15025, threshold=487) at callsite __extendXfYf2__:46:25; [-Rpass=inline]
+remark: 'construct_dst_rep' inlined into '__extendXfYf2__' with (cost=-15025, threshold=487) at callsite __extendXfYf2__:62:28; [-Rpass=inline]
+remark: 'dstFromRep' inlined into '__extendXfYf2__' with (cost=-15035, threshold=487) at callsite __extendXfYf2__:63:10; [-Rpass=inline]
+remark: '__extendXfYf2__' inlined into '__extendsfdf2' with (cost=-14920, threshold=325) at callsite __extendsfdf2:0:56; [-Rpass=inline]
+remark: 'extract_exp_from_src' inlined into '__extendXfYf2__' with (cost=-15025, threshold=487) at callsite __extendXfYf2__:12:28; [-Rpass=inline]
+remark: 'extract_sig_frac_from_src' inlined into '__extendXfYf2__' with (cost=-15030, threshold=487) at callsite __extendXfYf2__:13:32; [-Rpass=inline]
+remark: 'extract_sign_from_src' inlined into '__extendXfYf2__' with (cost=-15030, threshold=487) at callsite __extendXfYf2__:11:29; [-Rpass=inline]
+remark: 'srcToRep' inlined into '__extendXfYf2__' with (cost=-15035, threshold=487) at callsite __extendXfYf2__:10:26; [-Rpass=inline]

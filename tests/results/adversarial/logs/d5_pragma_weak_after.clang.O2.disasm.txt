@@ -1,0 +1,26 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/d5_pragma_weak_after.clang.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	e9 00 00 00 00       	jmp    5 <call+0x5>
+   5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   c:	00 00 00 00 
+
+0000000000000010 <f>:
+  10:	b8 09 00 00 00       	mov    $0x9,%eax
+  15:	c3                   	ret
+  16:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  1d:	00 00 00 
+
+0000000000000020 <main>:
+  20:	50                   	push   %rax
+  21:	e8 00 00 00 00       	call   26 <main+0x6>
+  26:	31 c9                	xor    %ecx,%ecx
+  28:	83 f8 09             	cmp    $0x9,%eax
+  2b:	0f 95 c1             	setne  %cl
+  2e:	89 c8                	mov    %ecx,%eax
+  30:	59                   	pop    %rcx
+  31:	c3                   	ret

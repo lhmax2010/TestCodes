@@ -1,0 +1,3 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/fixtures/direct_call_argument.c:1:12: warning: not emitting C99 inline fallback for ‘f’ (excluded: address-taken) [-Wc99-inline-fallback]
+    1 | inline int f(int x, ...)
+      |            ^

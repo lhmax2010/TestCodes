@@ -1,0 +1,3 @@
+/usr/bin/ld: /tmp/k3_sizeof_call_plus_call-37d056.o: in function `call':
+k3_sizeof_call_plus_call.c:(.text+0x2): undefined reference to `f'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

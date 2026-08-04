@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/a4_comma_ptr.c:2:36: warning: left operand of comma operator has no effect [-Wunused-value]
+    2 | int call(int x) { int (*p)(int) = (0, f); return p(x) + f(0); }
+      |                                    ^
+1 warning generated.

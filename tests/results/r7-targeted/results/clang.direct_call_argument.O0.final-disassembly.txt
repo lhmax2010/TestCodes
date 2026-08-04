@@ -1,0 +1,92 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/clang.direct_call_argument.O0.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000201250 <_start>:
+  201250:	e8 1b 00 00 00       	call   201270 <g>
+  201255:	83 f8 07             	cmp    $0x7,%eax
+  201258:	74 07                	je     201261 <_start+0x11>
+  20125a:	bf 01 00 00 00       	mov    $0x1,%edi
+  20125f:	eb 02                	jmp    201263 <_start+0x13>
+  201261:	31 ff                	xor    %edi,%edi
+  201263:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  201268:	0f 05                	syscall
+  20126a:	cc                   	int3
+  20126b:	cc                   	int3
+  20126c:	cc                   	int3
+  20126d:	cc                   	int3
+  20126e:	cc                   	int3
+  20126f:	cc                   	int3
+
+0000000000201270 <g>:
+  201270:	55                   	push   %rbp
+  201271:	48 89 e5             	mov    %rsp,%rbp
+  201274:	31 ff                	xor    %edi,%edi
+  201276:	48 8d 35 09 00 00 00 	lea    0x9(%rip),%rsi        # 201286 <f>
+  20127d:	b0 00                	mov    $0x0,%al
+  20127f:	e8 02 00 00 00       	call   201286 <f>
+  201284:	5d                   	pop    %rbp
+  201285:	c3                   	ret
+
+0000000000201286 <f>:
+  201286:	55                   	push   %rbp
+  201287:	48 89 e5             	mov    %rsp,%rbp
+  20128a:	48 83 ec 68          	sub    $0x68,%rsp
+  20128e:	89 bd 2c ff ff ff    	mov    %edi,-0xd4(%rbp)
+  201294:	48 89 b5 58 ff ff ff 	mov    %rsi,-0xa8(%rbp)
+  20129b:	48 89 95 60 ff ff ff 	mov    %rdx,-0xa0(%rbp)
+  2012a2:	48 89 8d 68 ff ff ff 	mov    %rcx,-0x98(%rbp)
+  2012a9:	4c 89 85 70 ff ff ff 	mov    %r8,-0x90(%rbp)
+  2012b0:	4c 89 8d 78 ff ff ff 	mov    %r9,-0x88(%rbp)
+  2012b7:	84 c0                	test   %al,%al
+  2012b9:	74 20                	je     2012db <f+0x55>
+  2012bb:	0f 29 45 80          	movaps %xmm0,-0x80(%rbp)
+  2012bf:	0f 29 4d 90          	movaps %xmm1,-0x70(%rbp)
+  2012c3:	0f 29 55 a0          	movaps %xmm2,-0x60(%rbp)
+  2012c7:	0f 29 5d b0          	movaps %xmm3,-0x50(%rbp)
+  2012cb:	0f 29 65 c0          	movaps %xmm4,-0x40(%rbp)
+  2012cf:	0f 29 6d d0          	movaps %xmm5,-0x30(%rbp)
+  2012d3:	0f 29 75 e0          	movaps %xmm6,-0x20(%rbp)
+  2012d7:	0f 29 7d f0          	movaps %xmm7,-0x10(%rbp)
+  2012db:	c7 85 30 ff ff ff 08 	movl   $0x8,-0xd0(%rbp)
+  2012e2:	00 00 00 
+  2012e5:	c7 85 34 ff ff ff 30 	movl   $0x30,-0xcc(%rbp)
+  2012ec:	00 00 00 
+  2012ef:	48 8d 45 10          	lea    0x10(%rbp),%rax
+  2012f3:	48 89 85 38 ff ff ff 	mov    %rax,-0xc8(%rbp)
+  2012fa:	48 8d 85 50 ff ff ff 	lea    -0xb0(%rbp),%rax
+  201301:	48 89 85 40 ff ff ff 	mov    %rax,-0xc0(%rbp)
+  201308:	8b 85 30 ff ff ff    	mov    -0xd0(%rbp),%eax
+  20130e:	83 f8 2f             	cmp    $0x2f,%eax
+  201311:	77 23                	ja     201336 <f+0xb0>
+  201313:	48 8b 85 40 ff ff ff 	mov    -0xc0(%rbp),%rax
+  20131a:	8b 95 30 ff ff ff    	mov    -0xd0(%rbp),%edx
+  201320:	89 d2                	mov    %edx,%edx
+  201322:	48 01 d0             	add    %rdx,%rax
+  201325:	8b 95 30 ff ff ff    	mov    -0xd0(%rbp),%edx
+  20132b:	83 c2 08             	add    $0x8,%edx
+  20132e:	89 95 30 ff ff ff    	mov    %edx,-0xd0(%rbp)
+  201334:	eb 12                	jmp    201348 <f+0xc2>
+  201336:	48 8b 85 38 ff ff ff 	mov    -0xc8(%rbp),%rax
+  20133d:	48 8d 50 08          	lea    0x8(%rax),%rdx
+  201341:	48 89 95 38 ff ff ff 	mov    %rdx,-0xc8(%rbp)
+  201348:	48 8b 00             	mov    (%rax),%rax
+  20134b:	48 89 85 48 ff ff ff 	mov    %rax,-0xb8(%rbp)
+  201352:	48 81 bd 48 ff ff ff 	cmpq   $0x201286,-0xb8(%rbp)
+  201359:	86 12 20 00 
+  20135d:	75 0b                	jne    20136a <f+0xe4>
+  20135f:	8b 85 2c ff ff ff    	mov    -0xd4(%rbp),%eax
+  201365:	83 c0 07             	add    $0x7,%eax
+  201368:	eb 05                	jmp    20136f <f+0xe9>
+  20136a:	b8 63 00 00 00       	mov    $0x63,%eax
+  20136f:	c9                   	leave
+  201370:	c3                   	ret
+
+0000000000201371 <provider_address>:
+  201371:	55                   	push   %rbp
+  201372:	48 89 e5             	mov    %rsp,%rbp
+  201375:	b8 86 12 20 00       	mov    $0x201286,%eax
+  20137a:	5d                   	pop    %rbp
+  20137b:	c3                   	ret

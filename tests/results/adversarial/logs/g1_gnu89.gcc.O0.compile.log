@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/g1_gnu89.c: In function ‘f’:
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/g1_gnu89.c:1:12: note: C99 inline fallback is a no-op with GNU89 inline semantics; inline function ‘f’ is a candidate
+    1 | inline int f(int x) { return x + 1; }
+      |            ^

@@ -1,0 +1,13 @@
+GCC: (GNU) 14.2.0
+d.start.c
+_start
+call_a
+call_b
+.symtab
+.strtab
+.shstrtab
+.rela.text
+.data
+.bss
+.comment
+.note.GNU-stack

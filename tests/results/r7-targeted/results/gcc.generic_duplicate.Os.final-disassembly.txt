@@ -1,0 +1,33 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/gcc.generic_duplicate.Os.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002011b4 <_start>:
+  2011b4:	e8 26 00 00 00       	call   2011df <g>
+  2011b9:	83 f8 01             	cmp    $0x1,%eax
+  2011bc:	75 15                	jne    2011d3 <_start+0x1f>
+  2011be:	e8 33 00 00 00       	call   2011f6 <provider_address>
+  2011c3:	48 8b 0d 3e 10 00 00 	mov    0x103e(%rip),%rcx        # 202208 <saved>
+  2011ca:	48 39 c8             	cmp    %rcx,%rax
+  2011cd:	75 04                	jne    2011d3 <_start+0x1f>
+  2011cf:	31 ff                	xor    %edi,%edi
+  2011d1:	eb 05                	jmp    2011d8 <_start+0x24>
+  2011d3:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011d8:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  2011dd:	0f 05                	syscall
+
+00000000002011df <g>:
+  2011df:	48 c7 05 1e 10 00 00 	movq   $0x2011f0,0x101e(%rip)        # 202208 <saved>
+  2011e6:	f0 11 20 00 
+  2011ea:	b8 01 00 00 00       	mov    $0x1,%eax
+  2011ef:	c3                   	ret
+
+00000000002011f0 <f>:
+  2011f0:	b8 01 00 00 00       	mov    $0x1,%eax
+  2011f5:	c3                   	ret
+
+00000000002011f6 <provider_address>:
+  2011f6:	48 8d 05 f3 ff ff ff 	lea    -0xd(%rip),%rax        # 2011f0 <f>
+  2011fd:	c3                   	ret

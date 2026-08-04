@@ -1,0 +1,4 @@
+0000000000000000 T addr_b
+                 U f
+0000000000000000 D f_address
+                 U _GLOBAL_OFFSET_TABLE_

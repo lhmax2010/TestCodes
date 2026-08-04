@@ -1,0 +1,3 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-warning-matrix/cases/address_taken.referenced.c:1:12: warning: C99 inline function ‘f’ is referenced in this translation unit and still requires an external definition (excluded: address-taken) [-Wc99-inline-fallback]
+    1 | inline int f(void) { return 7; }
+      |            ^

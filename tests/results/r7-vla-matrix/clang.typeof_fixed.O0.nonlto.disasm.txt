@@ -1,0 +1,38 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/clang.typeof_fixed.O0.nonlto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002011c0 <_start>:
+  2011c0:	e8 1b 00 00 00       	call   2011e0 <probe>
+  2011c5:	83 f8 02             	cmp    $0x2,%eax
+  2011c8:	74 07                	je     2011d1 <_start+0x11>
+  2011ca:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011cf:	eb 02                	jmp    2011d3 <_start+0x13>
+  2011d1:	31 ff                	xor    %edi,%edi
+  2011d3:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  2011d8:	0f 05                	syscall
+  2011da:	cc                   	int3
+  2011db:	cc                   	int3
+  2011dc:	cc                   	int3
+  2011dd:	cc                   	int3
+  2011de:	cc                   	int3
+  2011df:	cc                   	int3
+
+00000000002011e0 <probe>:
+  2011e0:	55                   	push   %rbp
+  2011e1:	48 89 e5             	mov    %rsp,%rbp
+  2011e4:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011e9:	e8 02 00 00 00       	call   2011f0 <f.c99if>
+  2011ee:	5d                   	pop    %rbp
+  2011ef:	c3                   	ret
+
+00000000002011f0 <f.c99if>:
+  2011f0:	55                   	push   %rbp
+  2011f1:	48 89 e5             	mov    %rsp,%rbp
+  2011f4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  2011f7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  2011fa:	83 c0 01             	add    $0x1,%eax
+  2011fd:	5d                   	pop    %rbp
+  2011fe:	c3                   	ret

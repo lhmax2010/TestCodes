@@ -1,0 +1,21 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/c3_recursion_addr.clang.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <main>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	c7 45 fc 00 00 00 00 	movl   $0x0,-0x4(%rbp)
+   f:	bf 05 00 00 00       	mov    $0x5,%edi
+  14:	e8 00 00 00 00       	call   19 <main+0x19>
+  19:	89 c2                	mov    %eax,%edx
+  1b:	b8 01 00 00 00       	mov    $0x1,%eax
+  20:	31 c9                	xor    %ecx,%ecx
+  22:	83 fa 78             	cmp    $0x78,%edx
+  25:	0f 44 c1             	cmove  %ecx,%eax
+  28:	48 83 c4 10          	add    $0x10,%rsp
+  2c:	5d                   	pop    %rbp
+  2d:	c3                   	ret

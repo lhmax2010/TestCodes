@@ -1,0 +1,9 @@
+assertion,mode,compiler,status,linkage,c99if_symbols,undefined_f,runtime_exit,detail
+D1b_linkage,O0,clang,pass,define linkonce_odr hidden i32 @tiny.c99if,1,0,na,ok
+fully_inlined,O2,clang,pass,na,0,0,na,fully_inlined
+fully_inlined,O2,gcc,pass,na,0,0,na,fully_inlined
+fully_inlined,Os,clang,pass,na,0,0,na,fully_inlined
+fully_inlined,Os,gcc,pass,na,0,0,na,fully_inlined
+divergent_body,native,clang,pass,linkonce_odr,1,0,0,selected_body_accepted
+divergent_body,thin,clang,pass,linkonce_odr,1,0,0,selected_body_accepted
+divergent_body,full,clang,pass,linkonce_odr,1,0,0,selected_body_accepted

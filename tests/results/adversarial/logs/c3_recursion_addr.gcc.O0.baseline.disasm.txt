@@ -1,0 +1,16 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/c3_recursion_addr.gcc.O0.baseline.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <main>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	bf 05 00 00 00       	mov    $0x5,%edi
+   9:	e8 00 00 00 00       	call   e <main+0xe>
+   e:	83 f8 78             	cmp    $0x78,%eax
+  11:	0f 95 c0             	setne  %al
+  14:	0f b6 c0             	movzbl %al,%eax
+  17:	5d                   	pop    %rbp
+  18:	c3                   	ret

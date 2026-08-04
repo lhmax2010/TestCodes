@@ -1,0 +1,17 @@
+compiler,case,expected,status,c99if_defs,original_und,detail
+gcc,sizeof_fixed,fallback,pass,1,0,ok
+gcc,typeof_fixed,fallback,pass,1,0,ok
+gcc,generic_selected_call,fallback,pass,1,0,ok
+gcc,generic_unselected_address,fallback,pass,1,0,ok
+gcc,generic_default_first,fallback,pass,1,0,ok
+gcc,constant_false_address,fallback,pass,1,0,ok
+gcc,generic_selected_address,exit,pass,0,1,ok
+gcc,runtime_address,exit,pass,0,1,ok
+clang,sizeof_fixed,fallback,pass,1,0,ok
+clang,typeof_fixed,fallback,pass,1,0,ok
+clang,generic_selected_call,fallback,pass,1,0,ok
+clang,generic_unselected_address,fallback,pass,1,0,ok
+clang,generic_default_first,fallback,pass,1,0,ok
+clang,constant_false_address,fallback,pass,1,0,ok
+clang,generic_selected_address,exit,pass,0,1,ok
+clang,runtime_address,exit,pass,0,1,ok

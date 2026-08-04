@@ -1,0 +1,17 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/clang.generic_duplicate.O0.candidate.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 8b 05 00 00 00 00 	mov    0x0(%rip),%rax        # b <g+0xb>
+			7: R_X86_64_REX_GOTPCRELX	f-0x4
+   b:	48 89 05 00 00 00 00 	mov    %rax,0x0(%rip)        # 12 <g+0x12>
+			e: R_X86_64_PC32	saved-0x4
+  12:	e8 00 00 00 00       	call   17 <g+0x17>
+			13: R_X86_64_PLT32	f-0x4
+  17:	5d                   	pop    %rbp
+  18:	c3                   	ret

@@ -1,0 +1,6 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/c2_mutual.c:3:12: warning: emitting hidden COMDAT fallback definition for C99 inline function ‘h’ [-Wc99-inline-fallback]
+    3 | inline int h(int n) { return n > 0 ? f(n - 1) + 1 : 0; }
+      |            ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/c2_mutual.c:2:12: warning: emitting hidden COMDAT fallback definition for C99 inline function ‘f’ [-Wc99-inline-fallback]
+    2 | inline int f(int n) { return n > 0 ? h(n - 1) + 1 : 0; }
+      |            ^

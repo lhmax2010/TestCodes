@@ -1,0 +1,20 @@
+
+Symbol table '.dynsym' contains 5 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000001320    11 FUNC    GLOBAL DEFAULT    7 call_r5
+     2: 0000000000001340    11 FUNC    GLOBAL DEFAULT    7 f
+     3: 0000000000001350    11 FUNC    GLOBAL DEFAULT    7 call_r3
+     4: 0000000000001360    13 FUNC    GLOBAL DEFAULT    7 addr_r3
+
+Symbol table '.symtab' contains 9 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS b.r5.c
+     2: 0000000000001330    11 FUNC    LOCAL  HIDDEN     7 f.c99if
+     3: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS b.r3.c
+     4: 0000000000002390     0 NOTYPE  LOCAL  HIDDEN     9 _DYNAMIC
+     5: 0000000000001320    11 FUNC    GLOBAL DEFAULT    7 call_r5
+     6: 0000000000001340    11 FUNC    GLOBAL DEFAULT    7 f
+     7: 0000000000001350    11 FUNC    GLOBAL DEFAULT    7 call_r3
+     8: 0000000000001360    13 FUNC    GLOBAL DEFAULT    7 addr_r3

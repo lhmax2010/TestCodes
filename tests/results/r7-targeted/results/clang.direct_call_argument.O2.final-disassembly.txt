@@ -1,0 +1,49 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/clang.direct_call_argument.O2.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000201230 <_start>:
+  201230:	e8 1b 00 00 00       	call   201250 <g>
+  201235:	83 f8 07             	cmp    $0x7,%eax
+  201238:	74 07                	je     201241 <_start+0x11>
+  20123a:	bf 01 00 00 00       	mov    $0x1,%edi
+  20123f:	eb 02                	jmp    201243 <_start+0x13>
+  201241:	31 ff                	xor    %edi,%edi
+  201243:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  201248:	0f 05                	syscall
+  20124a:	cc                   	int3
+  20124b:	cc                   	int3
+  20124c:	cc                   	int3
+  20124d:	cc                   	int3
+  20124e:	cc                   	int3
+  20124f:	cc                   	int3
+
+0000000000201250 <g>:
+  201250:	48 8d 35 09 00 00 00 	lea    0x9(%rip),%rsi        # 201260 <f>
+  201257:	31 ff                	xor    %edi,%edi
+  201259:	31 c0                	xor    %eax,%eax
+  20125b:	e9 00 00 00 00       	jmp    201260 <f>
+
+0000000000201260 <f>:
+  201260:	48 8d 44 24 08       	lea    0x8(%rsp),%rax
+  201265:	48 89 74 24 d8       	mov    %rsi,-0x28(%rsp)
+  20126a:	48 89 44 24 c0       	mov    %rax,-0x40(%rsp)
+  20126f:	48 8d 44 24 d0       	lea    -0x30(%rsp),%rax
+  201274:	48 89 44 24 c8       	mov    %rax,-0x38(%rsp)
+  201279:	b8 63 00 00 00       	mov    $0x63,%eax
+  20127e:	c7 44 24 b8 08 00 00 	movl   $0x8,-0x48(%rsp)
+  201285:	00 
+  201286:	48 81 fe 60 12 20 00 	cmp    $0x201260,%rsi
+  20128d:	74 01                	je     201290 <f+0x30>
+  20128f:	c3                   	ret
+  201290:	8d 47 07             	lea    0x7(%rdi),%eax
+  201293:	c3                   	ret
+  201294:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+  20129b:	00 00 00 00 
+  20129f:	90                   	nop
+
+00000000002012a0 <provider_address>:
+  2012a0:	b8 60 12 20 00       	mov    $0x201260,%eax
+  2012a5:	c3                   	ret

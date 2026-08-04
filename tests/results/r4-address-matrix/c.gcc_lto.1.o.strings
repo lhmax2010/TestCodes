@@ -1,0 +1,44 @@
+(bB<
+8l@Q
+Bj1L
+e"JD
+&=0fl
+H8tQ
+CaA0#2
+	11U
+D&VM
+zF45
+K/;x
+kbgu
+wuONK
+SNV|
+Y;ijY
+4=e'
+z"1b
+f.c99if
+f.c99if
+call_a
+'-fno-openmp' '-fno-openacc' '-fcf-protection=none' '-mtune=generic' '-march=x86-64' '-O0' '-fno-inline' '-fPIC' '-fno-unwind-tables' '-fno-asynchronous-unwind-tables' '-flto'
+GCC: (GNU) 14.2.0
+c.call.c
+__gnu_lto_slim
+.symtab
+.strtab
+.shstrtab
+.text
+.data
+.bss
+.gnu.lto_.inline.75e0c990831b5750
+.gnu.lto_.jmpfuncs.75e0c990831b5750
+.gnu.lto_.ipa_modref.75e0c990831b5750
+.gnu.lto_.lto.75e0c990831b5750
+.gnu.lto_f.c99if.0.75e0c990831b5750
+.gnu.lto_call_a.1.75e0c990831b5750
+.gnu.lto_.symbol_nodes.75e0c990831b5750
+.gnu.lto_.refs.75e0c990831b5750
+.gnu.lto_.decls.75e0c990831b5750
+.gnu.lto_.symtab.75e0c990831b5750
+.gnu.lto_.ext_symtab.75e0c990831b5750
+.gnu.lto_.opts
+.comment
+.note.GNU-stack

@@ -1,0 +1,45 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/b3_g_f_call.clang.O0.baseline.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <pick>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+   8:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+   c:	5d                   	pop    %rbp
+   d:	c3                   	ret
+   e:	66 90                	xchg   %ax,%ax
+
+0000000000000010 <call>:
+  10:	55                   	push   %rbp
+  11:	48 89 e5             	mov    %rsp,%rbp
+  14:	48 83 ec 10          	sub    $0x10,%rsp
+  18:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  1b:	48 8b 3d 00 00 00 00 	mov    0x0(%rip),%rdi        # 22 <call+0x12>
+  22:	e8 00 00 00 00       	call   27 <call+0x17>
+  27:	8b 7d fc             	mov    -0x4(%rbp),%edi
+  2a:	ff d0                	call   *%rax
+  2c:	48 83 c4 10          	add    $0x10,%rsp
+  30:	5d                   	pop    %rbp
+  31:	c3                   	ret
+  32:	66 66 66 66 66 2e 0f 	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  39:	1f 84 00 00 00 00 00 
+
+0000000000000040 <main>:
+  40:	55                   	push   %rbp
+  41:	48 89 e5             	mov    %rsp,%rbp
+  44:	48 83 ec 10          	sub    $0x10,%rsp
+  48:	c7 45 fc 00 00 00 00 	movl   $0x0,-0x4(%rbp)
+  4f:	bf 29 00 00 00       	mov    $0x29,%edi
+  54:	e8 00 00 00 00       	call   59 <main+0x19>
+  59:	89 c2                	mov    %eax,%edx
+  5b:	b8 01 00 00 00       	mov    $0x1,%eax
+  60:	31 c9                	xor    %ecx,%ecx
+  62:	83 fa 2a             	cmp    $0x2a,%edx
+  65:	0f 44 c1             	cmove  %ecx,%eax
+  68:	48 83 c4 10          	add    $0x10,%rsp
+  6c:	5d                   	pop    %rbp
+  6d:	c3                   	ret

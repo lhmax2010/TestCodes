@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/c4_musttail.c: In function ‘call’:
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/c4_musttail.c:2:45: error: expected identifier or ‘(’ before ‘return’
+    2 | int call(int x) { __attribute__((musttail)) return f(x); }
+      |                                             ^~~~~~

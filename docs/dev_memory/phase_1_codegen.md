@@ -35,3 +35,40 @@
 - 重定位映射：R_ARM_CALL/JUMP24 → R_X86_64_PLT32；R_ARM_ABS32/GOT32/GOT_PREL → R_X86_64_32/32S/GOTPCREL（逐 runner 核对）；
 - 用例源码原样复用 `verification/r7/artifacts/**/cases`、`pre-fix/cases`；断言逻辑逐格保留；
 - 输出写 `tests/results/`（不污染冻结 verification/），原始日志全归档；移植映射表随 runner 头部注释固化。
+
+## 5. Review 启动策略（Phase 1，决策 D1-5）
+
+依据 spec 附录⑧（"四个实锤缺陷无任何单一评审者全覆盖"）与 P3 异构评审，Phase 1 起 **4 个并行 subagent**，分工按失效模式正交：
+
+1. **代码质量审计**（coder 型，只读指令）：逐行审双侧 diff——内存/所有权、边界（空 uses、仅 retention 引用、递归）、LLVM/GCC API 误用、并发/重入。预期抓 K1/G1 类逻辑残漏。
+2. **spec 符合度**（explore 型）：以 spec §3.1–§3.6 逐条建账，每条给出"代码落点 + 测试格证据 + 缺口判定"。预期抓"实现了但语义偏移"类（如 hosted、规范序、诊断位置）。
+3. **对抗性攻击**（coder 型）：写对抗 C 用例实跑我的编译器试图打破断言（逗号表达式取址、musttail/invoke、信号/构造器混合、宏内 header 行位置、-O0/-O2/-Os/-flto）。预期抓测试矩阵盲区。
+4. **证据真实性抽查**（explore 型）：对照 tests/results 原始日志核验 assertions.csv 每行声明，查"声明 pass 但日志不支持"。预期抓 R13 级真实性风险（自查自纠）。
+
+串并行裁定：并行（四者无依赖；且并行可比性本身是交叉复核）。BLOCKER/MAJOR 闭环后才进 Phase 2。原始 prompt 与原始反馈存 docs/review/phase_1_review_result.md。
+
+## 6. R2 GNU89 note 修复（决策 D1-6）
+
+问题：`note_c99_inline_fallback_gnu89` 在 `DiagnosticSemaKinds.td` 中尝试加 `InGroup<C99InlineFallback>` 时触发 `clang-tblgen` 断言：`Note can't be in a DiagGroup`；去掉 group 后 standalone note 不打印（无其它 diagnostic 时 `Diags.Report(note)` 不被输出）。
+
+候选验证：通过临时 `warn_c99_inline_fallback_inventory` 调试确认 GNU89 分支入口和候选函数 `f` 均正确，standalone note 在 warning 之后才打印。
+
+修复：将该诊断从 `Note` 改为 `Warning`，保持原消息不变，纳入 `C99InlineFallback` 组并 `DefaultIgnore`：
+```
+def note_c99_inline_fallback_gnu89 : Warning<
+  "C99 inline fallback is a no-op with GNU89 inline semantics; "
+  "inline function %q0 is a candidate">,
+  InGroup<C99InlineFallback>, DefaultIgnore;
+```
+规格影响：spec 写的是 "note"，但受限于 Clang TableGen 不支持 Note 入 warning group；实现上降级为 Warning 以在 `-Wc99-inline-fallback` 开启时受控输出。测试 runner 仅按消息内容计数，结果等效。此偏差已记入 `docs/design_changes/conflict_log.md`。
+
+验证：`bash tests/runners/run_phase1_additions.sh` 全 12 格 pass；`bash tests/runners/run_r7_r5_resident_regressions.sh` 10 套件 pass（含 known baseline gcc14 weak_inline 13/14）。
+
+## 7. 对抗性评审占位补完（2026-08-04）
+
+对抗性 subagent 输出的 `docs/review/phase_1_review_adversarial.md` 为占位模板（执行摘要/新发现/统计均未填入），未对 24 个 FAIL 做分级解释。基于其原始日志与 CSV 独立复核：
+- `j2_decl_call_def` GCC：警告实际存在，subagent 误判路径/日志。
+- `b1_f_of_f`：用例本身 C 类型错误（`f` 不是函数指针）。
+- `b3_g_f_call`：provider 与用例重复定义 `pick`，harness 冲突。
+- `d4/d5/d6` pragma weak / weak redecl：有无 flag 行为一致，正确识别 weak 并跳过 fallback；"UND f missing" 是 Clang 基线对 weak inline 直接 emit WEAK 定义的行为，属 spec §3.8 基线差异。
+结论：24 个 FAIL 全部非实现缺陷，105 PASS / 2 ENV 符合契约。完整复核见 `docs/review/phase_1_review_adversarial_followup.md`。

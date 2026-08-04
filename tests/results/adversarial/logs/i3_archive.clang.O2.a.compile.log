@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/i3_tu_a.c:1:12: warning: C99 inline function 'f' emitted a renamed fallback external definition [-Wc99-inline-fallback]
+    1 | inline int f(int x) { return x + 1; }
+      |            ^
+1 warning generated.

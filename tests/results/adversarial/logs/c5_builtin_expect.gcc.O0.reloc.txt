@@ -1,0 +1,12 @@
+
+Relocation section '.rela.text' at offset 0x208 contains 3 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000011  0000000400000004 R_X86_64_PLT32         0000000000000000 f.c99if - 4
+0000000000000029  0000000400000004 R_X86_64_PLT32         0000000000000000 f.c99if - 4
+0000000000000040  0000000500000004 R_X86_64_PLT32         0000000000000000 call - 4
+
+Relocation section '.rela.eh_frame' at offset 0x250 contains 3 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000020  0000000300000002 R_X86_64_PC32          0000000000000000 .text.f.c99if + 0
+0000000000000040  0000000200000002 R_X86_64_PC32          0000000000000000 .text + 0
+0000000000000060  0000000200000002 R_X86_64_PC32          0000000000000000 .text + 36

@@ -33,7 +33,7 @@ count_symbol() {
 
 # 符号名出现于重定位行尾（容忍 "+/- addend" 尾缀），且不匹配 f.c99if 前缀
 reloc_refs_symbol() {  # $1=file $2=regex-class $3=symbol
-  rg -q "$2.* $3( [+-] .*)?\$" "$1"
+  grep -qE "$2.* $3( [+-] .*)?\$" "$1"
 }
 
 compile_arm() {  # 名称保留自原 runner
@@ -79,7 +79,7 @@ run_address_case() {
        "$stem.symbols.txt")" -lt 1 ]; then
     sym=fail
   fi
-  if rg -q 'f\.c99if' "$stem.relocations.txt"; then
+  if grep -qE 'f\.c99if' "$stem.relocations.txt"; then
     reloc=fail
   fi
   if [ "$case_name" = direct_call_argument ] &&
@@ -90,10 +90,10 @@ run_address_case() {
        'R_X86_64_(REX_GOTPCRELX|GOTPCRELX|GOTPCREL|32|32S)' f; then
     reloc=fail
   fi
-  if rg -q 'f\.c99if' "$stem.disassembly.txt"; then
+  if grep -qE 'f\.c99if' "$stem.disassembly.txt"; then
     disasm=fail
   fi
-  if ! rg -q 'excluded: address-taken' "$stem.compile.log"; then
+  if ! grep -qE 'excluded: address-taken' "$stem.compile.log"; then
     diag=fail
   fi
 
@@ -140,9 +140,9 @@ for compiler in gcc clang; do
     diag=pass
     [ "$(count_symbol "$stem.symbols.txt" f)" -eq 0 ] || sym=fail
     [ "$(count_symbol "$stem.symbols.txt" f.c99if)" -eq 0 ] || sym=fail
-    rg -q '(^|[^.])f(\.c99if)?$' "$stem.relocations.txt" && reloc=fail || true
-    rg -q 'f\.c99if' "$stem.disassembly.txt" && disasm=fail || true
-    rg -q 'C99 inline|c99-inline-fallback' "$stem.compile.log" && diag=fail || true
+    grep -qE '(^|[^.])f(\.c99if)?$' "$stem.relocations.txt" && reloc=fail || true
+    grep -qE 'f\.c99if' "$stem.disassembly.txt" && disasm=fail || true
+    grep -qE 'C99 inline|c99-inline-fallback' "$stem.compile.log" && diag=fail || true
     status=pass
     detail=not_emitted
     for value in "$sym" "$reloc" "$disasm" "$diag"; do
@@ -170,7 +170,7 @@ for compiler in gcc clang; do
        [ "$(count_symbol "$stem.symbols.txt" f.c99if)" -ne 0 ]; then
       sym=fail
     fi
-    rg -q 'C99 inline|c99-inline-fallback' "$stem.compile.log" && diag=fail || true
+    grep -qE 'C99 inline|c99-inline-fallback' "$stem.compile.log" && diag=fail || true
     status=pass
     [ "$sym" = pass ] && [ "$diag" = pass ] || status=fail
     record "r3_$case_name" "$compiler" O0 "$status" "$sym" pass pass na \
@@ -192,7 +192,7 @@ for compiler in gcc clang; do
      [ "$(count_symbol "$stem.symbols.txt" main.c99if)" -ne 0 ]; then
     sym=fail
   fi
-  rg -q 'C99 inline|c99-inline-fallback' "$stem.compile.log" && diag=fail || true
+  grep -qE 'C99 inline|c99-inline-fallback' "$stem.compile.log" && diag=fail || true
   status=pass
   [ "$sym" = pass ] && [ "$diag" = pass ] || status=fail
   record main_normal "$compiler" O0 "$status" "$sym" na na na "$diag" \
@@ -209,13 +209,13 @@ for compiler in gcc clang; do
     rc=$?
     set -e
     diag=pass
-    rg -q 'C99 inline|c99-inline-fallback' "$stem.compile.log" && diag=fail || true
+    grep -qE 'C99 inline|c99-inline-fallback' "$stem.compile.log" && diag=fail || true
     if [ "$compiler" = clang ]; then
-      [ "$rc" -ne 0 ] && rg -q "main.*not allowed.*inline" \
+      [ "$rc" -ne 0 ] && grep -qE "main.*not allowed.*inline" \
         "$stem.compile.log" || diag=fail
       detail=spec_conflict_clang_rejects_inline_main
     else
-      [ "$rc" -eq 0 ] && rg -q "cannot inline function.*main" \
+      [ "$rc" -eq 0 ] && grep -qE "cannot inline function.*main" \
         "$stem.compile.log" || diag=fail
       detail=spec_conflict_gcc_does_not_emit_inline_main
     fi
@@ -234,9 +234,9 @@ collision_rc=$?
 set -e
 diag=pass
 [ "$collision_rc" -ne 0 ] || diag=fail
-rg -q 'cannot emit C99 inline fallback.*f.*symbol f\.c99if already exists' \
+grep -qE 'cannot emit C99 inline fallback.*f.*symbol f\.c99if already exists' \
   "$stem.compile.log" || diag=fail
-rg -q 'f\.c99if\.1' "$stem.compile.log" && diag=fail || true
+grep -qE 'f\.c99if\.1' "$stem.compile.log" && diag=fail || true
 [ ! -e "$stem.o" ] || diag=fail
 status=pass
 [ "$diag" = pass ] || status=fail
@@ -251,7 +251,7 @@ for compiler in gcc clang; do
     >"$stem.compile.log" 2>&1
   readelf -sW "$stem.o" >"$stem.symbols.txt"
   diag=pass
-  rg -q 'excluded: constructor,address-taken' "$stem.compile.log" || diag=fail
+  grep -qE 'excluded: constructor,address-taken' "$stem.compile.log" || diag=fail
   status=pass
   [ "$diag" = pass ] || status=fail
   record constructor_address "$compiler" O0 "$status" pass na na na "$diag" \
@@ -299,6 +299,6 @@ for compiler in gcc clang; do
     alias_definition_not_rewritten
 done
 
-if rg -q ',fail,' "$OUT/assertions.csv"; then
+if grep -qE ',fail,' "$OUT/assertions.csv"; then
   exit 1
 fi

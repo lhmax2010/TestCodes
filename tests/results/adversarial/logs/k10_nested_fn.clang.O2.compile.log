@@ -1,0 +1,7 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/k10_nested_fn.c:2:19: error: illegal storage class on function
+    2 | int call(int x) { auto int nested(int); int nested(int y) { return f(y); } return nested(x); }
+      |                   ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/k10_nested_fn.c:2:59: error: function definition is not allowed here
+    2 | int call(int x) { auto int nested(int); int nested(int y) { return f(y); } return nested(x); }
+      |                                                           ^
+2 errors generated.

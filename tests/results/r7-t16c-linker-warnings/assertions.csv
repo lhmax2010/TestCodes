@@ -1,0 +1,5 @@
+archive_compiler,main_compiler,linker,status,c99if_link_diagnostics,total_link_diagnostics,c99if_symbols,runtime_exit,symbol_evidence,disasm_evidence,runtime_evidence,negative_evidence,detail
+gcc,clang,bfd,pass,0,0,1,0,pass,pass,pass,pass,ok
+gcc,clang,lld,pass,0,0,1,0,pass,pass,pass,pass,ok
+clang,gcc,bfd,pass,0,0,1,0,pass,pass,pass,pass,ok
+clang,gcc,lld,pass,0,0,1,0,pass,pass,pass,pass,ok

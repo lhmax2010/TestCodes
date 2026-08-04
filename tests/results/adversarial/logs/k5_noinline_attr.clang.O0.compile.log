@@ -1,0 +1,4 @@
+/usr/bin/ld: /tmp/k5_noinline_attr-67f664.o: in function `call':
+k5_noinline_attr.c:(.text+0xf): undefined reference to `f'
+/usr/bin/ld: k5_noinline_attr.c:(.text+0x1d): undefined reference to `f'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

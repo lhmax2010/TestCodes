@@ -1,0 +1,10 @@
+
+COMDAT group section [    1] `.group' [f.c99if] contains 2 sections:
+   [Index]    Name
+   [    7]   .text.f.c99if
+   [    8]   .rela.text.f.c99if
+
+COMDAT group section [    2] `.group' [h.c99if] contains 2 sections:
+   [Index]    Name
+   [    9]   .text.h.c99if
+   [   10]   .rela.text.h.c99if

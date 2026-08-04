@@ -1,0 +1,64 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/clang.sizeof_fixed.O0.lto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002011a0 <_start>:
+  2011a0:	e8 2b 00 00 00       	call   2011d0 <probe>
+  2011a5:	83 f8 0a             	cmp    $0xa,%eax
+  2011a8:	74 07                	je     2011b1 <_start+0x11>
+  2011aa:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011af:	eb 02                	jmp    2011b3 <_start+0x13>
+  2011b1:	31 ff                	xor    %edi,%edi
+  2011b3:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  2011b8:	0f 05                	syscall
+  2011ba:	cc                   	int3
+  2011bb:	cc                   	int3
+  2011bc:	cc                   	int3
+  2011bd:	cc                   	int3
+  2011be:	cc                   	int3
+  2011bf:	cc                   	int3
+
+00000000002011c0 <metadata>:
+  2011c0:	55                   	push   %rbp
+  2011c1:	48 89 e5             	mov    %rsp,%rbp
+  2011c4:	5d                   	pop    %rbp
+  2011c5:	c3                   	ret
+  2011c6:	cc                   	int3
+  2011c7:	cc                   	int3
+  2011c8:	cc                   	int3
+  2011c9:	cc                   	int3
+  2011ca:	cc                   	int3
+  2011cb:	cc                   	int3
+  2011cc:	cc                   	int3
+  2011cd:	cc                   	int3
+  2011ce:	cc                   	int3
+  2011cf:	cc                   	int3
+
+00000000002011d0 <probe>:
+  2011d0:	55                   	push   %rbp
+  2011d1:	48 89 e5             	mov    %rsp,%rbp
+  2011d4:	e8 e7 ff ff ff       	call   2011c0 <metadata>
+  2011d9:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011de:	e8 0d 00 00 00       	call   2011f0 <f.c99if>
+  2011e3:	83 c0 08             	add    $0x8,%eax
+  2011e6:	5d                   	pop    %rbp
+  2011e7:	c3                   	ret
+  2011e8:	cc                   	int3
+  2011e9:	cc                   	int3
+  2011ea:	cc                   	int3
+  2011eb:	cc                   	int3
+  2011ec:	cc                   	int3
+  2011ed:	cc                   	int3
+  2011ee:	cc                   	int3
+  2011ef:	cc                   	int3
+
+00000000002011f0 <f.c99if>:
+  2011f0:	55                   	push   %rbp
+  2011f1:	48 89 e5             	mov    %rsp,%rbp
+  2011f4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  2011f7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  2011fa:	83 c0 01             	add    $0x1,%eax
+  2011fd:	5d                   	pop    %rbp
+  2011fe:	c3                   	ret

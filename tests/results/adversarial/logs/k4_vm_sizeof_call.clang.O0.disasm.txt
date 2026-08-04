@@ -1,0 +1,51 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/k4_vm_sizeof_call.clang.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   b:	8b 7d fc             	mov    -0x4(%rbp),%edi
+   e:	e8 00 00 00 00       	call   13 <call+0x13>
+  13:	89 c0                	mov    %eax,%eax
+  15:	48 c1 e0 02          	shl    $0x2,%rax
+  19:	89 45 f8             	mov    %eax,-0x8(%rbp)
+  1c:	31 ff                	xor    %edi,%edi
+  1e:	e8 00 00 00 00       	call   23 <call+0x23>
+  23:	89 c1                	mov    %eax,%ecx
+  25:	8b 45 f8             	mov    -0x8(%rbp),%eax
+  28:	01 c8                	add    %ecx,%eax
+  2a:	48 83 c4 10          	add    $0x10,%rsp
+  2e:	5d                   	pop    %rbp
+  2f:	c3                   	ret
+
+0000000000000030 <main>:
+  30:	55                   	push   %rbp
+  31:	48 89 e5             	mov    %rsp,%rbp
+  34:	48 83 ec 10          	sub    $0x10,%rsp
+  38:	c7 45 fc 00 00 00 00 	movl   $0x0,-0x4(%rbp)
+  3f:	bf 0a 00 00 00       	mov    $0xa,%edi
+  44:	e8 00 00 00 00       	call   49 <main+0x19>
+  49:	89 c2                	mov    %eax,%edx
+  4b:	b8 01 00 00 00       	mov    $0x1,%eax
+  50:	31 c9                	xor    %ecx,%ecx
+  52:	83 fa 2d             	cmp    $0x2d,%edx
+  55:	0f 44 c1             	cmove  %ecx,%eax
+  58:	48 83 c4 10          	add    $0x10,%rsp
+  5c:	5d                   	pop    %rbp
+  5d:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+   a:	83 c0 01             	add    $0x1,%eax
+   d:	5d                   	pop    %rbp
+   e:	c3                   	ret

@@ -1,0 +1,4 @@
+000000000000000b T addr_r5
+0000000000000000 T call_r5
+                 U f
+                 U _GLOBAL_OFFSET_TABLE_

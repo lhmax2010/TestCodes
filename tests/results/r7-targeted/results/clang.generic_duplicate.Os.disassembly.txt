@@ -1,0 +1,13 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/clang.generic_duplicate.Os.candidate.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+   0:	48 8b 05 00 00 00 00 	mov    0x0(%rip),%rax        # 7 <g+0x7>
+			3: R_X86_64_REX_GOTPCRELX	f-0x4
+   7:	48 89 05 00 00 00 00 	mov    %rax,0x0(%rip)        # e <g+0xe>
+			a: R_X86_64_PC32	saved-0x4
+   e:	e9 00 00 00 00       	jmp    13 <g+0x13>
+			f: R_X86_64_PLT32	f-0x4

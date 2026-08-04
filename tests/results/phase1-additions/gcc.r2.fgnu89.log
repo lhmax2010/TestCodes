@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/phase1-additions/cases/r2_gnu89_note.c: In function ‘f’:
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/phase1-additions/cases/r2_gnu89_note.c:1:12: note: C99 inline fallback is a no-op with GNU89 inline semantics; inline function ‘f’ is a candidate
+    1 | inline int f(void) { return 1; }
+      |            ^

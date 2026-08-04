@@ -1,0 +1,3 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-gcc-reference-accounting/cases/parenthesized_direct.c:1:12: warning: emitting hidden COMDAT fallback definition for C99 inline function ‘f’ [-Wc99-inline-fallback]
+    1 | inline int f(void) { return 7; }
+      |            ^

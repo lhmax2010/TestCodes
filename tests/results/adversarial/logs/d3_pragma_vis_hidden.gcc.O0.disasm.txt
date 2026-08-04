@@ -1,0 +1,53 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/d3_pragma_vis_hidden.gcc.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <neighbor>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+   a:	83 e8 01             	sub    $0x1,%eax
+   d:	5d                   	pop    %rbp
+   e:	c3                   	ret
+
+000000000000000f <call>:
+   f:	55                   	push   %rbp
+  10:	48 89 e5             	mov    %rsp,%rbp
+  13:	53                   	push   %rbx
+  14:	48 83 ec 18          	sub    $0x18,%rsp
+  18:	89 7d ec             	mov    %edi,-0x14(%rbp)
+  1b:	8b 45 ec             	mov    -0x14(%rbp),%eax
+  1e:	89 c7                	mov    %eax,%edi
+  20:	e8 00 00 00 00       	call   25 <call+0x16>
+  25:	89 c3                	mov    %eax,%ebx
+  27:	bf 00 00 00 00       	mov    $0x0,%edi
+  2c:	e8 00 00 00 00       	call   31 <call+0x22>
+  31:	01 d8                	add    %ebx,%eax
+  33:	48 8b 5d f8          	mov    -0x8(%rbp),%rbx
+  37:	c9                   	leave
+  38:	c3                   	ret
+
+0000000000000039 <main>:
+  39:	55                   	push   %rbp
+  3a:	48 89 e5             	mov    %rsp,%rbp
+  3d:	bf 29 00 00 00       	mov    $0x29,%edi
+  42:	e8 00 00 00 00       	call   47 <main+0xe>
+  47:	83 f8 29             	cmp    $0x29,%eax
+  4a:	0f 95 c0             	setne  %al
+  4d:	0f b6 c0             	movzbl %al,%eax
+  50:	5d                   	pop    %rbp
+  51:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+   a:	83 c0 01             	add    $0x1,%eax
+   d:	5d                   	pop    %rbp
+   e:	c3                   	ret

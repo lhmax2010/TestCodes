@@ -1,0 +1,8 @@
+
+Symbol table '.dynsym' contains 5 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000001320    11 FUNC    GLOBAL DEFAULT    7 call_r5
+     2: 0000000000001340    11 FUNC    GLOBAL DEFAULT    7 f
+     3: 0000000000001350    11 FUNC    GLOBAL DEFAULT    7 call_r3
+     4: 0000000000001360    13 FUNC    GLOBAL DEFAULT    7 addr_r3

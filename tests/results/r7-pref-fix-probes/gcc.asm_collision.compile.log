@@ -1,0 +1,6 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/fixtures/asm_collision.c:8:12: warning: emitting hidden COMDAT fallback definition for C99 inline function ‘f’ [-Wc99-inline-fallback]
+    8 | inline int f(void)
+      |            ^
+/tmp/ccHCZzhe.s: Assembler messages:
+/tmp/ccHCZzhe.s:24: Error: symbol `f.c99if' is already defined
+/tmp/ccHCZzhe.s: Error: .size expression for f.c99if does not evaluate to a constant

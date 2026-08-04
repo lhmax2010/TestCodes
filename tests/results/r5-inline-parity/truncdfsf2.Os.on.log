@@ -1,0 +1,22 @@
+In file included from /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/truncdfsf2.c:11:
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/fp_trunc_impl.inc:66:26: remark: 'srcToRep' inlined into '__truncXfYf2__' with (cost=-15035, threshold=487) at callsite __truncXfYf2__:21:26; [-Rpass=inline]
+   66 |   const src_rep_t aRep = srcToRep(a);
+      |                          ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/fp_trunc_impl.inc:67:29: remark: 'extract_sign_from_src' inlined into '__truncXfYf2__' with (cost=-15030, threshold=487) at callsite __truncXfYf2__:22:29; [-Rpass=inline]
+   67 |   const src_rep_t srcSign = extract_sign_from_src(aRep);
+      |                             ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/fp_trunc_impl.inc:68:28: remark: 'extract_exp_from_src' inlined into '__truncXfYf2__' with (cost=-15025, threshold=487) at callsite __truncXfYf2__:23:28; [-Rpass=inline]
+   68 |   const src_rep_t srcExp = extract_exp_from_src(aRep);
+      |                            ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/fp_trunc_impl.inc:69:32: remark: 'extract_sig_frac_from_src' inlined into '__truncXfYf2__' with (cost=-15030, threshold=487) at callsite __truncXfYf2__:24:32; [-Rpass=inline]
+   69 |   const src_rep_t srcSigFrac = extract_sig_frac_from_src(aRep);
+      |                                ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/fp_trunc_impl.inc:154:21: remark: 'construct_dst_rep' inlined into '__truncXfYf2__' with (cost=-15025, threshold=487) at callsite __truncXfYf2__:109:21; [-Rpass=inline]
+  154 |   return dstFromRep(construct_dst_rep(dstSign, dstExp, dstSigFrac));
+      |                     ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/fp_trunc_impl.inc:154:10: remark: 'dstFromRep' inlined into '__truncXfYf2__' with (cost=-15035, threshold=487) at callsite __truncXfYf2__:109:10; [-Rpass=inline]
+  154 |   return dstFromRep(construct_dst_rep(dstSign, dstExp, dstSigFrac));
+      |          ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/truncdfsf2.c:13:55: remark: '__truncXfYf2__' inlined into '__truncdfsf2' with (cost=-14735, threshold=325) at callsite __truncdfsf2:0:55; [-Rpass=inline]
+   13 | COMPILER_RT_ABI float __truncdfsf2(double a) { return __truncXfYf2__(a); }
+      |                                                       ^

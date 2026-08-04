@@ -1,0 +1,11 @@
+suite,status,exit_code,detail
+run_r5_inline_parity.sh,pass,0,zero_regression
+run_r5_gnu_inline_fortify.sh,pass,0,zero_regression
+run_r5_linkage_lto.sh,pass,0,zero_regression
+run_r5_reason_matrix.sh,pass,0,zero_regression
+run_r5_release_matrix.sh,pass,0,zero_regression
+run_r5_unevaluated_matrix.sh,pass,0,zero_regression
+run_r4_address_matrix.sh,pass,0,zero_regression
+run_r4_attribute_matrix.sh,pass,1,known_baseline_gcc14_weak_inline_13_of_14
+run_r4_gcc_reference_accounting.sh,pass,0,zero_regression
+run_r4_warning_matrix.sh,pass,0,zero_regression

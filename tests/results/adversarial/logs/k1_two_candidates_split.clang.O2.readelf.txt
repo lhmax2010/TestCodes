@@ -1,0 +1,12 @@
+
+Symbol table '.symtab' contains 9 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS k1_two_candidates_split.c
+     2: 0000000000000000     0 SECTION LOCAL  DEFAULT    2 .text
+     3: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .text.g.c99if
+     4: 0000000000000000    20 FUNC    GLOBAL DEFAULT    2 call
+     5: 0000000000000000     4 FUNC    WEAK   HIDDEN     5 g.c99if
+     6: 0000000000000000     8 OBJECT  GLOBAL DEFAULT    6 saved
+     7: 0000000000000020    23 FUNC    GLOBAL DEFAULT    2 main
+     8: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND f

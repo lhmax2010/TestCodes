@@ -1,0 +1,36 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/d9_ifunc.gcc.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <impl>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	b8 0b 00 00 00       	mov    $0xb,%eax
+   9:	5d                   	pop    %rbp
+   a:	c3                   	ret
+
+000000000000000b <resolve_f>:
+   b:	55                   	push   %rbp
+   c:	48 89 e5             	mov    %rsp,%rbp
+   f:	b8 00 00 00 00       	mov    $0x0,%eax
+  14:	5d                   	pop    %rbp
+  15:	c3                   	ret
+
+0000000000000016 <call>:
+  16:	55                   	push   %rbp
+  17:	48 89 e5             	mov    %rsp,%rbp
+  1a:	e8 00 00 00 00       	call   1f <call+0x9>
+  1f:	5d                   	pop    %rbp
+  20:	c3                   	ret
+
+0000000000000021 <main>:
+  21:	55                   	push   %rbp
+  22:	48 89 e5             	mov    %rsp,%rbp
+  25:	e8 00 00 00 00       	call   2a <main+0x9>
+  2a:	83 f8 0b             	cmp    $0xb,%eax
+  2d:	0f 95 c0             	setne  %al
+  30:	0f b6 c0             	movzbl %al,%eax
+  33:	5d                   	pop    %rbp
+  34:	c3                   	ret

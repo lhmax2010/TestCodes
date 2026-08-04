@@ -1,0 +1,5 @@
+roots: build/gcc-r6/install build/llvm-r6/lib/clang
+files_considered: 1058
+elf_files_scanned: 47
+c99if_suffix_symbols: 0
+readelf_errors: 0

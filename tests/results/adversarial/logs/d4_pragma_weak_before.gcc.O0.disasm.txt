@@ -1,0 +1,22 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/d4_pragma_weak_before.gcc.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	e8 00 00 00 00       	call   9 <call+0x9>
+   9:	5d                   	pop    %rbp
+   a:	c3                   	ret
+
+000000000000000b <main>:
+   b:	55                   	push   %rbp
+   c:	48 89 e5             	mov    %rsp,%rbp
+   f:	e8 00 00 00 00       	call   14 <main+0x9>
+  14:	83 f8 09             	cmp    $0x9,%eax
+  17:	0f 95 c0             	setne  %al
+  1a:	0f b6 c0             	movzbl %al,%eax
+  1d:	5d                   	pop    %rbp
+  1e:	c3                   	ret

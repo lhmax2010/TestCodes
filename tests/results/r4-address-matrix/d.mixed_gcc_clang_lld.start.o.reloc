@@ -1,0 +1,5 @@
+
+Relocation section '.rela.text' at offset 0x120 contains 2 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+000000000000000a  0000000300000004 R_X86_64_PLT32         0000000000000000 call_a - 4
+000000000000001c  0000000400000004 R_X86_64_PLT32         0000000000000000 call_b - 4

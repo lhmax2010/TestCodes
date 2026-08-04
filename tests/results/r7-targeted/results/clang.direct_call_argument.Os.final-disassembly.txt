@@ -1,0 +1,41 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/clang.direct_call_argument.Os.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000201224 <_start>:
+  201224:	e8 17 00 00 00       	call   201240 <g>
+  201229:	83 f8 07             	cmp    $0x7,%eax
+  20122c:	74 07                	je     201235 <_start+0x11>
+  20122e:	bf 01 00 00 00       	mov    $0x1,%edi
+  201233:	eb 02                	jmp    201237 <_start+0x13>
+  201235:	31 ff                	xor    %edi,%edi
+  201237:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  20123c:	0f 05                	syscall
+  20123e:	cc                   	int3
+  20123f:	cc                   	int3
+
+0000000000201240 <g>:
+  201240:	48 8d 35 09 00 00 00 	lea    0x9(%rip),%rsi        # 201250 <f>
+  201247:	31 ff                	xor    %edi,%edi
+  201249:	31 c0                	xor    %eax,%eax
+  20124b:	e9 00 00 00 00       	jmp    201250 <f>
+
+0000000000201250 <f>:
+  201250:	48 8d 44 24 08       	lea    0x8(%rsp),%rax
+  201255:	48 89 74 24 d8       	mov    %rsi,-0x28(%rsp)
+  20125a:	48 89 44 24 c0       	mov    %rax,-0x40(%rsp)
+  20125f:	48 8d 44 24 d0       	lea    -0x30(%rsp),%rax
+  201264:	48 89 44 24 c8       	mov    %rax,-0x38(%rsp)
+  201269:	b8 63 00 00 00       	mov    $0x63,%eax
+  20126e:	c7 44 24 b8 08 00 00 	movl   $0x8,-0x48(%rsp)
+  201275:	00 
+  201276:	48 81 fe 50 12 20 00 	cmp    $0x201250,%rsi
+  20127d:	75 03                	jne    201282 <f+0x32>
+  20127f:	8d 47 07             	lea    0x7(%rdi),%eax
+  201282:	c3                   	ret
+
+0000000000201283 <provider_address>:
+  201283:	b8 50 12 20 00       	mov    $0x201250,%eax
+  201288:	c3                   	ret

@@ -1,0 +1,10 @@
+
+Symbol table '.symtab' contains 7 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS g1_gnu89.c
+     2: 0000000000000000     0 SECTION LOCAL  DEFAULT    1 .text
+     3: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .text.startup
+     4: 0000000000000000     4 FUNC    GLOBAL DEFAULT    1 f
+     5: 0000000000000010     2 FUNC    GLOBAL DEFAULT    1 call
+     6: 0000000000000000    20 FUNC    GLOBAL DEFAULT    4 main

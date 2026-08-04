@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-unevaluated-matrix/cases/runtime_address.c:1:12: warning: C99 inline function 'f' is referenced in this translation unit and may need a fallback external definition (excluded: address-taken) [-Wc99-inline-fallback]
+    1 | inline int f(int x) { return x + 1; }
+      |            ^
+1 warning generated.

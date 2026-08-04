@@ -1,0 +1,12 @@
+clang version 21.1.1 (git://review.tizen.org/git/platform/upstream/llvm 157ff194b1acebec5a9ca7bb3af66c3c45d11847)
+.rela.text
+_start
+.comment
+.note.GNU-stack
+.llvm_addrsig
+b.start.c
+.strtab
+.symtab
+call_r5
+addr_r3
+call_r3

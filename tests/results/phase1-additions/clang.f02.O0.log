@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/phase1-additions/cases/f02_declare_call_define.c:3:12: warning: C99 inline function 'f' is referenced in this translation unit and may need a fallback external definition [-Wc99-inline-fallback]
+    3 | inline int f(void) { return 1; }
+      |            ^
+1 warning generated.

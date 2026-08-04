@@ -1,0 +1,25 @@
+In file included from /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/extendsfdf2.c:11:
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/fp_extend_impl.inc:54:26: remark: 'srcToRep' inlined into '__extendXfYf2__' with (cost=-15035, threshold=487) at callsite __extendXfYf2__:10:26; [-Rpass=inline]
+   54 |   const src_rep_t aRep = srcToRep(a);
+      |                          ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/fp_extend_impl.inc:55:29: remark: 'extract_sign_from_src' inlined into '__extendXfYf2__' with (cost=-15030, threshold=487) at callsite __extendXfYf2__:11:29; [-Rpass=inline]
+   55 |   const src_rep_t srcSign = extract_sign_from_src(aRep);
+      |                             ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/fp_extend_impl.inc:56:28: remark: 'extract_exp_from_src' inlined into '__extendXfYf2__' with (cost=-15025, threshold=487) at callsite __extendXfYf2__:12:28; [-Rpass=inline]
+   56 |   const src_rep_t srcExp = extract_exp_from_src(aRep);
+      |                            ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/fp_extend_impl.inc:57:32: remark: 'extract_sig_frac_from_src' inlined into '__extendXfYf2__' with (cost=-15030, threshold=487) at callsite __extendXfYf2__:13:32; [-Rpass=inline]
+   57 |   const src_rep_t srcSigFrac = extract_sig_frac_from_src(aRep);
+      |                                ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/fp_extend_impl.inc:90:25: remark: 'clz_in_sig_frac' inlined into '__extendXfYf2__' with (cost=-15025, threshold=487) at callsite __extendXfYf2__:46:25; [-Rpass=inline]
+   90 |       const int scale = clz_in_sig_frac(srcSigFrac) + 1;
+      |                         ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/fp_extend_impl.inc:106:28: remark: 'construct_dst_rep' inlined into '__extendXfYf2__' with (cost=-15025, threshold=487) at callsite __extendXfYf2__:62:28; [-Rpass=inline]
+  106 |   const dst_rep_t result = construct_dst_rep(dstSign, dstExp, dstSigFrac);
+      |                            ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/fp_extend_impl.inc:107:10: remark: 'dstFromRep' inlined into '__extendXfYf2__' with (cost=-15035, threshold=487) at callsite __extendXfYf2__:63:10; [-Rpass=inline]
+  107 |   return dstFromRep(result);
+      |          ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/compiler-rt/lib/builtins/extendsfdf2.c:13:56: remark: '__extendXfYf2__' inlined into '__extendsfdf2' with (cost=-14920, threshold=325) at callsite __extendsfdf2:0:56; [-Rpass=inline]
+   13 | COMPILER_RT_ABI double __extendsfdf2(float a) { return __extendXfYf2__(a); }
+      |                                                        ^

@@ -1,0 +1,281 @@
+case,compiler,opt,verdict,evidence_path,note
+j1_def_then_inline_redecl,clang,O0,PASS,logs/j1_def_then_inline_redecl.clang.O0.compile.log,rewrite OK, standalone link+run
+j3_def_redecl_call,clang,O0,PASS,logs/j3_def_redecl_call.clang.O0.compile.log,rewrite OK, standalone link+run
+j4_multi_redecl,clang,O0,PASS,logs/j4_multi_redecl.clang.O0.compile.log,rewrite OK, standalone link+run
+j5_decl_def_control,clang,O0,PASS,logs/j5_decl_def_control.clang.O0.compile.log,rewrite OK, standalone link+run
+j1_def_then_inline_redecl,clang,O2,PASS,logs/j1_def_then_inline_redecl.clang.O2.compile.log,rewrite OK, standalone link+run
+j3_def_redecl_call,clang,O2,PASS,logs/j3_def_redecl_call.clang.O2.compile.log,rewrite OK, standalone link+run
+j4_multi_redecl,clang,O2,PASS,logs/j4_multi_redecl.clang.O2.compile.log,rewrite OK, standalone link+run
+j5_decl_def_control,clang,O2,PASS,logs/j5_decl_def_control.clang.O2.compile.log,rewrite OK, standalone link+run
+j1_def_then_inline_redecl,clang,Os,PASS,logs/j1_def_then_inline_redecl.clang.Os.compile.log,rewrite OK, standalone link+run
+j3_def_redecl_call,clang,Os,PASS,logs/j3_def_redecl_call.clang.Os.compile.log,rewrite OK, standalone link+run
+j4_multi_redecl,clang,Os,PASS,logs/j4_multi_redecl.clang.Os.compile.log,rewrite OK, standalone link+run
+j5_decl_def_control,clang,Os,PASS,logs/j5_decl_def_control.clang.Os.compile.log,rewrite OK, standalone link+run
+j1_def_then_inline_redecl,gcc,O0,PASS,logs/j1_def_then_inline_redecl.gcc.O0.compile.log,rewrite OK, standalone link+run
+j3_def_redecl_call,gcc,O0,PASS,logs/j3_def_redecl_call.gcc.O0.compile.log,rewrite OK, standalone link+run
+j4_multi_redecl,gcc,O0,PASS,logs/j4_multi_redecl.gcc.O0.compile.log,rewrite OK, standalone link+run
+j5_decl_def_control,gcc,O0,PASS,logs/j5_decl_def_control.gcc.O0.compile.log,rewrite OK, standalone link+run
+j1_def_then_inline_redecl,gcc,O2,PASS,logs/j1_def_then_inline_redecl.gcc.O2.compile.log,rewrite OK, standalone link+run
+j3_def_redecl_call,gcc,O2,PASS,logs/j3_def_redecl_call.gcc.O2.compile.log,rewrite OK, standalone link+run
+j4_multi_redecl,gcc,O2,PASS,logs/j4_multi_redecl.gcc.O2.compile.log,rewrite OK, standalone link+run
+j5_decl_def_control,gcc,O2,PASS,logs/j5_decl_def_control.gcc.O2.compile.log,rewrite OK, standalone link+run
+j1_def_then_inline_redecl,gcc,Os,PASS,logs/j1_def_then_inline_redecl.gcc.Os.compile.log,rewrite OK, standalone link+run
+j3_def_redecl_call,gcc,Os,PASS,logs/j3_def_redecl_call.gcc.Os.compile.log,rewrite OK, standalone link+run
+j4_multi_redecl,gcc,Os,PASS,logs/j4_multi_redecl.gcc.Os.compile.log,rewrite OK, standalone link+run
+j5_decl_def_control,gcc,Os,PASS,logs/j5_decl_def_control.gcc.Os.compile.log,rewrite OK, standalone link+run
+j2_decl_call_def,clang,O0,PASS,logs/j2_decl_call_def.clang.O0.compile.log,rewrite OK and diagnostics present
+j2_decl_call_def,clang,O2,PASS,logs/j2_decl_call_def.clang.O2.compile.log,rewrite OK and diagnostics present
+j2_decl_call_def,clang,Os,PASS,logs/j2_decl_call_def.clang.Os.compile.log,rewrite OK and diagnostics present
+j2_decl_call_def,gcc,O0,FAIL,logs/j2_decl_call_def.gcc.O0.compile.log.w,inventory warning missing in -W mode (F-02)
+j2_decl_call_def,gcc,O2,FAIL,logs/j2_decl_call_def.gcc.O2.compile.log.w,inventory warning missing in -W mode (F-02)
+j2_decl_call_def,gcc,Os,FAIL,logs/j2_decl_call_def.gcc.Os.compile.log.w,inventory warning missing in -W mode (F-02)
+a1_void_discard,clang,O0,RECORD,logs/a1_void_discard.clang.O0.compile.log,rewrite OK, standalone link+run
+a1_void_discard,clang,O2,RECORD,logs/a1_void_discard.clang.O2.compile.log,rewrite OK, standalone link+run
+a1_void_discard,clang,Os,RECORD,logs/a1_void_discard.clang.Os.compile.log,rewrite OK, standalone link+run
+a1_void_discard,gcc,O0,RECORD,logs/a1_void_discard.gcc.O0.compile.log,excluded (address-taken), baseline parity
+a1_void_discard,gcc,O2,RECORD,logs/a1_void_discard.gcc.O2.compile.log,excluded (address-taken), baseline parity
+a1_void_discard,gcc,Os,RECORD,logs/a1_void_discard.gcc.Os.compile.log,excluded (address-taken), baseline parity
+a2_comma_call,clang,O0,RECORD,logs/a2_comma_call.clang.O0.compile.log,rewrite OK, standalone link+run
+a2_comma_call,clang,O2,RECORD,logs/a2_comma_call.clang.O2.compile.log,rewrite OK, standalone link+run
+a2_comma_call,clang,Os,RECORD,logs/a2_comma_call.clang.Os.compile.log,rewrite OK, standalone link+run
+a2_comma_call,gcc,O0,RECORD,logs/a2_comma_call.gcc.O0.compile.log,excluded (address-taken), baseline parity
+a2_comma_call,gcc,O2,RECORD,logs/a2_comma_call.gcc.O2.compile.log,excluded (address-taken), baseline parity
+a2_comma_call,gcc,Os,RECORD,logs/a2_comma_call.gcc.Os.compile.log,excluded (address-taken), baseline parity
+a3_stmt_expr,clang,O0,PASS,logs/a3_stmt_expr.clang.O0.compile.log,excluded (address-taken), baseline parity
+a3_stmt_expr,clang,O2,PASS,logs/a3_stmt_expr.clang.O2.compile.log,excluded (address-taken), baseline parity
+a3_stmt_expr,clang,Os,PASS,logs/a3_stmt_expr.clang.Os.compile.log,excluded (address-taken), baseline parity
+a3_stmt_expr,gcc,O0,PASS,logs/a3_stmt_expr.gcc.O0.compile.log,excluded (address-taken), baseline parity
+a3_stmt_expr,gcc,O2,PASS,logs/a3_stmt_expr.gcc.O2.compile.log,excluded (address-taken), baseline parity
+a3_stmt_expr,gcc,Os,PASS,logs/a3_stmt_expr.gcc.Os.compile.log,excluded (address-taken), baseline parity
+a4_comma_ptr,clang,O0,PASS,logs/a4_comma_ptr.clang.O0.compile.log,excluded (address-taken), baseline parity
+a4_comma_ptr,clang,O2,PASS,logs/a4_comma_ptr.clang.O2.compile.log,excluded (address-taken), baseline parity
+a4_comma_ptr,clang,Os,PASS,logs/a4_comma_ptr.clang.Os.compile.log,excluded (address-taken), baseline parity
+a4_comma_ptr,gcc,O0,PASS,logs/a4_comma_ptr.gcc.O0.compile.log,excluded (address-taken), baseline parity
+a4_comma_ptr,gcc,O2,PASS,logs/a4_comma_ptr.gcc.O2.compile.log,excluded (address-taken), baseline parity
+a4_comma_ptr,gcc,Os,PASS,logs/a4_comma_ptr.gcc.Os.compile.log,excluded (address-taken), baseline parity
+b1_f_of_f,clang,O0,FAIL,logs/b1_f_of_f.clang.O0.compile.log,compile failed unexpectedly
+b2_varargs_two,clang,O0,PASS,logs/b2_varargs_two.clang.O0.compile.log,excluded (address-taken), baseline parity
+b3_g_f_call,clang,O0,FAIL,logs/b3_g_f_call.clang.O0.run.log,with provider expected return 0 got 1
+b4_addr_and_call,clang,O0,PASS,logs/b4_addr_and_call.clang.O0.compile.log,excluded (address-taken), baseline parity
+b1_f_of_f,clang,O2,FAIL,logs/b1_f_of_f.clang.O2.compile.log,compile failed unexpectedly
+b2_varargs_two,clang,O2,PASS,logs/b2_varargs_two.clang.O2.compile.log,excluded (address-taken), baseline parity
+b3_g_f_call,clang,O2,FAIL,logs/b3_g_f_call.clang.O2.run.log,with provider expected return 0 got 1
+b4_addr_and_call,clang,O2,PASS,logs/b4_addr_and_call.clang.O2.compile.log,excluded (address-taken), baseline parity
+b1_f_of_f,clang,Os,FAIL,logs/b1_f_of_f.clang.Os.compile.log,compile failed unexpectedly
+b2_varargs_two,clang,Os,PASS,logs/b2_varargs_two.clang.Os.compile.log,excluded (address-taken), baseline parity
+b3_g_f_call,clang,Os,FAIL,logs/b3_g_f_call.clang.Os.run.log,with provider expected return 0 got 1
+b4_addr_and_call,clang,Os,PASS,logs/b4_addr_and_call.clang.Os.compile.log,excluded (address-taken), baseline parity
+b1_f_of_f,gcc,O0,FAIL,logs/b1_f_of_f.gcc.O0.compile.log,compile failed unexpectedly
+b2_varargs_two,gcc,O0,PASS,logs/b2_varargs_two.gcc.O0.compile.log,excluded (address-taken), baseline parity
+b3_g_f_call,gcc,O0,FAIL,logs/b3_g_f_call.gcc.O0.run.log,with provider expected return 0 got 1
+b4_addr_and_call,gcc,O0,PASS,logs/b4_addr_and_call.gcc.O0.compile.log,excluded (address-taken), baseline parity
+b1_f_of_f,gcc,O2,FAIL,logs/b1_f_of_f.gcc.O2.compile.log,compile failed unexpectedly
+b2_varargs_two,gcc,O2,PASS,logs/b2_varargs_two.gcc.O2.compile.log,excluded (address-taken), baseline parity
+b3_g_f_call,gcc,O2,FAIL,logs/b3_g_f_call.gcc.O2.run.log,with provider expected return 0 got 1
+b4_addr_and_call,gcc,O2,PASS,logs/b4_addr_and_call.gcc.O2.compile.log,excluded (address-taken), baseline parity
+b1_f_of_f,gcc,Os,FAIL,logs/b1_f_of_f.gcc.Os.compile.log,compile failed unexpectedly
+b2_varargs_two,gcc,Os,PASS,logs/b2_varargs_two.gcc.Os.compile.log,excluded (address-taken), baseline parity
+b3_g_f_call,gcc,Os,FAIL,logs/b3_g_f_call.gcc.Os.run.log,with provider expected return 0 got 1
+b4_addr_and_call,gcc,Os,PASS,logs/b4_addr_and_call.gcc.Os.compile.log,excluded (address-taken), baseline parity
+c1_recursion,clang,O0,PASS,logs/c1_recursion.clang.O0.compile.log,rewrite OK, standalone link+run
+c2_mutual,clang,O0,PASS,logs/c2_mutual.clang.O0.compile.log,rewrite OK, standalone link+run
+c3_recursion_addr,clang,O0,PASS,logs/c3_recursion_addr.clang.O0.compile.log,excluded (address-taken), baseline parity
+c5_builtin_expect,clang,O0,PASS,logs/c5_builtin_expect.clang.O0.compile.log,rewrite OK, standalone link+run
+c1_recursion,clang,O2,PASS,logs/c1_recursion.clang.O2.compile.log,rewrite OK, standalone link+run
+c2_mutual,clang,O2,PASS,logs/c2_mutual.clang.O2.compile.log,rewrite OK, standalone link+run
+c3_recursion_addr,clang,O2,PASS,logs/c3_recursion_addr.clang.O2.compile.log,excluded (address-taken), baseline parity
+c5_builtin_expect,clang,O2,PASS,logs/c5_builtin_expect.clang.O2.compile.log,rewrite OK, standalone link+run
+c1_recursion,clang,Os,PASS,logs/c1_recursion.clang.Os.compile.log,rewrite OK, standalone link+run
+c2_mutual,clang,Os,PASS,logs/c2_mutual.clang.Os.compile.log,rewrite OK, standalone link+run
+c3_recursion_addr,clang,Os,PASS,logs/c3_recursion_addr.clang.Os.compile.log,excluded (address-taken), baseline parity
+c5_builtin_expect,clang,Os,PASS,logs/c5_builtin_expect.clang.Os.compile.log,rewrite OK, standalone link+run
+c1_recursion,gcc,O0,PASS,logs/c1_recursion.gcc.O0.compile.log,rewrite OK, standalone link+run
+c2_mutual,gcc,O0,PASS,logs/c2_mutual.gcc.O0.compile.log,rewrite OK, standalone link+run
+c3_recursion_addr,gcc,O0,PASS,logs/c3_recursion_addr.gcc.O0.compile.log,excluded (address-taken), baseline parity
+c5_builtin_expect,gcc,O0,PASS,logs/c5_builtin_expect.gcc.O0.compile.log,rewrite OK, standalone link+run
+c1_recursion,gcc,O2,PASS,logs/c1_recursion.gcc.O2.compile.log,rewrite OK, standalone link+run
+c2_mutual,gcc,O2,PASS,logs/c2_mutual.gcc.O2.compile.log,rewrite OK, standalone link+run
+c3_recursion_addr,gcc,O2,PASS,logs/c3_recursion_addr.gcc.O2.compile.log,excluded (address-taken), baseline parity
+c5_builtin_expect,gcc,O2,PASS,logs/c5_builtin_expect.gcc.O2.compile.log,rewrite OK, standalone link+run
+c1_recursion,gcc,Os,PASS,logs/c1_recursion.gcc.Os.compile.log,rewrite OK, standalone link+run
+c2_mutual,gcc,Os,PASS,logs/c2_mutual.gcc.Os.compile.log,rewrite OK, standalone link+run
+c3_recursion_addr,gcc,Os,PASS,logs/c3_recursion_addr.gcc.Os.compile.log,excluded (address-taken), baseline parity
+c5_builtin_expect,gcc,Os,PASS,logs/c5_builtin_expect.gcc.Os.compile.log,rewrite OK, standalone link+run
+c4_musttail,clang,O2,PASS,logs/c4_musttail.clang.O2.compile.log,musttail call to fallback OK
+c4_musttail,clang,Os,PASS,logs/c4_musttail.clang.Os.compile.log,musttail call to fallback OK
+c4_musttail,gcc,O2,ENV,logs/c4_musttail.gcc.O2.compile.log,GCC C musttail unsupported in this build
+c4_musttail,gcc,Os,ENV,logs/c4_musttail.gcc.Os.compile.log,GCC C musttail unsupported in this build
+d1_ctor_used_addr,clang,O0,PASS,logs/d1_ctor_used_addr.clang.O0.compile.log,exclusion reasons used,constructor,address-taken
+d2_section_used,clang,O0,PASS,logs/d2_section_used.clang.O0.compile.log,excluded (used,section), baseline parity
+d3_pragma_vis_hidden,clang,O0,PASS,logs/d3_pragma_vis_hidden.clang.O0.compile.log,pragma visibility region: rewrite, f.c99if hidden, no visibility exclusion
+d4_pragma_weak_before,clang,O0,FAIL,logs/d4_pragma_weak_before.clang.O0.readelf.txt,UND f missing after exit
+d5_pragma_weak_after,clang,O0,FAIL,logs/d5_pragma_weak_after.clang.O0.readelf.txt,UND f missing after exit
+d6_weak_redecl,clang,O0,FAIL,logs/d6_weak_redecl.clang.O0.run.log,Clang with provider run failed
+d7_visibility_literal,clang,O0,PASS,logs/d7_visibility_literal.clang.O0.compile.log,excluded (visibility), baseline parity
+d8_alias_string_ref,clang,O0,PASS,logs/d8_alias_string_ref.clang.O0.compile.log,alias by string: same loud failure mode with and without fallback
+d9_ifunc,clang,O0,PASS,logs/d9_ifunc.clang.O0.compile.log,ifunc declaration not a C99 inline definition
+d1_ctor_used_addr,clang,O2,PASS,logs/d1_ctor_used_addr.clang.O2.compile.log,exclusion reasons used,constructor,address-taken
+d2_section_used,clang,O2,PASS,logs/d2_section_used.clang.O2.compile.log,excluded (used,section), baseline parity
+d3_pragma_vis_hidden,clang,O2,PASS,logs/d3_pragma_vis_hidden.clang.O2.compile.log,pragma visibility region: rewrite, f.c99if hidden, no visibility exclusion
+d4_pragma_weak_before,clang,O2,FAIL,logs/d4_pragma_weak_before.clang.O2.readelf.txt,UND f missing after exit
+d5_pragma_weak_after,clang,O2,FAIL,logs/d5_pragma_weak_after.clang.O2.readelf.txt,UND f missing after exit
+d6_weak_redecl,clang,O2,FAIL,logs/d6_weak_redecl.clang.O2.run.log,Clang with provider run failed
+d7_visibility_literal,clang,O2,PASS,logs/d7_visibility_literal.clang.O2.compile.log,excluded (visibility), baseline parity
+d8_alias_string_ref,clang,O2,PASS,logs/d8_alias_string_ref.clang.O2.compile.log,alias by string: same loud failure mode with and without fallback
+d9_ifunc,clang,O2,PASS,logs/d9_ifunc.clang.O2.compile.log,ifunc declaration not a C99 inline definition
+d1_ctor_used_addr,clang,Os,PASS,logs/d1_ctor_used_addr.clang.Os.compile.log,exclusion reasons used,constructor,address-taken
+d2_section_used,clang,Os,PASS,logs/d2_section_used.clang.Os.compile.log,excluded (used,section), baseline parity
+d3_pragma_vis_hidden,clang,Os,PASS,logs/d3_pragma_vis_hidden.clang.Os.compile.log,pragma visibility region: rewrite, f.c99if hidden, no visibility exclusion
+d4_pragma_weak_before,clang,Os,FAIL,logs/d4_pragma_weak_before.clang.Os.readelf.txt,UND f missing after exit
+d5_pragma_weak_after,clang,Os,FAIL,logs/d5_pragma_weak_after.clang.Os.readelf.txt,UND f missing after exit
+d6_weak_redecl,clang,Os,FAIL,logs/d6_weak_redecl.clang.Os.run.log,Clang with provider run failed
+d7_visibility_literal,clang,Os,PASS,logs/d7_visibility_literal.clang.Os.compile.log,excluded (visibility), baseline parity
+d8_alias_string_ref,clang,Os,PASS,logs/d8_alias_string_ref.clang.Os.compile.log,alias by string: same loud failure mode with and without fallback
+d9_ifunc,clang,Os,PASS,logs/d9_ifunc.clang.Os.compile.log,ifunc declaration not a C99 inline definition
+d1_ctor_used_addr,gcc,O0,PASS,logs/d1_ctor_used_addr.gcc.O0.compile.log,exclusion reasons used,constructor,address-taken
+d2_section_used,gcc,O0,PASS,logs/d2_section_used.gcc.O0.compile.log,excluded (used,section), baseline parity
+d3_pragma_vis_hidden,gcc,O0,PASS,logs/d3_pragma_vis_hidden.gcc.O0.compile.log,pragma visibility region: rewrite, f.c99if hidden, no visibility exclusion
+d4_pragma_weak_before,gcc,O0,PASS,logs/d4_pragma_weak_before.gcc.O0.compile.log,excluded (weak), baseline parity
+d5_pragma_weak_after,gcc,O0,PASS,logs/d5_pragma_weak_after.gcc.O0.compile.log,excluded (weak), baseline parity
+d6_weak_redecl,gcc,O0,PASS,logs/d6_weak_redecl.gcc.O0.compile.log,GCC weak-on-inline rejected -> fallback (§3.8② record)
+d7_visibility_literal,gcc,O0,PASS,logs/d7_visibility_literal.gcc.O0.compile.log,excluded (visibility), baseline parity
+d8_alias_string_ref,gcc,O0,PASS,logs/d8_alias_string_ref.gcc.O0.compile.log,alias by string: same loud failure mode with and without fallback
+d9_ifunc,gcc,O0,PASS,logs/d9_ifunc.gcc.O0.compile.log,ifunc declaration not a C99 inline definition
+d1_ctor_used_addr,gcc,O2,PASS,logs/d1_ctor_used_addr.gcc.O2.compile.log,exclusion reasons used,constructor,address-taken
+d2_section_used,gcc,O2,FAIL,logs/d2_section_used.gcc.O2.readelf.txt,UND f missing after exit
+d3_pragma_vis_hidden,gcc,O2,PASS,logs/d3_pragma_vis_hidden.gcc.O2.compile.log,pragma visibility region: rewrite, f.c99if hidden, no visibility exclusion
+d4_pragma_weak_before,gcc,O2,FAIL,logs/d4_pragma_weak_before.gcc.O2.readelf.txt,UND f missing after exit
+d5_pragma_weak_after,gcc,O2,FAIL,logs/d5_pragma_weak_after.gcc.O2.readelf.txt,UND f missing after exit
+d6_weak_redecl,gcc,O2,FAIL,logs/d6_weak_redecl.gcc.O2.readelf.txt,GCC rejected weak but fallback missing
+d7_visibility_literal,gcc,O2,PASS,logs/d7_visibility_literal.gcc.O2.compile.log,excluded (visibility), baseline parity
+d8_alias_string_ref,gcc,O2,PASS,logs/d8_alias_string_ref.gcc.O2.compile.log,alias by string: same loud failure mode with and without fallback
+d9_ifunc,gcc,O2,PASS,logs/d9_ifunc.gcc.O2.compile.log,ifunc declaration not a C99 inline definition
+d1_ctor_used_addr,gcc,Os,PASS,logs/d1_ctor_used_addr.gcc.Os.compile.log,exclusion reasons used,constructor,address-taken
+d2_section_used,gcc,Os,FAIL,logs/d2_section_used.gcc.Os.readelf.txt,UND f missing after exit
+d3_pragma_vis_hidden,gcc,Os,PASS,logs/d3_pragma_vis_hidden.gcc.Os.compile.log,pragma visibility region: rewrite, f.c99if hidden, no visibility exclusion
+d4_pragma_weak_before,gcc,Os,FAIL,logs/d4_pragma_weak_before.gcc.Os.readelf.txt,UND f missing after exit
+d5_pragma_weak_after,gcc,Os,FAIL,logs/d5_pragma_weak_after.gcc.Os.readelf.txt,UND f missing after exit
+d6_weak_redecl,gcc,Os,FAIL,logs/d6_weak_redecl.gcc.Os.readelf.txt,GCC rejected weak but fallback missing
+d7_visibility_literal,gcc,Os,PASS,logs/d7_visibility_literal.gcc.Os.compile.log,excluded (visibility), baseline parity
+d8_alias_string_ref,gcc,Os,PASS,logs/d8_alias_string_ref.gcc.Os.compile.log,alias by string: same loud failure mode with and without fallback
+d9_ifunc,gcc,Os,PASS,logs/d9_ifunc.gcc.Os.compile.log,ifunc declaration not a C99 inline definition
+e1_macro_header,clang,O0,PASS,logs/e1_macro_header.clang.O0.compile.log,macro-defined inline: rewrite OK, diagnostic location in header
+e2_used_redecl,clang,O0,PASS,logs/e2_used_redecl.clang.O0.compile.log,excluded (used), baseline parity
+e1_macro_header,clang,O2,PASS,logs/e1_macro_header.clang.O2.compile.log,macro-defined inline: rewrite OK, diagnostic location in header
+e2_used_redecl,clang,O2,PASS,logs/e2_used_redecl.clang.O2.compile.log,excluded (used), baseline parity
+e1_macro_header,clang,Os,PASS,logs/e1_macro_header.clang.Os.compile.log,macro-defined inline: rewrite OK, diagnostic location in header
+e2_used_redecl,clang,Os,PASS,logs/e2_used_redecl.clang.Os.compile.log,excluded (used), baseline parity
+e1_macro_header,gcc,O0,PASS,logs/e1_macro_header.gcc.O0.compile.log,macro-defined inline: rewrite OK, diagnostic location in header
+e2_used_redecl,gcc,O0,PASS,logs/e2_used_redecl.gcc.O0.compile.log,excluded (used), baseline parity
+e1_macro_header,gcc,O2,PASS,logs/e1_macro_header.gcc.O2.compile.log,macro-defined inline: rewrite OK, diagnostic location in header
+e2_used_redecl,gcc,O2,FAIL,logs/e2_used_redecl.gcc.O2.readelf.txt,UND f missing after exit
+e1_macro_header,gcc,Os,PASS,logs/e1_macro_header.gcc.Os.compile.log,macro-defined inline: rewrite OK, diagnostic location in header
+e2_used_redecl,gcc,Os,FAIL,logs/e2_used_redecl.gcc.Os.readelf.txt,UND f missing after exit
+f1_asm_label,clang,O0,PASS,logs/f1_asm_label.clang.O0.compile.log,asm label fallback name h.c99if
+f1_asm_label,clang,O2,PASS,logs/f1_asm_label.clang.O2.compile.log,asm label fallback name h.c99if
+f1_asm_label,clang,Os,PASS,logs/f1_asm_label.clang.Os.compile.log,asm label fallback name h.c99if
+f1_asm_label,gcc,O0,PASS,logs/f1_asm_label.gcc.O0.compile.log,asm label fallback name h.c99if
+f1_asm_label,gcc,O2,FAIL,logs/f1_asm_label.gcc.O2.readelf.txt,h.c99if not emitted
+f1_asm_label,gcc,Os,FAIL,logs/f1_asm_label.gcc.Os.readelf.txt,h.c99if not emitted
+f2_asm_collision,clang,O0,PASS,logs/f2_asm_collision.clang.O0.compile.log,hard error: rc=1 and no .o
+f2_asm_collision,clang,O2,PASS,logs/f2_asm_collision.clang.O2.compile.log,hard error: rc=1 and no .o
+f2_asm_collision,clang,Os,PASS,logs/f2_asm_collision.clang.Os.compile.log,hard error: rc=1 and no .o
+f2_asm_collision,gcc,O0,PASS,logs/f2_asm_collision.gcc.O0.compile.log,hard error: rc=1 and no .o
+f2_asm_collision,gcc,O2,FAIL,logs/f2_asm_collision.gcc.O2.compile.log,collision not detected: rc=0 and .o exists; link/run returned 1
+f2_asm_collision,gcc,Os,FAIL,logs/f2_asm_collision.gcc.Os.compile.log,collision not detected: rc=0 and .o exists; link/run returned 1
+f3_two_candidate_collision,clang,O0,FAIL,logs/f3_two_candidate_collision.clang.O0.compile.log,collision not detected: rc=0 and .o exists; link/run returned 1
+f3_two_candidate_collision,clang,O2,FAIL,logs/f3_two_candidate_collision.clang.O2.compile.log,collision not detected: rc=0 and .o exists; link/run returned 1
+f3_two_candidate_collision,clang,Os,FAIL,logs/f3_two_candidate_collision.clang.Os.compile.log,collision not detected: rc=0 and .o exists; link/run returned 1
+f3_two_candidate_collision,gcc,O0,PASS,logs/f3_two_candidate_collision.gcc.O0.compile.log,hard error: rc=1 and no .o
+f3_two_candidate_collision,gcc,O2,FAIL,logs/f3_two_candidate_collision.gcc.O2.compile.log,collision not detected: rc=0 and .o exists; link/run returned 0
+f3_two_candidate_collision,gcc,Os,FAIL,logs/f3_two_candidate_collision.gcc.Os.compile.log,collision not detected: rc=0 and .o exists; link/run returned 0
+g1_gnu89,clang,O0,RECORD,logs/g1_gnu89.clang.O0.compile.log,gnu89 mode: strong f emitted, flag no-op (R2 note Phase 2)
+g1_gnu89,clang,O2,RECORD,logs/g1_gnu89.clang.O2.compile.log,gnu89 mode: strong f emitted, flag no-op (R2 note Phase 2)
+g1_gnu89,clang,Os,RECORD,logs/g1_gnu89.clang.Os.compile.log,gnu89 mode: strong f emitted, flag no-op (R2 note Phase 2)
+g1_gnu89,gcc,O0,RECORD,logs/g1_gnu89.gcc.O0.compile.log,gnu89 mode: strong f emitted, flag no-op (R2 note Phase 2)
+g1_gnu89,gcc,O2,RECORD,logs/g1_gnu89.gcc.O2.compile.log,gnu89 mode: strong f emitted, flag no-op (R2 note Phase 2)
+g1_gnu89,gcc,Os,RECORD,logs/g1_gnu89.gcc.Os.compile.log,gnu89 mode: strong f emitted, flag no-op (R2 note Phase 2)
+h1_cxx,clang,O0,PASS,logs/h1_cxx.clang.O0.compile.log,C++ two implemented options: zero diagnostics, byte-identical with baseline
+h1_cxx,clang,O2,PASS,logs/h1_cxx.clang.O2.compile.log,C++ two implemented options: zero diagnostics, byte-identical with baseline
+h1_cxx,clang,Os,PASS,logs/h1_cxx.clang.Os.compile.log,C++ two implemented options: zero diagnostics, byte-identical with baseline
+h1_cxx,clang,O0,FAIL,logs/h1_cxx.clang.O0.compile.log.static,-Wc99-inline-static not recognized even in C++ (Phase 2 item)
+h1_cxx,clang,O2,FAIL,logs/h1_cxx.clang.O2.compile.log.static,-Wc99-inline-static not recognized even in C++ (Phase 2 item)
+h1_cxx,clang,Os,FAIL,logs/h1_cxx.clang.Os.compile.log.static,-Wc99-inline-static not recognized even in C++ (Phase 2 item)
+h1_cxx,gcc,O0,ENV,logs/h1_cxx.gcc.O0.compile.log,GCC C++ frontend not built in this environment (no cc1plus)
+h1_cxx,gcc,O2,ENV,logs/h1_cxx.gcc.O2.compile.log,GCC C++ frontend not built in this environment (no cc1plus)
+h1_cxx,gcc,Os,ENV,logs/h1_cxx.gcc.Os.compile.log,GCC C++ frontend not built in this environment (no cc1plus)
+i1_lto_fat,clang,O2,PASS,logs/i1_lto_fat.clang.O2.compile.log.a,full LTO: two TU f.c99if comdat merge, no dup, run OK
+i1_lto_fat,gcc,O2,PASS,logs/i1_lto_fat.gcc.O2.compile.log.a,full LTO: two TU f.c99if comdat merge, no dup, run OK
+i2_lto_thin,clang,O2,PASS,logs/i2_lto_thin.clang.O2.compile.log.a,thin LTO: comdat merge, run OK
+i3_archive,clang,O2,PASS,logs/i3_archive.clang.O2.compile.log.a,archive cross-boundary: comdat dedup, no linker warnings, run OK
+i3_archive,gcc,O2,PASS,logs/i3_archive.gcc.O2.compile.log.a,archive cross-boundary: comdat dedup, no linker warnings, run OK
+i4_lto_inline,clang,O2,PASS,logs/i4_lto_inline.clang.O2.compile.log,LTO full inline: final binary contains no f.c99if
+i4_lto_inline,gcc,O2,PASS,logs/i4_lto_inline.gcc.O2.compile.log,LTO full inline: final binary contains no f.c99if
+i5_shared,clang,O0,FAIL,/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/i5_shared.clang.O0.symtab.txt,f.c99if in .symtab not HIDDEN
+i5_shared,gcc,O0,FAIL,/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/i5_shared.gcc.O0.symtab.txt,f.c99if in .symtab not HIDDEN
+k1_two_candidates_split,clang,O0,PASS,logs/k1_two_candidates_split.clang.O0.compile.log,f address-taken exit, g rewritten independently
+k2_dead_static_caller,clang,O0,PASS,logs/k2_dead_static_caller.clang.O0.compile.log,dead static caller: no f.c99if, no UND f, no c99-inline diagnostics
+k3_sizeof_call_plus_call,clang,O0,PASS,logs/k3_sizeof_call_plus_call.clang.O0.compile.log,rewrite OK, standalone link+run
+k4_vm_sizeof_call,clang,O0,PASS,logs/k4_vm_sizeof_call.clang.O0.compile.log,rewrite OK, standalone link+run
+k5_noinline_attr,clang,O0,PASS,logs/k5_noinline_attr.clang.O0.compile.log,rewrite OK, standalone link+run
+k6_always_inline,clang,O0,PASS,logs/k6_always_inline.clang.O0.compile.log,always_inline candidate: all calls inlined, f.c99if count 0 in object
+k7_full_inline_count0,clang,O0,PASS,logs/k7_full_inline_count0.clang.O0.readelf.txt,small candidate fully inlined at -O2 -> f.c99if count 0; present at -O0
+k11_c23,clang,O0,PASS,logs/k11_c23.clang.O0.compile.log,C23 mode rewrite OK
+k1_two_candidates_split,clang,O2,PASS,logs/k1_two_candidates_split.clang.O2.compile.log,f address-taken exit, g rewritten independently
+k2_dead_static_caller,clang,O2,PASS,logs/k2_dead_static_caller.clang.O2.compile.log,dead static caller: no f.c99if, no UND f, no c99-inline diagnostics
+k3_sizeof_call_plus_call,clang,O2,PASS,logs/k3_sizeof_call_plus_call.clang.O2.compile.log,rewrite OK, standalone link+run
+k4_vm_sizeof_call,clang,O2,PASS,logs/k4_vm_sizeof_call.clang.O2.compile.log,rewrite OK, standalone link+run
+k5_noinline_attr,clang,O2,PASS,logs/k5_noinline_attr.clang.O2.compile.log,rewrite OK, standalone link+run
+k6_always_inline,clang,O2,PASS,logs/k6_always_inline.clang.O2.compile.log,always_inline candidate: all calls inlined, f.c99if count 0 in object
+k7_full_inline_count0,clang,O2,FAIL,logs/k7_full_inline_count0.clang.O2.readelf.txt,f.c99if should be 0 after full inlining at -O2/-Os
+k11_c23,clang,O2,PASS,logs/k11_c23.clang.O2.compile.log,C23 mode rewrite OK
+k1_two_candidates_split,clang,Os,PASS,logs/k1_two_candidates_split.clang.Os.compile.log,f address-taken exit, g rewritten independently
+k2_dead_static_caller,clang,Os,PASS,logs/k2_dead_static_caller.clang.Os.compile.log,dead static caller: no f.c99if, no UND f, no c99-inline diagnostics
+k3_sizeof_call_plus_call,clang,Os,PASS,logs/k3_sizeof_call_plus_call.clang.Os.compile.log,rewrite OK, standalone link+run
+k4_vm_sizeof_call,clang,Os,PASS,logs/k4_vm_sizeof_call.clang.Os.compile.log,rewrite OK, standalone link+run
+k5_noinline_attr,clang,Os,PASS,logs/k5_noinline_attr.clang.Os.compile.log,rewrite OK, standalone link+run
+k6_always_inline,clang,Os,PASS,logs/k6_always_inline.clang.Os.compile.log,always_inline candidate: all calls inlined, f.c99if count 0 in object
+k7_full_inline_count0,clang,Os,FAIL,logs/k7_full_inline_count0.clang.Os.readelf.txt,f.c99if should be 0 after full inlining at -O2/-Os
+k11_c23,clang,Os,PASS,logs/k11_c23.clang.Os.compile.log,C23 mode rewrite OK
+k1_two_candidates_split,gcc,O0,PASS,logs/k1_two_candidates_split.gcc.O0.compile.log,f address-taken exit, g rewritten independently
+k2_dead_static_caller,gcc,O0,FAIL,logs/k2_dead_static_caller.gcc.O0.readelf.txt,spurious f.c99if for unreferenced candidate
+k3_sizeof_call_plus_call,gcc,O0,PASS,logs/k3_sizeof_call_plus_call.gcc.O0.compile.log,rewrite OK, standalone link+run
+k4_vm_sizeof_call,gcc,O0,PASS,logs/k4_vm_sizeof_call.gcc.O0.compile.log,rewrite OK, standalone link+run
+k5_noinline_attr,gcc,O0,PASS,logs/k5_noinline_attr.gcc.O0.compile.log,rewrite OK, standalone link+run
+k6_always_inline,gcc,O0,PASS,logs/k6_always_inline.gcc.O0.compile.log,always_inline candidate: all calls inlined, f.c99if count 0 in object
+k7_full_inline_count0,gcc,O0,PASS,logs/k7_full_inline_count0.gcc.O0.readelf.txt,small candidate fully inlined at -O2 -> f.c99if count 0; present at -O0
+k11_c23,gcc,O0,PASS,logs/k11_c23.gcc.O0.compile.log,C23 mode rewrite OK
+k1_two_candidates_split,gcc,O2,PASS,logs/k1_two_candidates_split.gcc.O2.compile.log,f address-taken exit, g rewritten independently
+k2_dead_static_caller,gcc,O2,FAIL,logs/k2_dead_static_caller.gcc.O2.compile.log,unexpected c99-inline diagnostic for unreferenced candidate
+k3_sizeof_call_plus_call,gcc,O2,PASS,logs/k3_sizeof_call_plus_call.gcc.O2.compile.log,rewrite OK, standalone link+run
+k4_vm_sizeof_call,gcc,O2,PASS,logs/k4_vm_sizeof_call.gcc.O2.compile.log,rewrite OK, standalone link+run
+k5_noinline_attr,gcc,O2,PASS,logs/k5_noinline_attr.gcc.O2.compile.log,rewrite OK, standalone link+run
+k6_always_inline,gcc,O2,PASS,logs/k6_always_inline.gcc.O2.compile.log,always_inline candidate: all calls inlined, f.c99if count 0 in object
+k7_full_inline_count0,gcc,O2,FAIL,logs/k7_full_inline_count0.gcc.O2.readelf.txt,f.c99if should be 0 after full inlining at -O2/-Os
+k11_c23,gcc,O2,PASS,logs/k11_c23.gcc.O2.compile.log,C23 mode rewrite OK
+k1_two_candidates_split,gcc,Os,PASS,logs/k1_two_candidates_split.gcc.Os.compile.log,f address-taken exit, g rewritten independently
+k2_dead_static_caller,gcc,Os,FAIL,logs/k2_dead_static_caller.gcc.Os.compile.log,unexpected c99-inline diagnostic for unreferenced candidate
+k3_sizeof_call_plus_call,gcc,Os,PASS,logs/k3_sizeof_call_plus_call.gcc.Os.compile.log,rewrite OK, standalone link+run
+k4_vm_sizeof_call,gcc,Os,PASS,logs/k4_vm_sizeof_call.gcc.Os.compile.log,rewrite OK, standalone link+run
+k5_noinline_attr,gcc,Os,PASS,logs/k5_noinline_attr.gcc.Os.compile.log,rewrite OK, standalone link+run
+k6_always_inline,gcc,Os,PASS,logs/k6_always_inline.gcc.Os.compile.log,always_inline candidate: all calls inlined, f.c99if count 0 in object
+k7_full_inline_count0,gcc,Os,FAIL,logs/k7_full_inline_count0.gcc.Os.readelf.txt,f.c99if should be 0 after full inlining at -O2/-Os
+k11_c23,gcc,Os,PASS,logs/k11_c23.gcc.Os.compile.log,C23 mode rewrite OK
+k10_nested_fn,gcc,O0,PASS,logs/k10_nested_fn.gcc.O0.compile.log,GCC nested function calling candidate -> rewrite
+k10_nested_fn,gcc,O2,PASS,logs/k10_nested_fn.gcc.O2.compile.log,GCC nested function calling candidate -> rewrite
+k10_nested_fn,gcc,Os,PASS,logs/k10_nested_fn.gcc.Os.compile.log,GCC nested function calling candidate -> rewrite
+k10_nested_fn,clang,O0,ENV,logs/k10_nested_fn.clang.O0.compile.log,Clang does not support nested functions
+k10_nested_fn,clang,O2,ENV,logs/k10_nested_fn.clang.O2.compile.log,Clang does not support nested functions
+k10_nested_fn,clang,Os,ENV,logs/k10_nested_fn.clang.Os.compile.log,Clang does not support nested functions
+k12_divergent,clang,O2,RECORD,logs/k12_divergent.clang.O2.compile.log.a,divergent bodies accepted deviation; run return rrc=11
+k12_divergent,gcc,O2,RECORD,logs/k12_divergent.gcc.O2.compile.log.a,divergent bodies accepted deviation; run return rrc=12
+k14_ffunction_sections,clang,O0,PASS,logs/k14_ffunction_sections.clang.O0.compile.log,-ffunction-sections: rewrite OK and GC-safe
+k14_ffunction_sections,clang,O2,PASS,logs/k14_ffunction_sections.clang.O2.compile.log,-ffunction-sections: rewrite OK and GC-safe
+k14_ffunction_sections,gcc,O0,PASS,logs/k14_ffunction_sections.gcc.O0.compile.log,-ffunction-sections: rewrite OK and GC-safe
+k14_ffunction_sections,gcc,O2,PASS,logs/k14_ffunction_sections.gcc.O2.compile.log,-ffunction-sections: rewrite OK and GC-safe
+k9_warning_parity,clang,O0,PASS,logs/k9_warning_parity.clang.O0.{baseline,w,fw}.o,pure -W object byte-identical to baseline; audit suppresses inventory
+k9_warning_parity,clang,O2,PASS,logs/k9_warning_parity.clang.O2.{baseline,w,fw}.o,pure -W object byte-identical to baseline; audit suppresses inventory
+k9_warning_parity,gcc,O0,PASS,logs/k9_warning_parity.gcc.O0.{baseline,w,fw}.o,pure -W object byte-identical to baseline; audit suppresses inventory
+k9_warning_parity,gcc,O2,PASS,logs/k9_warning_parity.gcc.O2.{baseline,w,fw}.o,pure -W object byte-identical to baseline; audit suppresses inventory
+k15_mixed_clang_candidate,clang,O2,PASS,logs/k15_mixed_clang_candidate.clang.O2.link.log,Clang candidate + GCC provider link/run
+k15_mixed_gcc_candidate,gcc,O2,PASS,logs/k15_mixed_gcc_candidate.gcc.O2.link.log,GCC candidate + Clang provider link/run

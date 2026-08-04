@@ -1,0 +1,45 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-release-finalization/self_recursive.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   b:	8b 7d fc             	mov    -0x4(%rbp),%edi
+   e:	e8 00 00 00 00       	call   13 <call+0x13>
+			f: R_X86_64_PLT32	f.c99if-0x4
+  13:	48 83 c4 10          	add    $0x10,%rsp
+  17:	5d                   	pop    %rbp
+  18:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   b:	83 7d fc 00          	cmpl   $0x0,-0x4(%rbp)
+   f:	7e 1d                	jle    2e <f.c99if+0x2e>
+  11:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  14:	89 45 f4             	mov    %eax,-0xc(%rbp)
+  17:	8b 7d fc             	mov    -0x4(%rbp),%edi
+  1a:	83 ef 01             	sub    $0x1,%edi
+  1d:	e8 00 00 00 00       	call   22 <f.c99if+0x22>
+			1e: R_X86_64_PLT32	f.c99if-0x4
+  22:	89 c1                	mov    %eax,%ecx
+  24:	8b 45 f4             	mov    -0xc(%rbp),%eax
+  27:	01 c8                	add    %ecx,%eax
+  29:	89 45 f8             	mov    %eax,-0x8(%rbp)
+  2c:	eb 07                	jmp    35 <f.c99if+0x35>
+  2e:	31 c0                	xor    %eax,%eax
+  30:	89 45 f8             	mov    %eax,-0x8(%rbp)
+  33:	eb 00                	jmp    35 <f.c99if+0x35>
+  35:	8b 45 f8             	mov    -0x8(%rbp),%eax
+  38:	48 83 c4 10          	add    $0x10,%rsp
+  3c:	5d                   	pop    %rbp
+  3d:	c3                   	ret

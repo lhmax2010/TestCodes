@@ -1,0 +1,6 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-reason-matrix/cases/visibility_r6.c:3:34: warning: ‘state’ is static but used in inline function ‘f’ which is not static
+    3 | inline int f(int x) { return x + state; }
+      |                                  ^~~~~
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-reason-matrix/cases/visibility_r6.c:3:12: warning: not emitting C99 inline fallback for ‘f’ (excluded: visibility) [-Wc99-inline-fallback]
+    3 | inline int f(int x) { return x + state; }
+      |            ^

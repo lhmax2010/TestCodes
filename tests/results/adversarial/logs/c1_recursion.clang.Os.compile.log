@@ -1,0 +1,3 @@
+/usr/bin/ld: /tmp/c1_recursion-f0a082.o: in function `main':
+c1_recursion.c:(.text+0x7): undefined reference to `f'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

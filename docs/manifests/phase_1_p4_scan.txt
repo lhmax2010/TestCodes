@@ -1,0 +1,9 @@
+=== Phase 1 P4 机械扫描（2026-08-04）===
+类1 基线标注：未检出（在改动源文件未搜索到 TODO/FIXME/R6 基线标注残留）
+类2 章节错引：未检出（未搜索到指向不存在 spec 章节的注释）
+类3 挂点旧措辞：
+  - llvm diff 中 `spike`/`Spike` 零命中
+  - gcc diff 中 `spike`/`Spike` 零命中
+  - docs/dev_memory 与 review 中仅存在对"去 spike 化"的说明性引用，非残留代码
+类4 测试编号一致性：本 Phase 未新增需要编号对齐的 spec 测试格；runner 脚本名与 assertion id 对应关系由 tests/runners/*.sh 自身维护，未发现编号冲突
+结论：Phase 1 可放行

@@ -1,0 +1,3 @@
+/usr/bin/ld: /tmp/ccTPezxw.o: in function `call':
+j1_def_then_inline_redecl.c:(.text+0x11): undefined reference to `f'
+collect2: error: ld returned 1 exit status

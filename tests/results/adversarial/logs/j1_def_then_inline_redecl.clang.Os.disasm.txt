@@ -1,0 +1,25 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/j1_def_then_inline_redecl.clang.Os.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	e9 00 00 00 00       	jmp    5 <main>
+
+0000000000000005 <main>:
+   5:	50                   	push   %rax
+   6:	bf 29 00 00 00       	mov    $0x29,%edi
+   b:	e8 00 00 00 00       	call   10 <main+0xb>
+  10:	31 c9                	xor    %ecx,%ecx
+  12:	83 f8 2a             	cmp    $0x2a,%eax
+  15:	0f 95 c1             	setne  %cl
+  18:	89 c8                	mov    %ecx,%eax
+  1a:	59                   	pop    %rcx
+  1b:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	8d 47 01             	lea    0x1(%rdi),%eax
+   3:	c3                   	ret

@@ -1,0 +1,13 @@
+GCC: (GNU) 14.2.0
+a.r5.c
+call_r5
+addr_r5
+_GLOBAL_OFFSET_TABLE_
+.symtab
+.strtab
+.shstrtab
+.rela.text
+.data
+.bss
+.comment
+.note.GNU-stack

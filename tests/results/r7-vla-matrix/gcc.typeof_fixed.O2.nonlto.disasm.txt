@@ -1,0 +1,25 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/gcc.typeof_fixed.O2.nonlto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000401000 <_start>:
+  401000:	e8 1b 00 00 00       	call   401020 <probe>
+  401005:	83 f8 02             	cmp    $0x2,%eax
+  401008:	74 07                	je     401011 <_start+0x11>
+  40100a:	bf 01 00 00 00       	mov    $0x1,%edi
+  40100f:	eb 02                	jmp    401013 <_start+0x13>
+  401011:	31 ff                	xor    %edi,%edi
+  401013:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401018:	0f 05                	syscall
+  40101a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000401020 <probe>:
+  401020:	bf 01 00 00 00       	mov    $0x1,%edi
+  401025:	e9 06 00 00 00       	jmp    401030 <f.c99if>
+  40102a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000401030 <f.c99if>:
+  401030:	8d 47 01             	lea    0x1(%rdi),%eax
+  401033:	c3                   	ret

@@ -1,0 +1,26 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-release-finalization/self_recursive.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	e9 00 00 00 00       	jmp    5 <call+0x5>
+			1: R_X86_64_PLT32	f.c99if-0x4
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	85 ff                	test   %edi,%edi
+   2:	7e 17                	jle    1b <f.c99if+0x1b>
+   4:	8d 4f ff             	lea    -0x1(%rdi),%ecx
+   7:	89 c8                	mov    %ecx,%eax
+   9:	0f af c1             	imul   %ecx,%eax
+   c:	01 f8                	add    %edi,%eax
+   e:	83 c7 fe             	add    $0xfffffffe,%edi
+  11:	48 0f af f9          	imul   %rcx,%rdi
+  15:	48 d1 ef             	shr    $1,%rdi
+  18:	29 f8                	sub    %edi,%eax
+  1a:	c3                   	ret
+  1b:	31 c0                	xor    %eax,%eax
+  1d:	c3                   	ret

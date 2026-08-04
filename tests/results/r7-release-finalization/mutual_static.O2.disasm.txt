@@ -1,0 +1,31 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-release-finalization/mutual_static.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	e9 00 00 00 00       	jmp    5 <call+0x5>
+			1: R_X86_64_PLT32	f.c99if-0x4
+   5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   c:	00 00 00 00 
+
+0000000000000010 <helper>:
+  10:	85 ff                	test   %edi,%edi
+  12:	74 07                	je     1b <helper+0xb>
+  14:	ff cf                	dec    %edi
+  16:	e9 00 00 00 00       	jmp    1b <helper+0xb>
+			17: R_X86_64_PLT32	f.c99if-0x4
+  1b:	b8 02 00 00 00       	mov    $0x2,%eax
+  20:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	85 ff                	test   %edi,%edi
+   2:	7e 07                	jle    b <f.c99if+0xb>
+   4:	ff cf                	dec    %edi
+   6:	e9 00 00 00 00       	jmp    b <f.c99if+0xb>
+			7: R_X86_64_PLT32	.text+0xc
+   b:	b8 01 00 00 00       	mov    $0x1,%eax
+  10:	c3                   	ret

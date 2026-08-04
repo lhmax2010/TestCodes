@@ -1,0 +1,4 @@
+sysroot=host-native
+string_fortified_functions=14
+stdio2_fortified_functions=20
+cdefs_gnu_inline_definitions=2

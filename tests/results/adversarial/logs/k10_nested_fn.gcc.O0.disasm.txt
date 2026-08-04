@@ -1,0 +1,54 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/k10_nested_fn.gcc.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <nested.0>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   b:	4c 89 55 f0          	mov    %r10,-0x10(%rbp)
+   f:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  12:	89 c7                	mov    %eax,%edi
+  14:	e8 00 00 00 00       	call   19 <nested.0+0x19>
+  19:	c9                   	leave
+  1a:	c3                   	ret
+
+000000000000001b <call>:
+  1b:	55                   	push   %rbp
+  1c:	48 89 e5             	mov    %rsp,%rbp
+  1f:	48 83 ec 20          	sub    $0x20,%rsp
+  23:	89 7d ec             	mov    %edi,-0x14(%rbp)
+  26:	48 8d 45 10          	lea    0x10(%rbp),%rax
+  2a:	48 89 45 f8          	mov    %rax,-0x8(%rbp)
+  2e:	8b 45 ec             	mov    -0x14(%rbp),%eax
+  31:	48 8d 55 f8          	lea    -0x8(%rbp),%rdx
+  35:	49 89 d2             	mov    %rdx,%r10
+  38:	89 c7                	mov    %eax,%edi
+  3a:	e8 c1 ff ff ff       	call   0 <nested.0>
+  3f:	c9                   	leave
+  40:	c3                   	ret
+
+0000000000000041 <main>:
+  41:	55                   	push   %rbp
+  42:	48 89 e5             	mov    %rsp,%rbp
+  45:	bf 29 00 00 00       	mov    $0x29,%edi
+  4a:	e8 00 00 00 00       	call   4f <main+0xe>
+  4f:	83 f8 2a             	cmp    $0x2a,%eax
+  52:	0f 95 c0             	setne  %al
+  55:	0f b6 c0             	movzbl %al,%eax
+  58:	5d                   	pop    %rbp
+  59:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+   a:	83 c0 01             	add    $0x1,%eax
+   d:	5d                   	pop    %rbp
+   e:	c3                   	ret

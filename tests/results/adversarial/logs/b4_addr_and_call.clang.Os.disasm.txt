@@ -1,0 +1,26 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/b4_addr_and_call.clang.Os.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	53                   	push   %rbx
+   1:	ff 15 00 00 00 00    	call   *0x0(%rip)        # 7 <call+0x7>
+   7:	89 c3                	mov    %eax,%ebx
+   9:	31 ff                	xor    %edi,%edi
+   b:	e8 00 00 00 00       	call   10 <call+0x10>
+  10:	01 d8                	add    %ebx,%eax
+  12:	5b                   	pop    %rbx
+  13:	c3                   	ret
+
+0000000000000014 <main>:
+  14:	50                   	push   %rax
+  15:	bf 29 00 00 00       	mov    $0x29,%edi
+  1a:	e8 00 00 00 00       	call   1f <main+0xb>
+  1f:	31 c9                	xor    %ecx,%ecx
+  21:	83 f8 2b             	cmp    $0x2b,%eax
+  24:	0f 95 c1             	setne  %cl
+  27:	89 c8                	mov    %ecx,%eax
+  29:	59                   	pop    %rcx
+  2a:	c3                   	ret

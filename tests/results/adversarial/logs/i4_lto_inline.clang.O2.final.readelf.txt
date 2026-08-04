@@ -1,0 +1,42 @@
+
+Symbol table '.dynsym' contains 6 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __libc_start_main@GLIBC_2.34 (2)
+     2: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+     3: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_deregisterTMCloneTable
+     4: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_registerTMCloneTable
+     5: 0000000000000000     0 FUNC    WEAK   DEFAULT  UND __cxa_finalize@GLIBC_2.2.5 (3)
+
+Symbol table '.symtab' contains 30 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 00000000000002c4    32 OBJECT  LOCAL  DEFAULT    2 __abi_tag
+     2: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
+     3: 00000000000038c8     0 OBJECT  LOCAL  DEFAULT   23 __TMC_LIST__
+     4: 00000000000015d0     0 FUNC    LOCAL  DEFAULT   13 deregister_tm_clones
+     5: 0000000000001600     0 FUNC    LOCAL  DEFAULT   13 register_tm_clones
+     6: 0000000000001640     0 FUNC    LOCAL  DEFAULT   13 __do_global_dtors_aux
+     7: 00000000000038e8     1 OBJECT  LOCAL  DEFAULT   25 completed.0
+     8: 00000000000026e0     0 OBJECT  LOCAL  DEFAULT   17 __do_global_dtors_aux_fini_array_entry
+     9: 0000000000001680     0 FUNC    LOCAL  DEFAULT   13 frame_dummy
+    10: 00000000000026e8     0 OBJECT  LOCAL  DEFAULT   18 __frame_dummy_init_array_entry
+    11: 00000000000038c0     0 OBJECT  LOCAL  HIDDEN    22 __dso_handle
+    12: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
+    13: 0000000000000558     0 OBJECT  LOCAL  DEFAULT   12 __FRAME_END__
+    14: 00000000000038c8     0 OBJECT  LOCAL  HIDDEN    23 __TMC_END__
+    15: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS ld-temp.o
+    16: 00000000000038c8     0 NOTYPE  LOCAL  HIDDEN    24 _GLOBAL_OFFSET_TABLE_
+    17: 00000000000026f0     0 NOTYPE  LOCAL  HIDDEN    19 _DYNAMIC
+    18: 0000000000001694     0 FUNC    LOCAL  HIDDEN    14 _init
+    19: 00000000000016b0     0 FUNC    LOCAL  HIDDEN    15 _fini
+    20: 00000000000015a0    38 FUNC    GLOBAL DEFAULT   13 _start
+    21: 0000000000001690     3 FUNC    GLOBAL DEFAULT   13 main
+    22: 00000000000038b8     0 NOTYPE  WEAK   DEFAULT   22 data_start
+    23: 0000000000000538     4 OBJECT  GLOBAL DEFAULT   10 _IO_stdin_used
+    24: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __libc_start_main
+    25: 00000000000038b8     0 NOTYPE  GLOBAL DEFAULT   22 __data_start
+    26: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+    27: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_deregisterTMCloneTable
+    28: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_registerTMCloneTable
+    29: 0000000000000000     0 FUNC    WEAK   DEFAULT  UND __cxa_finalize

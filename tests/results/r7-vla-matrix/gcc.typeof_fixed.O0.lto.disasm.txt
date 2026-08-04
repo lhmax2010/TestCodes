@@ -1,0 +1,32 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/gcc.typeof_fixed.O0.lto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000401000 <_start>:
+  401000:	e8 24 00 00 00       	call   401029 <probe>
+  401005:	83 f8 02             	cmp    $0x2,%eax
+  401008:	74 07                	je     401011 <_start+0x11>
+  40100a:	bf 01 00 00 00       	mov    $0x1,%edi
+  40100f:	eb 02                	jmp    401013 <_start+0x13>
+  401011:	31 ff                	xor    %edi,%edi
+  401013:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401018:	0f 05                	syscall
+
+000000000040101a <f.c99if>:
+  40101a:	55                   	push   %rbp
+  40101b:	48 89 e5             	mov    %rsp,%rbp
+  40101e:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  401021:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  401024:	83 c0 01             	add    $0x1,%eax
+  401027:	5d                   	pop    %rbp
+  401028:	c3                   	ret
+
+0000000000401029 <probe>:
+  401029:	55                   	push   %rbp
+  40102a:	48 89 e5             	mov    %rsp,%rbp
+  40102d:	bf 01 00 00 00       	mov    $0x1,%edi
+  401032:	e8 e3 ff ff ff       	call   40101a <f.c99if>
+  401037:	5d                   	pop    %rbp
+  401038:	c3                   	ret

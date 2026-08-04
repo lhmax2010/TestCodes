@@ -1,0 +1,10 @@
+
+Symbol table '.symtab' contains 7 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS direct_call_argument.c
+     2: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS direct_provider.c
+     3: 00000000002011e0    26 FUNC    GLOBAL DEFAULT    2 _start
+     4: 00000000002011fa    26 FUNC    GLOBAL DEFAULT    2 g
+     5: 0000000000201220   291 FUNC    GLOBAL DEFAULT    2 f
+     6: 0000000000201350    13 FUNC    GLOBAL DEFAULT    2 provider_address

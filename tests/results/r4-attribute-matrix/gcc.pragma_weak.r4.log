@@ -1,0 +1,3 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-attribute-matrix/cases/pragma_weak.c:2:12: warning: not emitting C99 inline fallback for ‘f’ (excluded: weak) [-Wc99-inline-fallback]
+    2 | inline int f(void) { return 7; }
+      |            ^

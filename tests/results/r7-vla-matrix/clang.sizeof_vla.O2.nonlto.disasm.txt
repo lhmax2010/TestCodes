@@ -1,0 +1,62 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/clang.sizeof_vla.O2.nonlto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000201250 <_start>:
+  201250:	e8 2b 00 00 00       	call   201280 <probe>
+  201255:	83 f8 17             	cmp    $0x17,%eax
+  201258:	75 0e                	jne    201268 <_start+0x18>
+  20125a:	e8 61 00 00 00       	call   2012c0 <identity>
+  20125f:	83 f8 01             	cmp    $0x1,%eax
+  201262:	75 04                	jne    201268 <_start+0x18>
+  201264:	31 ff                	xor    %edi,%edi
+  201266:	eb 05                	jmp    20126d <_start+0x1d>
+  201268:	bf 01 00 00 00       	mov    $0x1,%edi
+  20126d:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  201272:	0f 05                	syscall
+  201274:	cc                   	int3
+  201275:	cc                   	int3
+  201276:	cc                   	int3
+  201277:	cc                   	int3
+  201278:	cc                   	int3
+  201279:	cc                   	int3
+  20127a:	cc                   	int3
+  20127b:	cc                   	int3
+  20127c:	cc                   	int3
+  20127d:	cc                   	int3
+  20127e:	cc                   	int3
+  20127f:	cc                   	int3
+
+0000000000201280 <probe>:
+  201280:	53                   	push   %rbx
+  201281:	48 8d 3d 18 00 00 00 	lea    0x18(%rip),%rdi        # 2012a0 <f>
+  201288:	e8 23 00 00 00       	call   2012b0 <consume>
+  20128d:	89 c3                	mov    %eax,%ebx
+  20128f:	bf 01 00 00 00       	mov    $0x1,%edi
+  201294:	e8 07 00 00 00       	call   2012a0 <f>
+  201299:	8d 04 98             	lea    (%rax,%rbx,4),%eax
+  20129c:	5b                   	pop    %rbx
+  20129d:	c3                   	ret
+  20129e:	cc                   	int3
+  20129f:	cc                   	int3
+
+00000000002012a0 <f>:
+  2012a0:	8d 47 0a             	lea    0xa(%rdi),%eax
+  2012a3:	c3                   	ret
+  2012a4:	66 66 66 2e 0f 1f 84 	data16 data16 cs nopw 0x0(%rax,%rax,1)
+  2012ab:	00 00 00 00 00 
+
+00000000002012b0 <consume>:
+  2012b0:	48 89 3d 21 20 00 00 	mov    %rdi,0x2021(%rip)        # 2032d8 <seen>
+  2012b7:	b8 03 00 00 00       	mov    $0x3,%eax
+  2012bc:	c3                   	ret
+  2012bd:	0f 1f 00             	nopl   (%rax)
+
+00000000002012c0 <identity>:
+  2012c0:	48 8d 0d d9 ff ff ff 	lea    -0x27(%rip),%rcx        # 2012a0 <f>
+  2012c7:	31 c0                	xor    %eax,%eax
+  2012c9:	48 39 0d 08 20 00 00 	cmp    %rcx,0x2008(%rip)        # 2032d8 <seen>
+  2012d0:	0f 94 c0             	sete   %al
+  2012d3:	c3                   	ret

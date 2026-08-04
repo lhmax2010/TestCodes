@@ -1,0 +1,5 @@
+
+Relocation section '.rela.text' at offset 0x130 contains 2 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000005  0000000300000004 R_X86_64_PLT32         0000000000000000 f - 4
+0000000000000012  000000030000002a R_X86_64_REX_GOTPCRELX 0000000000000000 f - 4

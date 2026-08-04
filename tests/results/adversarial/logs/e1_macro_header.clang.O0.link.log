@@ -1,0 +1,8 @@
+In file included from /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/e1_macro_header.c:1:
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/e1_header.h:4:1: warning: C99 inline function 'f' emitted a renamed fallback external definition [-Wc99-inline-fallback]
+    4 | DEF_F
+      | ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/e1_header.h:3:26: note: expanded from macro 'DEF_F'
+    3 | #define DEF_F inline int f(int x) { return x + 1; }
+      |                          ^
+1 warning generated.

@@ -1,0 +1,52 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/clang.generic_duplicate.O2.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000201230 <_start>:
+  201230:	e8 2b 00 00 00       	call   201260 <g>
+  201235:	83 f8 01             	cmp    $0x1,%eax
+  201238:	75 15                	jne    20124f <_start+0x1f>
+  20123a:	e8 51 00 00 00       	call   201290 <provider_address>
+  20123f:	48 8b 0d 5a 20 00 00 	mov    0x205a(%rip),%rcx        # 2032a0 <saved>
+  201246:	48 39 c8             	cmp    %rcx,%rax
+  201249:	75 04                	jne    20124f <_start+0x1f>
+  20124b:	31 ff                	xor    %edi,%edi
+  20124d:	eb 05                	jmp    201254 <_start+0x24>
+  20124f:	bf 01 00 00 00       	mov    $0x1,%edi
+  201254:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  201259:	0f 05                	syscall
+  20125b:	cc                   	int3
+  20125c:	cc                   	int3
+  20125d:	cc                   	int3
+  20125e:	cc                   	int3
+  20125f:	cc                   	int3
+
+0000000000201260 <g>:
+  201260:	48 8d 05 19 00 00 00 	lea    0x19(%rip),%rax        # 201280 <f>
+  201267:	48 89 05 32 20 00 00 	mov    %rax,0x2032(%rip)        # 2032a0 <saved>
+  20126e:	e9 0d 00 00 00       	jmp    201280 <f>
+  201273:	cc                   	int3
+  201274:	cc                   	int3
+  201275:	cc                   	int3
+  201276:	cc                   	int3
+  201277:	cc                   	int3
+  201278:	cc                   	int3
+  201279:	cc                   	int3
+  20127a:	cc                   	int3
+  20127b:	cc                   	int3
+  20127c:	cc                   	int3
+  20127d:	cc                   	int3
+  20127e:	cc                   	int3
+  20127f:	cc                   	int3
+
+0000000000201280 <f>:
+  201280:	b8 01 00 00 00       	mov    $0x1,%eax
+  201285:	c3                   	ret
+  201286:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  20128d:	00 00 00 
+
+0000000000201290 <provider_address>:
+  201290:	b8 80 12 20 00       	mov    $0x201280,%eax
+  201295:	c3                   	ret

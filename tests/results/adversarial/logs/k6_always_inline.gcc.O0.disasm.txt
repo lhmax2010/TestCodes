@@ -1,0 +1,27 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/k6_always_inline.gcc.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	89 7d ec             	mov    %edi,-0x14(%rbp)
+   7:	8b 45 ec             	mov    -0x14(%rbp),%eax
+   a:	89 45 fc             	mov    %eax,-0x4(%rbp)
+   d:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  10:	83 c0 01             	add    $0x1,%eax
+  13:	5d                   	pop    %rbp
+  14:	c3                   	ret
+
+0000000000000015 <main>:
+  15:	55                   	push   %rbp
+  16:	48 89 e5             	mov    %rsp,%rbp
+  19:	bf 29 00 00 00       	mov    $0x29,%edi
+  1e:	e8 00 00 00 00       	call   23 <main+0xe>
+  23:	83 f8 2a             	cmp    $0x2a,%eax
+  26:	0f 95 c0             	setne  %al
+  29:	0f b6 c0             	movzbl %al,%eax
+  2c:	5d                   	pop    %rbp
+  2d:	c3                   	ret

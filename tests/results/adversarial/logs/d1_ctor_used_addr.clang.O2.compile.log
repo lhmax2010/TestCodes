@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/d1_ctor_used_addr.c:2:13: warning: not emitting C99 inline fallback for 'f' (excluded: used,constructor,address-taken) [-Wc99-inline-fallback]
+    2 | inline void f(void) { }
+      |             ^
+1 warning generated.

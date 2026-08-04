@@ -1,0 +1,44 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/d9_ifunc.clang.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	e8 00 00 00 00       	call   9 <call+0x9>
+   9:	5d                   	pop    %rbp
+   a:	c3                   	ret
+   b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+
+0000000000000010 <main>:
+  10:	55                   	push   %rbp
+  11:	48 89 e5             	mov    %rsp,%rbp
+  14:	48 83 ec 10          	sub    $0x10,%rsp
+  18:	c7 45 fc 00 00 00 00 	movl   $0x0,-0x4(%rbp)
+  1f:	e8 00 00 00 00       	call   24 <main+0x14>
+  24:	89 c2                	mov    %eax,%edx
+  26:	b8 01 00 00 00       	mov    $0x1,%eax
+  2b:	31 c9                	xor    %ecx,%ecx
+  2d:	83 fa 0b             	cmp    $0xb,%edx
+  30:	0f 44 c1             	cmove  %ecx,%eax
+  33:	48 83 c4 10          	add    $0x10,%rsp
+  37:	5d                   	pop    %rbp
+  38:	c3                   	ret
+  39:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000000040 <resolve_f>:
+  40:	55                   	push   %rbp
+  41:	48 89 e5             	mov    %rsp,%rbp
+  44:	48 8d 05 05 00 00 00 	lea    0x5(%rip),%rax        # 50 <impl>
+  4b:	5d                   	pop    %rbp
+  4c:	c3                   	ret
+  4d:	0f 1f 00             	nopl   (%rax)
+
+0000000000000050 <impl>:
+  50:	55                   	push   %rbp
+  51:	48 89 e5             	mov    %rsp,%rbp
+  54:	b8 0b 00 00 00       	mov    $0xb,%eax
+  59:	5d                   	pop    %rbp
+  5a:	c3                   	ret

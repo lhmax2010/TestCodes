@@ -1,0 +1,55 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/gcc.generic_duplicate.O2.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002011c0 <_start>:
+  2011c0:	e8 2b 00 00 00       	call   2011f0 <g>
+  2011c5:	83 f8 01             	cmp    $0x1,%eax
+  2011c8:	75 15                	jne    2011df <_start+0x1f>
+  2011ca:	e8 51 00 00 00       	call   201220 <provider_address>
+  2011cf:	48 8b 0d 5a 10 00 00 	mov    0x105a(%rip),%rcx        # 202230 <saved>
+  2011d6:	48 39 c8             	cmp    %rcx,%rax
+  2011d9:	75 04                	jne    2011df <_start+0x1f>
+  2011db:	31 ff                	xor    %edi,%edi
+  2011dd:	eb 05                	jmp    2011e4 <_start+0x24>
+  2011df:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011e4:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  2011e9:	0f 05                	syscall
+  2011eb:	cc                   	int3
+  2011ec:	cc                   	int3
+  2011ed:	cc                   	int3
+  2011ee:	cc                   	int3
+  2011ef:	cc                   	int3
+
+00000000002011f0 <g>:
+  2011f0:	48 c7 05 35 10 00 00 	movq   $0x201210,0x1035(%rip)        # 202230 <saved>
+  2011f7:	10 12 20 00 
+  2011fb:	b8 01 00 00 00       	mov    $0x1,%eax
+  201200:	c3                   	ret
+  201201:	cc                   	int3
+  201202:	cc                   	int3
+  201203:	cc                   	int3
+  201204:	cc                   	int3
+  201205:	cc                   	int3
+  201206:	cc                   	int3
+  201207:	cc                   	int3
+  201208:	cc                   	int3
+  201209:	cc                   	int3
+  20120a:	cc                   	int3
+  20120b:	cc                   	int3
+  20120c:	cc                   	int3
+  20120d:	cc                   	int3
+  20120e:	cc                   	int3
+  20120f:	cc                   	int3
+
+0000000000201210 <f>:
+  201210:	b8 01 00 00 00       	mov    $0x1,%eax
+  201215:	c3                   	ret
+  201216:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  20121d:	00 00 00 
+
+0000000000201220 <provider_address>:
+  201220:	48 8d 05 e9 ff ff ff 	lea    -0x17(%rip),%rax        # 201210 <f>
+  201227:	c3                   	ret

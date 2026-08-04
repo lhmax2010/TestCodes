@@ -1,0 +1,26 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-release-finalization/coverage_candidate.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	48 ff 05 00 00 00 00 	incq   0x0(%rip)        # 7 <call+0x7>
+			3: R_X86_64_PC32	__llvm_prf_cnts-0x4
+   7:	e9 00 00 00 00       	jmp    c <call+0xc>
+			8: R_X86_64_PLT32	f.c99if-0x4
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	48 ff 05 00 00 00 00 	incq   0x0(%rip)        # 7 <f.c99if+0x7>
+			3: R_X86_64_PC32	__profc_f-0x4
+   7:	85 ff                	test   %edi,%edi
+   9:	7e 0c                	jle    17 <f.c99if+0x17>
+   b:	89 f8                	mov    %edi,%eax
+   d:	48 ff 05 00 00 00 00 	incq   0x0(%rip)        # 14 <f.c99if+0x14>
+			10: R_X86_64_PC32	__profc_f+0x4
+  14:	ff c0                	inc    %eax
+  16:	c3                   	ret
+  17:	b8 01 00 00 00       	mov    $0x1,%eax
+  1c:	c3                   	ret

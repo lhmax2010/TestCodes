@@ -1,0 +1,14 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-reason-matrix/cases/visibility_r6.c:3:34: warning: static variable 'state' is used in an inline function with external linkage [-Wstatic-in-inline]
+    3 | inline int f(int x) { return x + state; }
+      |                                  ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-reason-matrix/cases/visibility_r6.c:2:1: note: use 'static' to give inline function 'f' internal linkage
+    2 | __attribute__((visibility("default")))
+      | ^
+      | static 
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-reason-matrix/cases/visibility_r6.c:1:12: note: 'state' declared here
+    1 | static int state = 3;
+      |            ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-reason-matrix/cases/visibility_r6.c:3:12: warning: not emitting C99 inline fallback for 'f' (excluded: visibility) [-Wc99-inline-fallback]
+    3 | inline int f(int x) { return x + state; }
+      |            ^
+2 warnings generated.

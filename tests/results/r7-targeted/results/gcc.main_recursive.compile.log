@@ -1,0 +1,3 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/fixtures/main_recursive.c:1:12: warning: cannot inline function ‘main’
+    1 | inline int main(void)
+      |            ^~~~

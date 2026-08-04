@@ -1,0 +1,4 @@
+/usr/bin/ld: /tmp/ccNUmEDM.o: in function `call':
+k4_vm_sizeof_call.c:(.text+0x2): undefined reference to `f'
+/usr/bin/ld: k4_vm_sizeof_call.c:(.text+0xb): undefined reference to `f'
+collect2: error: ld returned 1 exit status

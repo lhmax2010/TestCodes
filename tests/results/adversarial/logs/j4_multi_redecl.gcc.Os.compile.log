@@ -1,0 +1,3 @@
+/usr/bin/ld: /tmp/cceURLlV.o: in function `call':
+j4_multi_redecl.c:(.text+0x1): undefined reference to `f'
+collect2: error: ld returned 1 exit status

@@ -1,0 +1,58 @@
+; ModuleID = '/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-gnu-inline-fortify/cases/fortify.c'
+source_filename = "/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-gnu-inline-fortify/cases/fortify.c"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-unknown-linux-gnu"
+
+@.str = private unnamed_addr constant [3 x i8] c"%s\00", align 1
+
+; Function Attrs: nofree nounwind uwtable
+define dso_local i32 @fortified_copy_and_format(ptr noundef %out, ptr noundef readonly captures(none) %in, i64 noundef %n) local_unnamed_addr #0 {
+entry:
+  %local = alloca [64 x i8], align 16
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %local) #5
+  %spec.store.select = tail call i64 @llvm.umin.i64(i64 %n, i64 63)
+  %call.i = call ptr @__memcpy_chk(ptr noundef nonnull %local, ptr noundef nonnull %in, i64 noundef %spec.store.select, i64 noundef 64) #5, !alias.scope !5
+  %arrayidx = getelementptr inbounds nuw [64 x i8], ptr %local, i64 0, i64 %spec.store.select
+  store i8 0, ptr %arrayidx, align 1, !tbaa !9
+  %call2 = call i32 (ptr, i32, i64, ptr, ...) @__sprintf_chk(ptr noundef %out, i32 noundef 1, i64 noundef -1, ptr noundef nonnull @.str, ptr noundef nonnull %local) #5
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %local) #5
+  ret i32 %call2
+}
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
+declare void @llvm.lifetime.start.p0(i64 immarg, ptr captures(none)) #1
+
+; Function Attrs: nofree
+declare i32 @__sprintf_chk(ptr noundef, i32 noundef, i64 noundef, ptr noundef, ...) local_unnamed_addr #2
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
+declare void @llvm.lifetime.end.p0(i64 immarg, ptr captures(none)) #1
+
+; Function Attrs: nocallback nofree nounwind memory(argmem: readwrite)
+declare ptr @__memcpy_chk(ptr noalias noundef writeonly, ptr noalias noundef readonly captures(none), i64 noundef, i64 noundef) local_unnamed_addr #3
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umin.i64(i64, i64) #4
+
+attributes #0 = { nofree nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #1 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
+attributes #2 = { nofree "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #3 = { nocallback nofree nounwind memory(argmem: readwrite) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #4 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #5 = { nounwind }
+
+!llvm.module.flags = !{!0, !1, !2, !3}
+!llvm.ident = !{!4}
+
+!0 = !{i32 1, !"wchar_size", i32 4}
+!1 = !{i32 8, !"PIC Level", i32 2}
+!2 = !{i32 7, !"PIE Level", i32 2}
+!3 = !{i32 7, !"uwtable", i32 2}
+!4 = !{!"clang version 21.1.1 (git://review.tizen.org/git/platform/upstream/llvm 157ff194b1acebec5a9ca7bb3af66c3c45d11847)"}
+!5 = !{!6, !8}
+!6 = distinct !{!6, !7, !"memcpy.inline: %__dest"}
+!7 = distinct !{!7, !"memcpy.inline"}
+!8 = distinct !{!8, !7, !"memcpy.inline: %__src"}
+!9 = !{!10, !10, i64 0}
+!10 = !{!"omnipotent char", !11, i64 0}
+!11 = !{!"Simple C/C++ TBAA"}

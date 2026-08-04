@@ -1,0 +1,38 @@
+
+Symbol table '.dynsym' contains 6 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_deregisterTMCloneTable
+     2: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+     3: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_registerTMCloneTable
+     4: 0000000000000000     0 FUNC    WEAK   DEFAULT  UND __cxa_finalize@GLIBC_2.2.5 (2)
+     5: 0000000000001100    25 FUNC    GLOBAL DEFAULT   10 sh_call
+
+Symbol table '.symtab' contains 26 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
+     2: 0000000000001040     0 FUNC    LOCAL  DEFAULT   10 deregister_tm_clones
+     3: 0000000000001070     0 FUNC    LOCAL  DEFAULT   10 register_tm_clones
+     4: 00000000000010b0     0 FUNC    LOCAL  DEFAULT   10 __do_global_dtors_aux
+     5: 0000000000004008     1 OBJECT  LOCAL  DEFAULT   20 completed.0
+     6: 0000000000003e30     0 OBJECT  LOCAL  DEFAULT   15 __do_global_dtors_aux_fini_array_entry
+     7: 00000000000010f0     0 FUNC    LOCAL  DEFAULT   10 frame_dummy
+     8: 0000000000003e28     0 OBJECT  LOCAL  DEFAULT   14 __frame_dummy_init_array_entry
+     9: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS i5_shared.c
+    10: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS crtstuff.c
+    11: 00000000000020c8     0 OBJECT  LOCAL  DEFAULT   13 __FRAME_END__
+    12: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS 
+    13: 0000000000001130     0 FUNC    LOCAL  DEFAULT   11 _fini
+    14: 0000000000001120    15 FUNC    LOCAL  DEFAULT   10 f.c99if
+    15: 0000000000004000     0 OBJECT  LOCAL  DEFAULT   19 __dso_handle
+    16: 0000000000003e38     0 OBJECT  LOCAL  DEFAULT   16 _DYNAMIC
+    17: 0000000000002000     0 NOTYPE  LOCAL  DEFAULT   12 __GNU_EH_FRAME_HDR
+    18: 0000000000004008     0 OBJECT  LOCAL  DEFAULT   19 __TMC_END__
+    19: 0000000000003fe8     0 OBJECT  LOCAL  DEFAULT   18 _GLOBAL_OFFSET_TABLE_
+    20: 0000000000001000     0 FUNC    LOCAL  DEFAULT    7 _init
+    21: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_deregisterTMCloneTable
+    22: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+    23: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_registerTMCloneTable
+    24: 0000000000000000     0 FUNC    WEAK   DEFAULT  UND __cxa_finalize@GLIBC_2.2.5
+    25: 0000000000001100    25 FUNC    GLOBAL DEFAULT   10 sh_call

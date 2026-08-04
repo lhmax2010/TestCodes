@@ -1,0 +1,39 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/clang.sizeof_fixed.O2.nonlto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000201180 <_start>:
+  201180:	e8 2b 00 00 00       	call   2011b0 <probe>
+  201185:	83 f8 0a             	cmp    $0xa,%eax
+  201188:	74 07                	je     201191 <_start+0x11>
+  20118a:	bf 01 00 00 00       	mov    $0x1,%edi
+  20118f:	eb 02                	jmp    201193 <_start+0x13>
+  201191:	31 ff                	xor    %edi,%edi
+  201193:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  201198:	0f 05                	syscall
+  20119a:	cc                   	int3
+  20119b:	cc                   	int3
+  20119c:	cc                   	int3
+  20119d:	cc                   	int3
+  20119e:	cc                   	int3
+  20119f:	cc                   	int3
+
+00000000002011a0 <metadata>:
+  2011a0:	b8 08 00 00 00       	mov    $0x8,%eax
+  2011a5:	c3                   	ret
+  2011a6:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  2011ad:	00 00 00 
+
+00000000002011b0 <probe>:
+  2011b0:	50                   	push   %rax
+  2011b1:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011b6:	e8 05 00 00 00       	call   2011c0 <f.c99if>
+  2011bb:	83 c0 08             	add    $0x8,%eax
+  2011be:	59                   	pop    %rcx
+  2011bf:	c3                   	ret
+
+00000000002011c0 <f.c99if>:
+  2011c0:	8d 47 01             	lea    0x1(%rdi),%eax
+  2011c3:	c3                   	ret

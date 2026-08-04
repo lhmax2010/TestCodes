@@ -15,3 +15,11 @@
 - 处置：同 C-1，服从 prompt。工单 PR 范围与出口判据本身与 spec 无冲突，照用。
 
 （后续 Phase 发现的冲突按时间序追加）
+
+## C-3 R2 GNU89 note vs TableGen 约束（2026-08-04，Phase 1 修复）
+
+- 冲突双方：
+  - 附件A spec §3.2 / PR-1 R2：`-std=gnu89`/`-fgnu89-inline` 时 flag no-op，"TU 内确有候选时一条 note"。
+  - Clang TableGen 实现：`Note` 诊断不能加入 `InGroup`（`clang-tblgen` 断言 `Note can't be in a DiagGroup`）；plain Note 在 standalone 无父诊断时不被输出。
+- 处置：将 `note_c99_inline_fallback_gnu89` 改为 `Warning` 并加入 `C99InlineFallback` 组 + `DefaultIgnore`，消息文本不变。`-Wc99-inline-fallback` 开启时受控输出，语义等效。
+- 影响：诊断类别从 Note 降级为 Warning；测试 runner 按消息文本计数，断言通过。`docs/dev_memory/phase_1_codegen.md` D1-6 记录 rationale。

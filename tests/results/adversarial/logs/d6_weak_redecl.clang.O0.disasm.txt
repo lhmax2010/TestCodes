@@ -1,0 +1,36 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/d6_weak_redecl.clang.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	e8 00 00 00 00       	call   9 <call+0x9>
+   9:	5d                   	pop    %rbp
+   a:	c3                   	ret
+   b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+
+0000000000000010 <f>:
+  10:	55                   	push   %rbp
+  11:	48 89 e5             	mov    %rsp,%rbp
+  14:	b8 09 00 00 00       	mov    $0x9,%eax
+  19:	5d                   	pop    %rbp
+  1a:	c3                   	ret
+  1b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+
+0000000000000020 <main>:
+  20:	55                   	push   %rbp
+  21:	48 89 e5             	mov    %rsp,%rbp
+  24:	48 83 ec 10          	sub    $0x10,%rsp
+  28:	c7 45 fc 00 00 00 00 	movl   $0x0,-0x4(%rbp)
+  2f:	e8 00 00 00 00       	call   34 <main+0x14>
+  34:	89 c2                	mov    %eax,%edx
+  36:	b8 01 00 00 00       	mov    $0x1,%eax
+  3b:	31 c9                	xor    %ecx,%ecx
+  3d:	83 fa 09             	cmp    $0x9,%edx
+  40:	0f 44 c1             	cmove  %ecx,%eax
+  43:	48 83 c4 10          	add    $0x10,%rsp
+  47:	5d                   	pop    %rbp
+  48:	c3                   	ret

@@ -1,0 +1,13 @@
+
+Relocation section '.rela.text' at offset 0x1d8 contains 5 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+000000000000000e  0000000300000002 R_X86_64_PC32          0000000000000000 saved - 8
+0000000000000012  000000050000000b R_X86_64_32S           0000000000000000 f + 0
+000000000000001c  0000000500000004 R_X86_64_PLT32         0000000000000000 f - 4
+000000000000002c  0000000400000004 R_X86_64_PLT32         0000000000000000 call - 4
+0000000000000038  0000000300000002 R_X86_64_PC32          0000000000000000 saved - 4
+
+Relocation section '.rela.eh_frame' at offset 0x250 contains 2 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000020  0000000200000002 R_X86_64_PC32          0000000000000000 .text + 0
+0000000000000040  0000000200000002 R_X86_64_PC32          0000000000000000 .text + 22

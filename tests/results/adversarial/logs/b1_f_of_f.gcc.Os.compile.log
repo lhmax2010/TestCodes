@@ -1,0 +1,13 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/b1_f_of_f.c: In function ‘call’:
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/b1_f_of_f.c:2:27: error: passing argument 1 of ‘f’ from incompatible pointer type [-Wincompatible-pointer-types]
+    2 | int call(void) { return f(f); }
+      |                           ^
+      |                           |
+      |                           int (*)(int (*)(int))
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/b1_f_of_f.c:1:20: note: expected ‘int (*)(int)’ but argument is of type ‘int (*)(int (*)(int))’
+    1 | inline int f(int (*p)(int)) { return p == 0 ? 5 : 0; }
+      |              ~~~~~~^~~~~~~
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/b1_f_of_f.c: At top level:
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/b1_f_of_f.c:1:12: warning: not emitting C99 inline fallback for ‘f’ (excluded: address-taken) [-Wc99-inline-fallback]
+    1 | inline int f(int (*p)(int)) { return p == 0 ? 5 : 0; }
+      |            ^

@@ -1,0 +1,13 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/gcc.direct_call_argument.O2.candidate.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <g>:
+   0:	be 00 00 00 00       	mov    $0x0,%esi
+			1: R_X86_64_32	f
+   5:	31 ff                	xor    %edi,%edi
+   7:	31 c0                	xor    %eax,%eax
+   9:	e9 00 00 00 00       	jmp    e <g+0xe>
+			a: R_X86_64_PLT32	f-0x4

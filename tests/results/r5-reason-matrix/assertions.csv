@@ -1,0 +1,7 @@
+compiler,case,status,reason_set,c99if_count,native_diagnostic,detail
+gcc,weak_address,pass,weak+address-taken,0,na,ok
+gcc,visibility_r6,pass,visibility,0,pass,ok
+gcc,used_r7b,pass,used,0,pass,ok
+clang,weak_address,pass,weak+address-taken,0,na,ok
+clang,visibility_r6,pass,visibility,0,pass,ok
+clang,used_r7b,pass,used,0,pass,ok

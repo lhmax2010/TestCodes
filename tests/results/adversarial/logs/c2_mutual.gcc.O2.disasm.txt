@@ -1,0 +1,47 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/c2_mutual.gcc.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.h.c99if:
+
+0000000000000000 <h.c99if>:
+   0:	85 ff                	test   %edi,%edi
+   2:	7f 0c                	jg     10 <h.c99if+0x10>
+   4:	31 c0                	xor    %eax,%eax
+   6:	c3                   	ret
+   7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+   e:	00 00 
+  10:	48 83 ec 08          	sub    $0x8,%rsp
+  14:	83 ef 01             	sub    $0x1,%edi
+  17:	e8 00 00 00 00       	call   1c <h.c99if+0x1c>
+  1c:	48 83 c4 08          	add    $0x8,%rsp
+  20:	83 c0 01             	add    $0x1,%eax
+  23:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	85 ff                	test   %edi,%edi
+   2:	7f 0c                	jg     10 <f.c99if+0x10>
+   4:	31 c0                	xor    %eax,%eax
+   6:	c3                   	ret
+   7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+   e:	00 00 
+  10:	48 83 ec 08          	sub    $0x8,%rsp
+  14:	83 ef 01             	sub    $0x1,%edi
+  17:	e8 00 00 00 00       	call   1c <f.c99if+0x1c>
+  1c:	48 83 c4 08          	add    $0x8,%rsp
+  20:	83 c0 01             	add    $0x1,%eax
+  23:	c3                   	ret
+
+Disassembly of section .text.startup:
+
+0000000000000000 <main>:
+   0:	48 83 ec 08          	sub    $0x8,%rsp
+   4:	bf 06 00 00 00       	mov    $0x6,%edi
+   9:	e8 00 00 00 00       	call   e <main+0xe>
+   e:	83 f8 06             	cmp    $0x6,%eax
+  11:	0f 95 c0             	setne  %al
+  14:	48 83 c4 08          	add    $0x8,%rsp
+  18:	0f b6 c0             	movzbl %al,%eax
+  1b:	c3                   	ret

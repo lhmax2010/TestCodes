@@ -1,0 +1,9 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/d8_alias_string_ref.c:2:35: error: alias must point to a defined variable or function
+    2 | extern int g(void) __attribute__((alias("f")));
+      |                                   ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/d8_alias_string_ref.c:2:35: note: the function or variable specified in an alias must refer to its mangled name
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/d8_alias_string_ref.c:2:35: note: function by that name is mangled as "f"
+    2 | extern int g(void) __attribute__((alias("f")));
+      |                                   ^~~~~~~~~~
+      |                                   alias("f")
+1 error generated.

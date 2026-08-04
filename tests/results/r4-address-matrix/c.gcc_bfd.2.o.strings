@@ -1,0 +1,14 @@
+GCC: (GNU) 14.2.0
+c.address.c
+f_address
+addr_b
+_GLOBAL_OFFSET_TABLE_
+.symtab
+.strtab
+.shstrtab
+.rela.text
+.data
+.bss
+.rela.data.rel
+.comment
+.note.GNU-stack

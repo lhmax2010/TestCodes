@@ -1,0 +1,11 @@
+
+Symbol table '.symtab' contains 8 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000402000     0 NOTYPE  LOCAL  DEFAULT    2 __GNU_EH_FRAME_HDR
+     2: 000000000040101e     7 FUNC    GLOBAL DEFAULT    1 probe
+     3: 000000000040101a     4 FUNC    GLOBAL HIDDEN     1 f.c99if
+     4: 0000000000401000    26 FUNC    GLOBAL DEFAULT    1 _start
+     5: 0000000000403000     0 NOTYPE  GLOBAL DEFAULT    3 __bss_start
+     6: 0000000000403000     0 NOTYPE  GLOBAL DEFAULT    3 _edata
+     7: 0000000000403000     0 NOTYPE  GLOBAL DEFAULT    3 _end

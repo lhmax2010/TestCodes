@@ -1,0 +1,126 @@
+# Phase 1 Manifest
+generated: 2026-08-04T17:20:03+08:00
+
+## Baseline hashes
+LLVM HEAD: 157ff194b1acebec5a9ca7bb3af66c3c45d11847
+GCC HEAD:  c7b009d4bfb62e6d798f6c37165765668bf5a10c
+
+## Patch files
+7217fecdf4707522ea370d52375cc4e3ac8340f0cac61cf432d0dad99df98485  patches/Kimi-clang-phase1.patch
+b265445d3abf3965b6353b0338b688101c744c3e2a957198f0599e4a841655ac  patches/Kimi-gcc-phase1.patch
+
+## Code review records
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/design_review_phase_1.md
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_1_review_adversarial_followup.md
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_1_review_adversarial.md
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_1_review_code_quality.md
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_1_review_evidence_audit.md
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_1_review_result.md
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_1_review_spec_compliance.md
+
+## Dev memory / design changes
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/dev_memory/phase_0_baseline.md
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/dev_memory/phase_1_codegen.md
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/dev_memory/pr_workflow_issue.md
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/design_changes/change-1-apply-pack.md
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/design_changes/conflict_log.md
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/design_changes/design-change-1-r7-baseline.md
+
+## P4 scan
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/manifests/phase_1_p4_scan.txt
+
+## Test runners (this phase)
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_phase1_additions.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r4_address_matrix.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r4_attribute_matrix.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r4_gcc_reference_accounting.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r4_warning_matrix.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r5_gnu_inline_fortify.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r5_inline_parity.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r5_linkage_lto.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r5_reason_matrix.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r5_release_matrix.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r5_unevaluated_matrix.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_baseline_differences.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_pref_fix_probes.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_r5_resident_regressions.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_release_finalization.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_t16c_linker_warnings.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_targeted_assertions.sh
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_vla_matrix.sh
+
+## Test assertions (key evidence)
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/adversarial.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/phase1-additions/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-address-matrix/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-attribute-matrix/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-gcc-reference-accounting/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-warning-matrix/matrix.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-gnu-inline-fortify/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-inline-parity/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-linkage-lto/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-reason-matrix/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-release-matrix/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-unevaluated-matrix/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-baseline-differences/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-r5-resident-regressions/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-release-finalization/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-t16c-linker-warnings/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/assertions.csv
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/assertions.csv
+
+## Test commands to reproduce Phase 1 exit criteria
+bash /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_phase1_additions.sh
+bash /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_r5_resident_regressions.sh
+
+## SHA-256 of all manifest-listed files
+460b3eb26518fb2b01fbac37faae721132ad20553b5a605a86205a422f58c52f  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/design_review_phase_1.md
+2f2a2c081b9201a6ca66b403af271b972812792ad6cc508fa8ce204084e68eeb  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_1_review_adversarial_followup.md
+92cb2130a129fb9da6276669ed7b12b068c00ddd08c800c830de8084f95387e6  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_1_review_adversarial.md
+801d416a3426433f43ada15bd79df50203e881d5d8d1f954c817f180a596d5d0  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_1_review_code_quality.md
+e83ef4261d3febb454d0fb052e3b5d7a72814dc504a721c434e5cd006399f27b  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_1_review_evidence_audit.md
+6130b3294b10276776581262e40bb16752484876be1d2bccaf61cd2cb5dd9e43  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_1_review_result.md
+ad116661a9fd77c1ec96a960a02786ace06eda1e4ebc81854477198cbb965779  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_1_review_spec_compliance.md
+289cfbec464da02dcee7e0c962e18b50c0e8db7efdb6d5f247ea60fda9b57dc8  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/dev_memory/phase_0_baseline.md
+44748f5098c1c1146d8693c54668a1efd51063f7586fa112b225218eb6a6cca9  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/dev_memory/phase_1_codegen.md
+5cdb3fb8cb65e718a80c7caf6b335d53d0ac155a8ac8da83da14d8b2ee320d29  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/dev_memory/pr_workflow_issue.md
+4593e7bf47ac44df4da68781d922d131c3c9ca85295198c467ed5e532aa739e0  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/design_changes/change-1-apply-pack.md
+5a7c77c5ae03682b17c92ac3eb7f52b038cab3c8b32d9b3ee338cf06b2d0c46f  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/design_changes/conflict_log.md
+fe4f4f80d6615d7bbd2e7f4ce38d2d1a2e19a61b0e6f7c654679beb3e0296db7  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/design_changes/design-change-1-r7-baseline.md
+04548c1e8158cd1cb1d90ad9ef00dd7b313dce258686e57100741f2cf6e28951  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_phase1_additions.sh
+58b92391eaa34d74929f84b0371741d97f4dbf83f904f6c05430abb04a497400  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r4_address_matrix.sh
+986f655b4642eb84b7658913fa8b4d49ca4b4bd345143783cdf84435dcea17ff  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r4_attribute_matrix.sh
+80e2965b91f93c1b91e3cc41ed2f9af508ae52f142c1f6f68b2cf1e696d4f219  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r4_gcc_reference_accounting.sh
+2256227f867a27120064935c22f501f5a478c8af091eecd3d4bfe43ee9cab96d  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r4_warning_matrix.sh
+31bf5f12b998a39b6cf8cc81c9aaa24a98e3267a37ad061cdfc9172fd220a5fd  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r5_gnu_inline_fortify.sh
+59c22a614ee7c3f93e1d677b333f3a58e5554675cd0afdf9e5adbea526bf3294  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r5_inline_parity.sh
+94f353cf2f07499cca0e7631332ac8683a06382c2708ad855e086c2c1de4d71c  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r5_linkage_lto.sh
+632fa445798b258041aec75d28551d9dd241fc7d761b57feab3b1c43c5fb58f6  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r5_reason_matrix.sh
+eab4a71a992073ce90fed98503b14ddb92e59114b4508ac6e8ce1626b599fa60  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r5_release_matrix.sh
+ee575c424e4bd45d34ad2d6c4be9cc360ca172fbb7956a5986b197962d3979c6  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r5_unevaluated_matrix.sh
+84c29069d795275bdb3998b4aad16af7bc2aa3da127c3909fd884ff2b3a56a47  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_baseline_differences.sh
+85943912ad996f79563afbee91b34a7be306dabed6fd425c3f09df2069e45939  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_pref_fix_probes.sh
+b3078feafdaba86d9cfd3408c77d8bc3a184708592a0584b2b3cde1d73b6692e  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_r5_resident_regressions.sh
+8f54be73cd75210b0a4d860d0b021bd197d67bdd3c9939259e90d81e6bbbf0ad  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_release_finalization.sh
+7a18db987e760a823dc0fc7027854918a0b839b4bcdc9e5309edf01ac4c29c52  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_t16c_linker_warnings.sh
+98d357d4a665514a57bcdde1c4631c670b8145dce75083a2f097d97e98ec0a41  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_targeted_assertions.sh
+8b8cf4004f9932b4d2b6211fcd7aa47035482a2a1fbec2daa25aaac74fde9ccf  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_vla_matrix.sh
+824931792cace86ec15bd7f03877887e04f5b812b1f67388898b4c418a3d1b99  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/adversarial.csv
+a353d1c73995da4c730497961c7c7ececa2a21d052aee724d0e3881aa5b9f032  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/phase1-additions/assertions.csv
+b345b5f648cc1e2fb0cce508b0879e2f344115eef8ac80361c56ce1a74338678  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-address-matrix/assertions.csv
+de813d77bdbf4c4dae2efce51fe27dfaf8a15a7f9f4912dc21b1ad587fd08475  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-attribute-matrix/assertions.csv
+155eac2fb692bf157c2a5b39c964f578461b7a87673ec679e3238f51560e5fe7  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-gcc-reference-accounting/assertions.csv
+cb4e7f43f946219055fb8c62a4a6f7737665b83eae86caa068169e49bd2b8d83  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r4-warning-matrix/matrix.csv
+e9d82cdba7225f60c00f78b3a8dd571493b92bf3efce4be780dda9bd4a38454c  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-gnu-inline-fortify/assertions.csv
+ef89210ab49d354ac08f84eb074f75a8960dc8cb56a5f97df14ac2c7a1393572  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-inline-parity/assertions.csv
+e5ffd98d1f412309fc544eaa7ff95cd079cfa4c141e826296c7ce8281f0a32f3  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-linkage-lto/assertions.csv
+7784063f3369efbe4ce266474597fd2bc3e1fbda1e3f858cd04f031f51cf89d0  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-reason-matrix/assertions.csv
+aa4a6117c4762702e0071c1922a9cdc39f51818f446c4f6edf8d3a8c170e9ba7  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-release-matrix/assertions.csv
+a3b693e8c9d908ef9c403bbee27813af369045be154bce2d5262b0c821cb47a7  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r5-unevaluated-matrix/assertions.csv
+c3a015d304a7757b97207552ebebf41f891cf20343f2bc50623beb1ffe70f500  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-baseline-differences/assertions.csv
+01ace04a6605617c1dc4fbb71aed447c781bc552a700a8507da9f90c1316d852  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-r5-resident-regressions/assertions.csv
+116dfa2ea65c7b014e7ac190fa7464c1e388cc5bc8215e298bd61a4738f734a6  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-release-finalization/assertions.csv
+95b2a146340d923416ad3f6ff5840908faae28f4e497115e2301a66bda04a7ac  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-t16c-linker-warnings/assertions.csv
+1d4444bec495f88e6704fb36bf848fd3f614c95917f314c3e360f5866343a5ac  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/assertions.csv
+e7b765def2016f3f2ece457577f1222e7b8b14d5e3624e9e8b17cbf0f58fb21a  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/assertions.csv
+c786c72075d7cf9b8678c0395bb198722db19602f5d67de08b58efd68a7fb68d  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/manifests/phase_1_p4_scan.txt

@@ -1,0 +1,6 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/d6_weak_redecl.c:2:12: warning: inline function ‘f’ declared weak [-Wattributes]
+    2 | inline int f(void) __attribute__((weak));
+      |            ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/d6_weak_redecl.c:3:12: warning: emitting hidden COMDAT fallback definition for C99 inline function ‘f’ [-Wc99-inline-fallback]
+    3 | inline int f(void) { return 9; }
+      |            ^

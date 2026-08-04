@@ -1,0 +1,13 @@
+id,compiler,opt,status,diagnostic_evidence,symbol_evidence,detail
+f01_define_then_redecl,gcc,O0,pass,pass,pass,fallback_survives_late_redecl
+f02_declare_call_define,gcc,O0,pass,pass,na,inventory_survives_late_definition
+r2_gnu89_note,gcc,gnu89,pass,notes=1,c99if=0,flag_noop_one_note
+r2_gnu89_note,gcc,fgnu89,pass,notes=1,c99if=0,flag_noop_one_note
+r2_gnu89_note,gcc,c99,pass,notes=0,c99if=2,flag_noop_one_note
+f_same_call_arg,gcc,O0,pass,pass,pass,per_use_callee_vs_argument
+f01_define_then_redecl,clang,O0,pass,pass,pass,fallback_survives_late_redecl
+f02_declare_call_define,clang,O0,pass,pass,na,inventory_survives_late_definition
+r2_gnu89_note,clang,gnu89,pass,notes=1,c99if=0,flag_noop_one_note
+r2_gnu89_note,clang,fgnu89,pass,notes=1,c99if=0,flag_noop_one_note
+r2_gnu89_note,clang,c99,pass,notes=0,c99if=2,flag_noop_one_note
+f_same_call_arg,clang,O0,pass,pass,pass,per_use_callee_vs_argument

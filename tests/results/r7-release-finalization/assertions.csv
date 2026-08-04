@@ -1,0 +1,13 @@
+case,opt,status,c99if_ir_defs,c99if_obj_defs,original_ir_refs,ir_target,symbol_evidence,disasm_evidence,metadata_evidence,diagnostic_evidence,detail
+self_recursive,O0,pass,1,1,0,pass,pass,pass,pass,pass,ok
+self_recursive,O2,pass,1,1,0,pass,pass,pass,pass,pass,ok
+mutual_static,O0,pass,1,1,0,pass,pass,pass,pass,pass,ok
+mutual_static,O2,pass,1,1,0,pass,pass,pass,pass,pass,ok
+late_candidate_user,O0,pass,2,2,0,pass,pass,pass,pass,pass,ok
+late_candidate_user,O2,pass,2,2,0,pass,pass,pass,pass,pass,ok
+late_address,O0,pass,0,0,2,pass,pass,pass,pass,pass,ok
+late_address,O2,pass,0,0,2,pass,pass,pass,pass,pass,ok
+annotate_candidate,O0,pass,1,1,0,pass,pass,pass,pass,pass,ok
+annotate_candidate,O2,pass,1,1,0,pass,pass,pass,pass,pass,ok
+coverage_candidate,O0,pass,1,1,0,pass,pass,pass,pass,pass,ok
+coverage_candidate,O2,pass,1,1,0,pass,pass,pass,pass,pass,ok

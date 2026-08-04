@@ -1,0 +1,43 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/c2_mutual.gcc.Os.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.h.c99if:
+
+0000000000000000 <h.c99if>:
+   0:	85 ff                	test   %edi,%edi
+   2:	7e 0c                	jle    10 <h.c99if+0x10>
+   4:	50                   	push   %rax
+   5:	ff cf                	dec    %edi
+   7:	e8 00 00 00 00       	call   c <h.c99if+0xc>
+   c:	5a                   	pop    %rdx
+   d:	ff c0                	inc    %eax
+   f:	c3                   	ret
+  10:	31 c0                	xor    %eax,%eax
+  12:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	85 ff                	test   %edi,%edi
+   2:	7e 0c                	jle    10 <f.c99if+0x10>
+   4:	50                   	push   %rax
+   5:	ff cf                	dec    %edi
+   7:	e8 00 00 00 00       	call   c <f.c99if+0xc>
+   c:	5a                   	pop    %rdx
+   d:	ff c0                	inc    %eax
+   f:	c3                   	ret
+  10:	31 c0                	xor    %eax,%eax
+  12:	c3                   	ret
+
+Disassembly of section .text.startup:
+
+0000000000000000 <main>:
+   0:	50                   	push   %rax
+   1:	bf 06 00 00 00       	mov    $0x6,%edi
+   6:	e8 00 00 00 00       	call   b <main+0xb>
+   b:	5a                   	pop    %rdx
+   c:	83 f8 06             	cmp    $0x6,%eax
+   f:	0f 95 c0             	setne  %al
+  12:	0f b6 c0             	movzbl %al,%eax
+  15:	c3                   	ret

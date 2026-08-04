@@ -1,0 +1,4 @@
+/usr/bin/ld: /tmp/k4_vm_sizeof_call-f0f3a5.o: in function `call':
+k4_vm_sizeof_call.c:(.text+0xf): undefined reference to `f'
+/usr/bin/ld: k4_vm_sizeof_call.c:(.text+0x1f): undefined reference to `f'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

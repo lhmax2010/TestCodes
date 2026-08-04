@@ -1,0 +1,45 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/gcc.sizeof_vla.Os.nonlto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000401000 <_start>:
+  401000:	e8 1f 00 00 00       	call   401024 <probe>
+  401005:	83 f8 17             	cmp    $0x17,%eax
+  401008:	75 0e                	jne    401018 <_start+0x18>
+  40100a:	e8 42 00 00 00       	call   401051 <identity>
+  40100f:	83 f8 01             	cmp    $0x1,%eax
+  401012:	75 04                	jne    401018 <_start+0x18>
+  401014:	31 ff                	xor    %edi,%edi
+  401016:	eb 05                	jmp    40101d <_start+0x1d>
+  401018:	bf 01 00 00 00       	mov    $0x1,%edi
+  40101d:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401022:	0f 05                	syscall
+
+0000000000401024 <probe>:
+  401024:	53                   	push   %rbx
+  401025:	bf 40 10 40 00       	mov    $0x401040,%edi
+  40102a:	e8 15 00 00 00       	call   401044 <consume>
+  40102f:	bf 01 00 00 00       	mov    $0x1,%edi
+  401034:	89 c3                	mov    %eax,%ebx
+  401036:	e8 05 00 00 00       	call   401040 <f>
+  40103b:	8d 04 98             	lea    (%rax,%rbx,4),%eax
+  40103e:	5b                   	pop    %rbx
+  40103f:	c3                   	ret
+
+0000000000401040 <f>:
+  401040:	8d 47 0a             	lea    0xa(%rdi),%eax
+  401043:	c3                   	ret
+
+0000000000401044 <consume>:
+  401044:	48 89 3d b5 1f 00 00 	mov    %rdi,0x1fb5(%rip)        # 403000 <seen>
+  40104b:	b8 03 00 00 00       	mov    $0x3,%eax
+  401050:	c3                   	ret
+
+0000000000401051 <identity>:
+  401051:	31 c0                	xor    %eax,%eax
+  401053:	48 81 3d a2 1f 00 00 	cmpq   $0x401040,0x1fa2(%rip)        # 403000 <seen>
+  40105a:	40 10 40 00 
+  40105e:	0f 94 c0             	sete   %al
+  401061:	c3                   	ret

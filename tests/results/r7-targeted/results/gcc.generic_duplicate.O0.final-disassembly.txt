@@ -1,0 +1,58 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/gcc.generic_duplicate.O0.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002011e0 <_start>:
+  2011e0:	e8 26 00 00 00       	call   20120b <g>
+  2011e5:	83 f8 01             	cmp    $0x1,%eax
+  2011e8:	75 15                	jne    2011ff <_start+0x1f>
+  2011ea:	e8 51 00 00 00       	call   201240 <provider_address>
+  2011ef:	48 8b 0d 62 10 00 00 	mov    0x1062(%rip),%rcx        # 202258 <saved>
+  2011f6:	48 39 c8             	cmp    %rcx,%rax
+  2011f9:	75 04                	jne    2011ff <_start+0x1f>
+  2011fb:	31 ff                	xor    %edi,%edi
+  2011fd:	eb 05                	jmp    201204 <_start+0x24>
+  2011ff:	bf 01 00 00 00       	mov    $0x1,%edi
+  201204:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  201209:	0f 05                	syscall
+
+000000000020120b <g>:
+  20120b:	55                   	push   %rbp
+  20120c:	48 89 e5             	mov    %rsp,%rbp
+  20120f:	48 c7 05 3e 10 00 00 	movq   $0x201230,0x103e(%rip)        # 202258 <saved>
+  201216:	30 12 20 00 
+  20121a:	e8 11 00 00 00       	call   201230 <f>
+  20121f:	5d                   	pop    %rbp
+  201220:	c3                   	ret
+  201221:	cc                   	int3
+  201222:	cc                   	int3
+  201223:	cc                   	int3
+  201224:	cc                   	int3
+  201225:	cc                   	int3
+  201226:	cc                   	int3
+  201227:	cc                   	int3
+  201228:	cc                   	int3
+  201229:	cc                   	int3
+  20122a:	cc                   	int3
+  20122b:	cc                   	int3
+  20122c:	cc                   	int3
+  20122d:	cc                   	int3
+  20122e:	cc                   	int3
+  20122f:	cc                   	int3
+
+0000000000201230 <f>:
+  201230:	55                   	push   %rbp
+  201231:	48 89 e5             	mov    %rsp,%rbp
+  201234:	b8 01 00 00 00       	mov    $0x1,%eax
+  201239:	5d                   	pop    %rbp
+  20123a:	c3                   	ret
+  20123b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+
+0000000000201240 <provider_address>:
+  201240:	55                   	push   %rbp
+  201241:	48 89 e5             	mov    %rsp,%rbp
+  201244:	48 8d 05 e5 ff ff ff 	lea    -0x1b(%rip),%rax        # 201230 <f>
+  20124b:	5d                   	pop    %rbp
+  20124c:	c3                   	ret

@@ -1,0 +1,5 @@
+roots: tests/results
+files_considered: 3077
+elf_files_scanned: 576
+c99if_suffix_symbols: 236
+readelf_errors: 0

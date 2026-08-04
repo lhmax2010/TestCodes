@@ -1,0 +1,60 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/c5_builtin_expect.clang.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   b:	8b 7d fc             	mov    -0x4(%rbp),%edi
+   e:	e8 00 00 00 00       	call   13 <call+0x13>
+  13:	83 f8 28             	cmp    $0x28,%eax
+  16:	0f 9f c0             	setg   %al
+  19:	24 01                	and    $0x1,%al
+  1b:	0f b6 c0             	movzbl %al,%eax
+  1e:	48 98                	cltq
+  20:	48 83 f8 00          	cmp    $0x0,%rax
+  24:	74 0d                	je     33 <call+0x33>
+  26:	8b 7d fc             	mov    -0x4(%rbp),%edi
+  29:	e8 00 00 00 00       	call   2e <call+0x2e>
+  2e:	89 45 f8             	mov    %eax,-0x8(%rbp)
+  31:	eb 07                	jmp    3a <call+0x3a>
+  33:	31 c0                	xor    %eax,%eax
+  35:	89 45 f8             	mov    %eax,-0x8(%rbp)
+  38:	eb 00                	jmp    3a <call+0x3a>
+  3a:	8b 45 f8             	mov    -0x8(%rbp),%eax
+  3d:	48 83 c4 10          	add    $0x10,%rsp
+  41:	5d                   	pop    %rbp
+  42:	c3                   	ret
+  43:	66 66 66 66 2e 0f 1f 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  4a:	84 00 00 00 00 00 
+
+0000000000000050 <main>:
+  50:	55                   	push   %rbp
+  51:	48 89 e5             	mov    %rsp,%rbp
+  54:	48 83 ec 10          	sub    $0x10,%rsp
+  58:	c7 45 fc 00 00 00 00 	movl   $0x0,-0x4(%rbp)
+  5f:	bf 29 00 00 00       	mov    $0x29,%edi
+  64:	e8 00 00 00 00       	call   69 <main+0x19>
+  69:	89 c2                	mov    %eax,%edx
+  6b:	b8 01 00 00 00       	mov    $0x1,%eax
+  70:	31 c9                	xor    %ecx,%ecx
+  72:	83 fa 2a             	cmp    $0x2a,%edx
+  75:	0f 44 c1             	cmove  %ecx,%eax
+  78:	48 83 c4 10          	add    $0x10,%rsp
+  7c:	5d                   	pop    %rbp
+  7d:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   7:	8b 45 fc             	mov    -0x4(%rbp),%eax
+   a:	83 c0 01             	add    $0x1,%eax
+   d:	5d                   	pop    %rbp
+   e:	c3                   	ret

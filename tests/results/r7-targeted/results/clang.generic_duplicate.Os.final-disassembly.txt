@@ -1,0 +1,33 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-targeted/results/clang.generic_duplicate.Os.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000201224 <_start>:
+  201224:	e8 27 00 00 00       	call   201250 <g>
+  201229:	83 f8 01             	cmp    $0x1,%eax
+  20122c:	75 15                	jne    201243 <_start+0x1f>
+  20122e:	e8 36 00 00 00       	call   201269 <provider_address>
+  201233:	48 8b 0d 3e 20 00 00 	mov    0x203e(%rip),%rcx        # 203278 <saved>
+  20123a:	48 39 c8             	cmp    %rcx,%rax
+  20123d:	75 04                	jne    201243 <_start+0x1f>
+  20123f:	31 ff                	xor    %edi,%edi
+  201241:	eb 05                	jmp    201248 <_start+0x24>
+  201243:	bf 01 00 00 00       	mov    $0x1,%edi
+  201248:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  20124d:	0f 05                	syscall
+  20124f:	cc                   	int3
+
+0000000000201250 <g>:
+  201250:	48 8d 05 0c 00 00 00 	lea    0xc(%rip),%rax        # 201263 <f>
+  201257:	48 89 05 1a 20 00 00 	mov    %rax,0x201a(%rip)        # 203278 <saved>
+  20125e:	e9 00 00 00 00       	jmp    201263 <f>
+
+0000000000201263 <f>:
+  201263:	b8 01 00 00 00       	mov    $0x1,%eax
+  201268:	c3                   	ret
+
+0000000000201269 <provider_address>:
+  201269:	b8 63 12 20 00       	mov    $0x201263,%eax
+  20126e:	c3                   	ret

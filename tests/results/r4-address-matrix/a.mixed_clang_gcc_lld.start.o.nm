@@ -1,0 +1,7 @@
+                 U addr_r3
+                 U addr_r5
+                 U call_r3
+                 U call_r5
+                 U f
+                 U _GLOBAL_OFFSET_TABLE_
+0000000000000000 T _start

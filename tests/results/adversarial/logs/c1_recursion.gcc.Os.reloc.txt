@@ -1,0 +1,9 @@
+
+Relocation section '.rela.text.startup' at offset 0x180 contains 1 entry:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000007  0000000400000004 R_X86_64_PLT32         0000000000000000 f.c99if - 4
+
+Relocation section '.rela.eh_frame' at offset 0x198 contains 2 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000020  0000000200000002 R_X86_64_PC32          0000000000000000 .text.f.c99if + 0
+0000000000000034  0000000300000002 R_X86_64_PC32          0000000000000000 .text.startup + 0

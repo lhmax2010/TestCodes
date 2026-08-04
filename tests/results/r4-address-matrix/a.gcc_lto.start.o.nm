@@ -1,0 +1,6 @@
+         U addr_r3
+         U addr_r5
+         U call_r3
+         U call_r5
+         U f
+00000000 T _start

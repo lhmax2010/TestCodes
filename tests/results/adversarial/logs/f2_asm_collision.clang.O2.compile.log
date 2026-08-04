@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/f2_asm_collision.c:4:12: error: cannot emit C99 inline fallback for 'f' because symbol h.c99if already exists
+    4 | inline int f(void) { return 21; }
+      |            ^
+1 error generated.

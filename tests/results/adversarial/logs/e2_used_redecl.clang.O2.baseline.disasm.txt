@@ -1,0 +1,20 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/e2_used_redecl.clang.O2.baseline.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	e9 00 00 00 00       	jmp    5 <call+0x5>
+   5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   c:	00 00 00 00 
+
+0000000000000010 <main>:
+  10:	50                   	push   %rax
+  11:	e8 00 00 00 00       	call   16 <main+0x6>
+  16:	31 c9                	xor    %ecx,%ecx
+  18:	83 f8 03             	cmp    $0x3,%eax
+  1b:	0f 95 c1             	setne  %cl
+  1e:	89 c8                	mov    %ecx,%eax
+  20:	59                   	pop    %rcx
+  21:	c3                   	ret

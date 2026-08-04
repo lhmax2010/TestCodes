@@ -1,0 +1,20 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/a2_comma_call.gcc.Os.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	e9 00 00 00 00       	jmp    5 <call+0x5>
+
+Disassembly of section .text.startup:
+
+0000000000000000 <main>:
+   0:	50                   	push   %rax
+   1:	bf 29 00 00 00       	mov    $0x29,%edi
+   6:	e8 00 00 00 00       	call   b <main+0xb>
+   b:	5a                   	pop    %rdx
+   c:	83 f8 2a             	cmp    $0x2a,%eax
+   f:	0f 95 c0             	setne  %al
+  12:	0f b6 c0             	movzbl %al,%eax
+  15:	c3                   	ret

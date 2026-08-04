@@ -1,0 +1,30 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/k3_sizeof_call_plus_call.clang.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	50                   	push   %rax
+   1:	e8 00 00 00 00       	call   6 <call+0x6>
+   6:	83 c0 04             	add    $0x4,%eax
+   9:	59                   	pop    %rcx
+   a:	c3                   	ret
+   b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+
+0000000000000010 <main>:
+  10:	50                   	push   %rax
+  11:	bf 26 00 00 00       	mov    $0x26,%edi
+  16:	e8 00 00 00 00       	call   1b <main+0xb>
+  1b:	31 c9                	xor    %ecx,%ecx
+  1d:	83 f8 2b             	cmp    $0x2b,%eax
+  20:	0f 95 c1             	setne  %cl
+  23:	89 c8                	mov    %ecx,%eax
+  25:	59                   	pop    %rcx
+  26:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	8d 47 01             	lea    0x1(%rdi),%eax
+   3:	c3                   	ret

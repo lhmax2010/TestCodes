@@ -1,0 +1,62 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-release-finalization/mutual_static.O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   b:	8b 7d fc             	mov    -0x4(%rbp),%edi
+   e:	e8 00 00 00 00       	call   13 <call+0x13>
+			f: R_X86_64_PLT32	f.c99if-0x4
+  13:	48 83 c4 10          	add    $0x10,%rsp
+  17:	5d                   	pop    %rbp
+  18:	c3                   	ret
+  19:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000000020 <helper>:
+  20:	55                   	push   %rbp
+  21:	48 89 e5             	mov    %rsp,%rbp
+  24:	48 83 ec 10          	sub    $0x10,%rsp
+  28:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  2b:	83 7d fc 00          	cmpl   $0x0,-0x4(%rbp)
+  2f:	7e 10                	jle    41 <helper+0x21>
+  31:	8b 7d fc             	mov    -0x4(%rbp),%edi
+  34:	83 ef 01             	sub    $0x1,%edi
+  37:	e8 00 00 00 00       	call   3c <helper+0x1c>
+			38: R_X86_64_PLT32	f.c99if-0x4
+  3c:	89 45 f8             	mov    %eax,-0x8(%rbp)
+  3f:	eb 0a                	jmp    4b <helper+0x2b>
+  41:	b8 02 00 00 00       	mov    $0x2,%eax
+  46:	89 45 f8             	mov    %eax,-0x8(%rbp)
+  49:	eb 00                	jmp    4b <helper+0x2b>
+  4b:	8b 45 f8             	mov    -0x8(%rbp),%eax
+  4e:	48 83 c4 10          	add    $0x10,%rsp
+  52:	5d                   	pop    %rbp
+  53:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 83 ec 10          	sub    $0x10,%rsp
+   8:	89 7d fc             	mov    %edi,-0x4(%rbp)
+   b:	83 7d fc 00          	cmpl   $0x0,-0x4(%rbp)
+   f:	7e 10                	jle    21 <f.c99if+0x21>
+  11:	8b 7d fc             	mov    -0x4(%rbp),%edi
+  14:	83 ef 01             	sub    $0x1,%edi
+  17:	e8 00 00 00 00       	call   1c <f.c99if+0x1c>
+			18: R_X86_64_PLT32	.text+0x1c
+  1c:	89 45 f8             	mov    %eax,-0x8(%rbp)
+  1f:	eb 0a                	jmp    2b <f.c99if+0x2b>
+  21:	b8 01 00 00 00       	mov    $0x1,%eax
+  26:	89 45 f8             	mov    %eax,-0x8(%rbp)
+  29:	eb 00                	jmp    2b <f.c99if+0x2b>
+  2b:	8b 45 f8             	mov    -0x8(%rbp),%eax
+  2e:	48 83 c4 10          	add    $0x10,%rsp
+  32:	5d                   	pop    %rbp
+  33:	c3                   	ret

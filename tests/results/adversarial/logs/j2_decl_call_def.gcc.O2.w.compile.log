@@ -1,0 +1,3 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/j2_decl_call_def.c:3:12: warning: C99 inline function ‘f’ is referenced in this translation unit and still requires an external definition [-Wc99-inline-fallback]
+    3 | inline int f(int x) { return x + 1; }
+      |            ^

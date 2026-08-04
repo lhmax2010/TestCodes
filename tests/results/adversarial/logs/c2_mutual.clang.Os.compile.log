@@ -1,0 +1,3 @@
+/usr/bin/ld: /tmp/c2_mutual-75c743.o: in function `main':
+c2_mutual.c:(.text+0x7): undefined reference to `f'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

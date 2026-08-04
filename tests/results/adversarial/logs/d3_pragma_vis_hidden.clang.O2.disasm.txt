@@ -1,0 +1,40 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/d3_pragma_vis_hidden.clang.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <neighbor>:
+   0:	8d 47 ff             	lea    -0x1(%rdi),%eax
+   3:	c3                   	ret
+   4:	66 66 66 2e 0f 1f 84 	data16 data16 cs nopw 0x0(%rax,%rax,1)
+   b:	00 00 00 00 00 
+
+0000000000000010 <call>:
+  10:	53                   	push   %rbx
+  11:	e8 00 00 00 00       	call   16 <call+0x6>
+  16:	89 c3                	mov    %eax,%ebx
+  18:	31 ff                	xor    %edi,%edi
+  1a:	e8 00 00 00 00       	call   1f <call+0xf>
+  1f:	01 d8                	add    %ebx,%eax
+  21:	5b                   	pop    %rbx
+  22:	c3                   	ret
+  23:	66 66 66 66 2e 0f 1f 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  2a:	84 00 00 00 00 00 
+
+0000000000000030 <main>:
+  30:	50                   	push   %rax
+  31:	bf 29 00 00 00       	mov    $0x29,%edi
+  36:	e8 00 00 00 00       	call   3b <main+0xb>
+  3b:	31 c9                	xor    %ecx,%ecx
+  3d:	83 f8 29             	cmp    $0x29,%eax
+  40:	0f 95 c1             	setne  %cl
+  43:	89 c8                	mov    %ecx,%eax
+  45:	59                   	pop    %rcx
+  46:	c3                   	ret
+
+Disassembly of section .text.f.c99if:
+
+0000000000000000 <f.c99if>:
+   0:	8d 47 01             	lea    0x1(%rdi),%eax
+   3:	c3                   	ret

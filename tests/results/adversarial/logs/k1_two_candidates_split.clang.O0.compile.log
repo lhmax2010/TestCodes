@@ -1,0 +1,7 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/k1_two_candidates_split.c:1:12: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken) [-Wc99-inline-fallback]
+    1 | inline int f(int x) { return x + 1; }
+      |            ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/k1_two_candidates_split.c:2:12: warning: C99 inline function 'g' emitted a renamed fallback external definition [-Wc99-inline-fallback]
+    2 | inline int g(int x) { return x + 2; }
+      |            ^
+2 warnings generated.

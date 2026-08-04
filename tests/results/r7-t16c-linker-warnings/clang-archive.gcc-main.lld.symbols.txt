@@ -1,0 +1,10 @@
+
+Symbol table '.symtab' contains 7 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS t16c_main_unit.c
+     2: 0000000000201224    15 FUNC    LOCAL  HIDDEN     2 f.c99if
+     3: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS t16c_archive.c
+     4: 00000000002011e0    45 FUNC    GLOBAL DEFAULT    2 _start
+     5: 000000000020120d    23 FUNC    GLOBAL DEFAULT    2 call_main
+     6: 0000000000201240    25 FUNC    GLOBAL DEFAULT    2 call_archive

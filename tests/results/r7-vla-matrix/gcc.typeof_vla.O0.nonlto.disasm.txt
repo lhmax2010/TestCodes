@@ -1,0 +1,89 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/gcc.typeof_vla.O0.nonlto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000401000 <_start>:
+  401000:	e8 1f 00 00 00       	call   401024 <probe>
+  401005:	83 f8 17             	cmp    $0x17,%eax
+  401008:	75 0e                	jne    401018 <_start+0x18>
+  40100a:	e8 c5 00 00 00       	call   4010d4 <identity>
+  40100f:	83 f8 01             	cmp    $0x1,%eax
+  401012:	75 04                	jne    401018 <_start+0x18>
+  401014:	31 ff                	xor    %edi,%edi
+  401016:	eb 05                	jmp    40101d <_start+0x1d>
+  401018:	bf 01 00 00 00       	mov    $0x1,%edi
+  40101d:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401022:	0f 05                	syscall
+
+0000000000401024 <probe>:
+  401024:	55                   	push   %rbp
+  401025:	48 89 e5             	mov    %rsp,%rbp
+  401028:	41 54                	push   %r12
+  40102a:	53                   	push   %rbx
+  40102b:	48 83 ec 10          	sub    $0x10,%rsp
+  40102f:	48 89 e0             	mov    %rsp,%rax
+  401032:	49 89 c4             	mov    %rax,%r12
+  401035:	bf ab 10 40 00       	mov    $0x4010ab,%edi
+  40103a:	e8 7b 00 00 00       	call   4010ba <consume>
+  40103f:	89 c1                	mov    %eax,%ecx
+  401041:	48 63 c1             	movslq %ecx,%rax
+  401044:	48 83 e8 01          	sub    $0x1,%rax
+  401048:	48 89 45 e8          	mov    %rax,-0x18(%rbp)
+  40104c:	48 63 c1             	movslq %ecx,%rax
+  40104f:	48 8d 14 85 00 00 00 	lea    0x0(,%rax,4),%rdx
+  401056:	00 
+  401057:	b8 10 00 00 00       	mov    $0x10,%eax
+  40105c:	48 83 e8 01          	sub    $0x1,%rax
+  401060:	48 01 d0             	add    %rdx,%rax
+  401063:	be 10 00 00 00       	mov    $0x10,%esi
+  401068:	ba 00 00 00 00       	mov    $0x0,%edx
+  40106d:	48 f7 f6             	div    %rsi
+  401070:	48 6b c0 10          	imul   $0x10,%rax,%rax
+  401074:	48 29 c4             	sub    %rax,%rsp
+  401077:	48 89 e0             	mov    %rsp,%rax
+  40107a:	48 83 c0 03          	add    $0x3,%rax
+  40107e:	48 c1 e8 02          	shr    $0x2,%rax
+  401082:	48 c1 e0 02          	shl    $0x2,%rax
+  401086:	48 89 45 e0          	mov    %rax,-0x20(%rbp)
+  40108a:	89 c8                	mov    %ecx,%eax
+  40108c:	8d 1c 85 00 00 00 00 	lea    0x0(,%rax,4),%ebx
+  401093:	bf 01 00 00 00       	mov    $0x1,%edi
+  401098:	e8 0e 00 00 00       	call   4010ab <f>
+  40109d:	01 d8                	add    %ebx,%eax
+  40109f:	4c 89 e4             	mov    %r12,%rsp
+  4010a2:	48 8d 65 f0          	lea    -0x10(%rbp),%rsp
+  4010a6:	5b                   	pop    %rbx
+  4010a7:	41 5c                	pop    %r12
+  4010a9:	5d                   	pop    %rbp
+  4010aa:	c3                   	ret
+
+00000000004010ab <f>:
+  4010ab:	55                   	push   %rbp
+  4010ac:	48 89 e5             	mov    %rsp,%rbp
+  4010af:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  4010b2:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  4010b5:	83 c0 0a             	add    $0xa,%eax
+  4010b8:	5d                   	pop    %rbp
+  4010b9:	c3                   	ret
+
+00000000004010ba <consume>:
+  4010ba:	55                   	push   %rbp
+  4010bb:	48 89 e5             	mov    %rsp,%rbp
+  4010be:	48 89 7d f8          	mov    %rdi,-0x8(%rbp)
+  4010c2:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+  4010c6:	48 89 05 33 1f 00 00 	mov    %rax,0x1f33(%rip)        # 403000 <seen>
+  4010cd:	b8 03 00 00 00       	mov    $0x3,%eax
+  4010d2:	5d                   	pop    %rbp
+  4010d3:	c3                   	ret
+
+00000000004010d4 <identity>:
+  4010d4:	55                   	push   %rbp
+  4010d5:	48 89 e5             	mov    %rsp,%rbp
+  4010d8:	48 8b 05 21 1f 00 00 	mov    0x1f21(%rip),%rax        # 403000 <seen>
+  4010df:	48 3d ab 10 40 00    	cmp    $0x4010ab,%rax
+  4010e5:	0f 94 c0             	sete   %al
+  4010e8:	0f b6 c0             	movzbl %al,%eax
+  4010eb:	5d                   	pop    %rbp
+  4010ec:	c3                   	ret

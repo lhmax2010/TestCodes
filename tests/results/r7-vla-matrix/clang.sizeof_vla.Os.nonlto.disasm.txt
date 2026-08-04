@@ -1,0 +1,47 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-vla-matrix/clang.sizeof_vla.Os.nonlto.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000201244 <_start>:
+  201244:	e8 1f 00 00 00       	call   201268 <probe>
+  201249:	83 f8 17             	cmp    $0x17,%eax
+  20124c:	75 0e                	jne    20125c <_start+0x18>
+  20124e:	e8 46 00 00 00       	call   201299 <identity>
+  201253:	83 f8 01             	cmp    $0x1,%eax
+  201256:	75 04                	jne    20125c <_start+0x18>
+  201258:	31 ff                	xor    %edi,%edi
+  20125a:	eb 05                	jmp    201261 <_start+0x1d>
+  20125c:	bf 01 00 00 00       	mov    $0x1,%edi
+  201261:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  201266:	0f 05                	syscall
+
+0000000000201268 <probe>:
+  201268:	53                   	push   %rbx
+  201269:	48 8d 3d 18 00 00 00 	lea    0x18(%rip),%rdi        # 201288 <f>
+  201270:	e8 17 00 00 00       	call   20128c <consume>
+  201275:	89 c3                	mov    %eax,%ebx
+  201277:	bf 01 00 00 00       	mov    $0x1,%edi
+  20127c:	e8 07 00 00 00       	call   201288 <f>
+  201281:	8d 04 98             	lea    (%rax,%rbx,4),%eax
+  201284:	5b                   	pop    %rbx
+  201285:	c3                   	ret
+  201286:	cc                   	int3
+  201287:	cc                   	int3
+
+0000000000201288 <f>:
+  201288:	8d 47 0a             	lea    0xa(%rdi),%eax
+  20128b:	c3                   	ret
+
+000000000020128c <consume>:
+  20128c:	48 89 3d 1d 20 00 00 	mov    %rdi,0x201d(%rip)        # 2032b0 <seen>
+  201293:	b8 03 00 00 00       	mov    $0x3,%eax
+  201298:	c3                   	ret
+
+0000000000201299 <identity>:
+  201299:	48 8d 0d e8 ff ff ff 	lea    -0x18(%rip),%rcx        # 201288 <f>
+  2012a0:	31 c0                	xor    %eax,%eax
+  2012a2:	48 39 0d 07 20 00 00 	cmp    %rcx,0x2007(%rip)        # 2032b0 <seen>
+  2012a9:	0f 94 c0             	sete   %al
+  2012ac:	c3                   	ret

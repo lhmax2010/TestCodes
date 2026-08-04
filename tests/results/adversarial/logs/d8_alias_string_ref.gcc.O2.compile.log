@@ -1,0 +1,3 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/d8_alias_string_ref.c:2:12: error: ‘g’ aliased to external symbol ‘f’
+    2 | extern int g(void) __attribute__((alias("f")));
+      |            ^

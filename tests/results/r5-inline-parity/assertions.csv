@@ -1,0 +1,7 @@
+source,opt,status,off_inline,off_missed,on_inline,on_missed,decision_diff,text_off,text_on,text_delta,c99if_on
+extendsfdf2.c,O2,pass,8,0,8,0,0,129,129,0,0
+extendsfdf2.c,Os,pass,8,0,8,0,0,121,121,0,0
+extendhfsf2.c,O2,pass,9,1,9,1,0,117,117,0,0
+extendhfsf2.c,Os,pass,9,1,9,1,0,114,114,0,0
+truncdfsf2.c,O2,pass,7,0,7,0,0,336,336,0,0
+truncdfsf2.c,Os,pass,7,0,7,0,0,334,334,0,0

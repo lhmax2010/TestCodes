@@ -1,0 +1,5 @@
+case,status,fallback_symbol,external_f,address_warning
+plain_direct,pass,yes,no,no
+parenthesized_direct,pass,yes,no,no
+explicit_address,pass,no,yes,yes
+global_initializer,pass,no,yes,yes

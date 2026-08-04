@@ -1,0 +1,11 @@
+
+Symbol table '.symtab' contains 8 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS d9_ifunc.c
+     2: 0000000000000000     0 SECTION LOCAL  DEFAULT    2 .text
+     3: 0000000000000040    13 FUNC    LOCAL  DEFAULT    2 resolve_f
+     4: 0000000000000050    11 FUNC    LOCAL  DEFAULT    2 impl
+     5: 0000000000000000    11 FUNC    GLOBAL DEFAULT    2 call
+     6: 0000000000000040    13 IFUNC   GLOBAL DEFAULT    2 f
+     7: 0000000000000010    41 FUNC    GLOBAL DEFAULT    2 main

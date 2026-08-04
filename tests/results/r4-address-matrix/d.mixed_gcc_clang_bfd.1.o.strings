@@ -1,0 +1,14 @@
+GCC: (GNU) 14.2.0
+d.a.c
+f.c99if
+call_a
+.symtab
+.strtab
+.shstrtab
+.rela.text
+.data
+.bss
+.text.f.c99if
+.comment
+.note.GNU-stack
+.group

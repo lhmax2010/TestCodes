@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/d7_visibility_literal.c:2:12: warning: not emitting C99 inline fallback for 'f' (excluded: visibility) [-Wc99-inline-fallback]
+    2 | inline int f(int x) { return x + 1; }
+      |            ^
+1 warning generated.

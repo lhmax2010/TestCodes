@@ -1,0 +1,15 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/f1_asm_label.gcc.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	b8 15 00 00 00       	mov    $0x15,%eax
+   5:	c3                   	ret
+
+Disassembly of section .text.startup:
+
+0000000000000000 <main>:
+   0:	31 c0                	xor    %eax,%eax
+   2:	c3                   	ret

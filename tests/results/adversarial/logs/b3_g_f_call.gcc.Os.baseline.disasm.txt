@@ -1,0 +1,30 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/b3_g_f_call.gcc.Os.baseline.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <pick>:
+   0:	48 89 f8             	mov    %rdi,%rax
+   3:	c3                   	ret
+
+0000000000000004 <call>:
+   4:	50                   	push   %rax
+   5:	89 fa                	mov    %edi,%edx
+   7:	bf 00 00 00 00       	mov    $0x0,%edi
+   c:	e8 00 00 00 00       	call   11 <call+0xd>
+  11:	89 d7                	mov    %edx,%edi
+  13:	5a                   	pop    %rdx
+  14:	ff e0                	jmp    *%rax
+
+Disassembly of section .text.startup:
+
+0000000000000000 <main>:
+   0:	50                   	push   %rax
+   1:	bf 29 00 00 00       	mov    $0x29,%edi
+   6:	e8 00 00 00 00       	call   b <main+0xb>
+   b:	5a                   	pop    %rdx
+   c:	83 f8 2a             	cmp    $0x2a,%eax
+   f:	0f 95 c0             	setne  %al
+  12:	0f b6 c0             	movzbl %al,%eax
+  15:	c3                   	ret

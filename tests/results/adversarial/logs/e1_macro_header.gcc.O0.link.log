@@ -1,0 +1,7 @@
+In file included from /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/e1_macro_header.c:1:
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/e1_header.h:3:26: warning: emitting hidden COMDAT fallback definition for C99 inline function ‘f’ [-Wc99-inline-fallback]
+    3 | #define DEF_F inline int f(int x) { return x + 1; }
+      |                          ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/e1_header.h:4:1: note: in expansion of macro ‘DEF_F’
+    4 | DEF_F
+      | ^~~~~

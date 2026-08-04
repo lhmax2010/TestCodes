@@ -1,0 +1,32 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/k1_two_candidates_split.clang.Os.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	53                   	push   %rbx
+   1:	e8 00 00 00 00       	call   6 <call+0x6>
+   6:	89 c3                	mov    %eax,%ebx
+   8:	31 ff                	xor    %edi,%edi
+   a:	ff 15 00 00 00 00    	call   *0x0(%rip)        # 10 <call+0x10>
+  10:	01 d8                	add    %ebx,%eax
+  12:	5b                   	pop    %rbx
+  13:	c3                   	ret
+
+0000000000000014 <main>:
+  14:	50                   	push   %rax
+  15:	bf 28 00 00 00       	mov    $0x28,%edi
+  1a:	e8 00 00 00 00       	call   1f <main+0xb>
+  1f:	31 c9                	xor    %ecx,%ecx
+  21:	83 f8 2b             	cmp    $0x2b,%eax
+  24:	0f 95 c1             	setne  %cl
+  27:	89 c8                	mov    %ecx,%eax
+  29:	59                   	pop    %rcx
+  2a:	c3                   	ret
+
+Disassembly of section .text.g.c99if:
+
+0000000000000000 <g.c99if>:
+   0:	8d 47 02             	lea    0x2(%rdi),%eax
+   3:	c3                   	ret

@@ -1,0 +1,32 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/d9_ifunc.clang.O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	eb 3e                	jmp    40 <impl>
+   2:	66 66 66 66 66 2e 0f 	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+   9:	1f 84 00 00 00 00 00 
+
+0000000000000010 <main>:
+  10:	50                   	push   %rax
+  11:	e8 00 00 00 00       	call   16 <main+0x6>
+  16:	31 c9                	xor    %ecx,%ecx
+  18:	83 f8 0b             	cmp    $0xb,%eax
+  1b:	0f 95 c1             	setne  %cl
+  1e:	89 c8                	mov    %ecx,%eax
+  20:	59                   	pop    %rcx
+  21:	c3                   	ret
+  22:	66 66 66 66 66 2e 0f 	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  29:	1f 84 00 00 00 00 00 
+
+0000000000000030 <resolve_f>:
+  30:	48 8d 05 09 00 00 00 	lea    0x9(%rip),%rax        # 40 <impl>
+  37:	c3                   	ret
+  38:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+  3f:	00 
+
+0000000000000040 <impl>:
+  40:	b8 0b 00 00 00       	mov    $0xb,%eax
+  45:	c3                   	ret

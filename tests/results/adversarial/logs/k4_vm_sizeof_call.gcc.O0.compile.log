@@ -1,0 +1,4 @@
+/usr/bin/ld: /tmp/ccVv8wc9.o: in function `call':
+k4_vm_sizeof_call.c:(.text+0x12): undefined reference to `f'
+/usr/bin/ld: k4_vm_sizeof_call.c:(.text+0x21): undefined reference to `f'
+collect2: error: ld returned 1 exit status

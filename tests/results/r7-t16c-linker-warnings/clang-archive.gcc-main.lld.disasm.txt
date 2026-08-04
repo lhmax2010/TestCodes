@@ -1,0 +1,64 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-t16c-linker-warnings/clang-archive.gcc-main.lld.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000002011e0 <_start>:
+  2011e0:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011e5:	e8 23 00 00 00       	call   20120d <call_main>
+  2011ea:	89 c3                	mov    %eax,%ebx
+  2011ec:	bf 01 00 00 00       	mov    $0x1,%edi
+  2011f1:	e8 4a 00 00 00       	call   201240 <call_archive>
+  2011f6:	01 d8                	add    %ebx,%eax
+  2011f8:	83 f8 04             	cmp    $0x4,%eax
+  2011fb:	74 07                	je     201204 <_start+0x24>
+  2011fd:	bf 01 00 00 00       	mov    $0x1,%edi
+  201202:	eb 02                	jmp    201206 <_start+0x26>
+  201204:	31 ff                	xor    %edi,%edi
+  201206:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  20120b:	0f 05                	syscall
+
+000000000020120d <call_main>:
+  20120d:	55                   	push   %rbp
+  20120e:	48 89 e5             	mov    %rsp,%rbp
+  201211:	48 83 ec 10          	sub    $0x10,%rsp
+  201215:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  201218:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  20121b:	89 c7                	mov    %eax,%edi
+  20121d:	e8 02 00 00 00       	call   201224 <f.c99if>
+  201222:	c9                   	leave
+  201223:	c3                   	ret
+
+0000000000201224 <f.c99if>:
+  201224:	55                   	push   %rbp
+  201225:	48 89 e5             	mov    %rsp,%rbp
+  201228:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  20122b:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  20122e:	83 c0 01             	add    $0x1,%eax
+  201231:	5d                   	pop    %rbp
+  201232:	c3                   	ret
+  201233:	cc                   	int3
+  201234:	cc                   	int3
+  201235:	cc                   	int3
+  201236:	cc                   	int3
+  201237:	cc                   	int3
+  201238:	cc                   	int3
+  201239:	cc                   	int3
+  20123a:	cc                   	int3
+  20123b:	cc                   	int3
+  20123c:	cc                   	int3
+  20123d:	cc                   	int3
+  20123e:	cc                   	int3
+  20123f:	cc                   	int3
+
+0000000000201240 <call_archive>:
+  201240:	55                   	push   %rbp
+  201241:	48 89 e5             	mov    %rsp,%rbp
+  201244:	48 83 ec 10          	sub    $0x10,%rsp
+  201248:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  20124b:	8b 7d fc             	mov    -0x4(%rbp),%edi
+  20124e:	e8 d1 ff ff ff       	call   201224 <f.c99if>
+  201253:	48 83 c4 10          	add    $0x10,%rsp
+  201257:	5d                   	pop    %rbp
+  201258:	c3                   	ret

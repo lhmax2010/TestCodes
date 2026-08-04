@@ -1,0 +1,53 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/r7-t16c-linker-warnings/gcc-archive.clang-main.bfd.exe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000401000 <_start>:
+  401000:	bf 01 00 00 00       	mov    $0x1,%edi
+  401005:	e8 26 00 00 00       	call   401030 <call_main>
+  40100a:	89 c3                	mov    %eax,%ebx
+  40100c:	bf 01 00 00 00       	mov    $0x1,%edi
+  401011:	e8 49 00 00 00       	call   40105f <call_archive>
+  401016:	01 d8                	add    %ebx,%eax
+  401018:	83 f8 04             	cmp    $0x4,%eax
+  40101b:	74 07                	je     401024 <_start+0x24>
+  40101d:	bf 01 00 00 00       	mov    $0x1,%edi
+  401022:	eb 02                	jmp    401026 <_start+0x26>
+  401024:	31 ff                	xor    %edi,%edi
+  401026:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  40102b:	0f 05                	syscall
+  40102d:	0f 1f 00             	nopl   (%rax)
+
+0000000000401030 <call_main>:
+  401030:	55                   	push   %rbp
+  401031:	48 89 e5             	mov    %rsp,%rbp
+  401034:	48 83 ec 10          	sub    $0x10,%rsp
+  401038:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  40103b:	8b 7d fc             	mov    -0x4(%rbp),%edi
+  40103e:	e8 0d 00 00 00       	call   401050 <f.c99if>
+  401043:	48 83 c4 10          	add    $0x10,%rsp
+  401047:	5d                   	pop    %rbp
+  401048:	c3                   	ret
+  401049:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000401050 <f.c99if>:
+  401050:	55                   	push   %rbp
+  401051:	48 89 e5             	mov    %rsp,%rbp
+  401054:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  401057:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  40105a:	83 c0 01             	add    $0x1,%eax
+  40105d:	5d                   	pop    %rbp
+  40105e:	c3                   	ret
+
+000000000040105f <call_archive>:
+  40105f:	55                   	push   %rbp
+  401060:	48 89 e5             	mov    %rsp,%rbp
+  401063:	48 83 ec 10          	sub    $0x10,%rsp
+  401067:	89 7d fc             	mov    %edi,-0x4(%rbp)
+  40106a:	8b 45 fc             	mov    -0x4(%rbp),%eax
+  40106d:	89 c7                	mov    %eax,%edi
+  40106f:	e8 dc ff ff ff       	call   401050 <f.c99if>
+  401074:	c9                   	leave
+  401075:	c3                   	ret
