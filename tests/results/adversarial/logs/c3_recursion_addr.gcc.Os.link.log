@@ -1,0 +1,3 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/c3_recursion_addr.gcc.Os.o: in function `main':
+c3_recursion_addr.c:(.text.startup+0x7): undefined reference to `f'
+collect2: error: ld returned 1 exit status

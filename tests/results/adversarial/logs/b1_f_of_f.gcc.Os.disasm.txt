@@ -1,0 +1,20 @@
+
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/b1_f_of_f.gcc.Os.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <call>:
+   0:	bf 00 00 00 00       	mov    $0x0,%edi
+   5:	e9 00 00 00 00       	jmp    a <call+0xa>
+
+Disassembly of section .text.startup:
+
+0000000000000000 <main>:
+   0:	50                   	push   %rax
+   1:	e8 00 00 00 00       	call   6 <main+0x6>
+   6:	5a                   	pop    %rdx
+   7:	83 f8 05             	cmp    $0x5,%eax
+   a:	0f 95 c0             	setne  %al
+   d:	0f b6 c0             	movzbl %al,%eax
+  10:	c3                   	ret

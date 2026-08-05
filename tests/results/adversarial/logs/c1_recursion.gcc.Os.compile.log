@@ -1,3 +1,3 @@
-/usr/bin/ld: /tmp/ccApGH9x.o: in function `main':
+/usr/bin/ld: /tmp/ccWxSjCB.o: in function `main':
 c1_recursion.c:(.text.startup+0x7): undefined reference to `f'
 collect2: error: ld returned 1 exit status

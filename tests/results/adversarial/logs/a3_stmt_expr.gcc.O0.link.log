@@ -1,0 +1,4 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/a3_stmt_expr.gcc.O0.o: in function `call':
+a3_stmt_expr.c:(.text+0x12): undefined reference to `f'
+/usr/bin/ld: a3_stmt_expr.c:(.text+0x1c): undefined reference to `f'
+collect2: error: ld returned 1 exit status

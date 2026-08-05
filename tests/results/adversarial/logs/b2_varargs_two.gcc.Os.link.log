@@ -1,0 +1,4 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/b2_varargs_two.gcc.Os.o: in function `call':
+b2_varargs_two.c:(.text+0x1): undefined reference to `f'
+/usr/bin/ld: b2_varargs_two.c:(.text+0x10): undefined reference to `f'
+collect2: error: ld returned 1 exit status

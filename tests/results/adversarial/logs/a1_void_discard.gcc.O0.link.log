@@ -1,0 +1,3 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/a1_void_discard.gcc.O0.o: in function `call':
+a1_void_discard.c:(.text+0x11): undefined reference to `f'
+collect2: error: ld returned 1 exit status

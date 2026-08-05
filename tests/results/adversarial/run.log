@@ -1,2 +1,2 @@
-Adversarial run complete: total=280 FAIL=55 SUSPICIOUS=0
+Adversarial run complete: total=280 FAIL=9 SUSPICIOUS=3
 CSV: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/adversarial.csv

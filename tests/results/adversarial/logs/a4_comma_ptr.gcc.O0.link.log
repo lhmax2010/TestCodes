@@ -1,0 +1,4 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/a4_comma_ptr.gcc.O0.o: in function `call':
+a4_comma_ptr.c:(.text+0x10): undefined reference to `f'
+/usr/bin/ld: a4_comma_ptr.c:(.text+0x27): undefined reference to `f'
+collect2: error: ld returned 1 exit status

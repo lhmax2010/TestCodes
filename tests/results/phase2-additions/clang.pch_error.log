@@ -1,0 +1,2 @@
+error: precompiled headers cannot be used with -fc99-inline-fallback
+1 error generated.

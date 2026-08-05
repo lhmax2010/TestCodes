@@ -1,3 +1,3 @@
-/usr/bin/ld: /tmp/ccLbud1A.o: in function `call':
+/usr/bin/ld: /tmp/cca8Kqy7.o: in function `call':
 c5_builtin_expect.c:(.text+0x5): undefined reference to `f'
 collect2: error: ld returned 1 exit status

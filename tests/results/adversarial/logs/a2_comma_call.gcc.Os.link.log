@@ -1,0 +1,3 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/a2_comma_call.gcc.Os.o: in function `call':
+a2_comma_call.c:(.text+0x1): undefined reference to `f'
+collect2: error: ld returned 1 exit status

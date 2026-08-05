@@ -1,0 +1,15 @@
+id,compiler,opt,status,diagnostic_evidence,symbol_evidence,detail
+static_warn,gcc,O0,pass,pass,na,mutable_static_diagnostic
+tls_warn,gcc,O0,pass,pass,na,mutable_static_diagnostic
+const_static_warn,gcc,O0,pass,pass,na,mutable_static_diagnostic
+static_error,gcc,O0,pass,pass,exit=1,werror_upgrade
+cpp_noop,gcc,O0,pass,pass,na,c99_options_silent_in_cpp
+vm_sizeof_address_taken,gcc,O0,pass,pass,na,vla_sizeof_reference_ledger
+pch_error,gcc,O0,pass,pass,exit=1,flag_pch_loud_error
+static_warn,clang,O0,pass,pass,na,mutable_static_diagnostic
+tls_warn,clang,O0,pass,pass,na,mutable_static_diagnostic
+const_static_warn,clang,O0,pass,pass,na,mutable_static_diagnostic
+static_error,clang,O0,pass,pass,exit=1,werror_upgrade
+cpp_noop,clang,O0,pass,pass,na,c99_options_silent_in_cpp
+vm_sizeof_address_taken,clang,O0,pass,pass,na,vla_sizeof_reference_ledger
+pch_error,clang,O0,pass,pass,exit=1,flag_pch_loud_error

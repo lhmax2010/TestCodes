@@ -1,3 +1,3 @@
-/usr/bin/ld: /tmp/ccwqfbsj.o: in function `call':
+/usr/bin/ld: /tmp/ccWm47qE.o: in function `call':
 j5_decl_def_control.c:(.text+0x1): undefined reference to `f'
 collect2: error: ld returned 1 exit status

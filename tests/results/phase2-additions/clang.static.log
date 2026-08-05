@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/phase2-additions/cases/static_inline.c:2:29: warning: inline function 'f' references static object 's'; each translation unit may get a distinct copy [-Wc99-inline-static]
+    2 | inline int f(void) { return s++; }
+      |                             ^
+1 warning generated.

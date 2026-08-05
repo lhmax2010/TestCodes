@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/phase2-additions/cases/pch_hdr.h:1:1: fatal error: precompiled headers cannot be used with -fc99-inline-fallback
+    1 | inline int f(void) { return 1; }
+      | ^~~~~~
+compilation terminated.

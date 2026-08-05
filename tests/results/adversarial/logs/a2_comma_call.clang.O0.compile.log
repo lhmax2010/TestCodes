@@ -2,6 +2,6 @@
     2 | int call(int x) { return (0, f)(x); }
       |                           ^
 1 warning generated.
-/usr/bin/ld: /tmp/a2_comma_call-214df5.o: in function `call':
+/usr/bin/ld: /tmp/a2_comma_call-ecf8eb.o: in function `call':
 a2_comma_call.c:(.text+0xf): undefined reference to `f'
 clang: error: linker command failed with exit code 1 (use -v to see invocation)

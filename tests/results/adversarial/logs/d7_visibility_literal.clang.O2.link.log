@@ -1,0 +1,5 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/d7_visibility_literal.clang.O2.o: in function `call':
+d7_visibility_literal.c:(.text+0x1): undefined reference to `f'
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/d7_visibility_literal.clang.O2.exe: hidden symbol `f' isn't defined
+/usr/bin/ld: final link failed: bad value
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

@@ -1,0 +1,3 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/e2_used_redecl.clang.Os.o: in function `call':
+e2_used_redecl.c:(.text+0x1): undefined reference to `f'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

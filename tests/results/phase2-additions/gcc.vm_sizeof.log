@@ -1,0 +1,3 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/phase2-additions/cases/vm_sizeof_addr.c:2:12: warning: not emitting C99 inline fallback for ‘f’ (excluded: address-taken) [-Wc99-inline-fallback]
+    2 | inline int f(void) { return 1; }
+      |            ^

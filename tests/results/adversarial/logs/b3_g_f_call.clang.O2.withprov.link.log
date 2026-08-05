@@ -1,3 +1,0 @@
-/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/provider_provider_b3.c.clang.O2.o: in function `pick':
-provider_b3.c:(.text+0x0): multiple definition of `pick'; /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/b3_g_f_call.clang.O2.o:b3_g_f_call.c:(.text+0x0): first defined here
-clang: error: linker command failed with exit code 1 (use -v to see invocation)

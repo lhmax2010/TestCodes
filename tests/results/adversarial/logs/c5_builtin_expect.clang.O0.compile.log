@@ -1,4 +1,4 @@
-/usr/bin/ld: /tmp/c5_builtin_expect-bb4188.o: in function `call':
+/usr/bin/ld: /tmp/c5_builtin_expect-077116.o: in function `call':
 c5_builtin_expect.c:(.text+0xf): undefined reference to `f'
 /usr/bin/ld: c5_builtin_expect.c:(.text+0x2a): undefined reference to `f'
 clang: error: linker command failed with exit code 1 (use -v to see invocation)

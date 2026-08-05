@@ -1,0 +1,4 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/b1_f_of_f.gcc.O0.o: in function `call':
+b1_f_of_f.c:(.text+0x5): undefined reference to `f'
+/usr/bin/ld: b1_f_of_f.c:(.text+0xa): undefined reference to `f'
+collect2: error: ld returned 1 exit status

@@ -1,7 +1,0 @@
-/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/b1_f_of_f.c:2:27: error: incompatible function pointer types passing 'int (int (*)(int))' to parameter of type 'int (*)(int)' [-Wincompatible-function-pointer-types]
-    2 | int call(void) { return f(f); }
-      |                           ^
-/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/b1_f_of_f.c:1:20: note: passing argument to parameter 'p' here
-    1 | inline int f(int (*p)(int)) { return p == 0 ? 5 : 0; }
-      |                    ^
-1 error generated.

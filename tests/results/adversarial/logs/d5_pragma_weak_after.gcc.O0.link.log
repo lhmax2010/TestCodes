@@ -1,0 +1,3 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/d5_pragma_weak_after.gcc.O0.o: in function `call':
+d5_pragma_weak_after.c:(.text+0x5): undefined reference to `f'
+collect2: error: ld returned 1 exit status

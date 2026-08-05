@@ -1,0 +1,4 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/b1_f_of_f.clang.O0.o: in function `call':
+b1_f_of_f.c:(.text+0x7): undefined reference to `f'
+/usr/bin/ld: b1_f_of_f.c:(.text+0xc): undefined reference to `f'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

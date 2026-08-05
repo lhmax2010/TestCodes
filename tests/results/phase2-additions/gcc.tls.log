@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/phase2-additions/cases/tls_inline.c:2:29: warning: inline function ‘f’ references thread_local object ‘t’; each translation unit may get a distinct copy [-Wc99-inline-static]
+    2 | inline int f(void) { return t; }
+      |                             ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/phase2-additions/cases/tls_inline.c:2:29: warning: ‘t’ is static but used in inline function ‘f’ which is not static

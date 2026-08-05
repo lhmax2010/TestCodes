@@ -5,20 +5,9 @@
 Disassembly of section .text:
 
 0000000000000000 <call>:
-   0:	e9 00 00 00 00       	jmp    5 <main>
-
-0000000000000005 <main>:
-   5:	50                   	push   %rax
-   6:	e8 00 00 00 00       	call   b <main+0x6>
-   b:	31 c9                	xor    %ecx,%ecx
-   d:	83 f8 15             	cmp    $0x15,%eax
-  10:	0f 95 c1             	setne  %cl
-  13:	89 c8                	mov    %ecx,%eax
-  15:	59                   	pop    %rcx
-  16:	c3                   	ret
-
-Disassembly of section .text.h.c99if:
-
-0000000000000000 <h.c99if>:
    0:	b8 15 00 00 00       	mov    $0x15,%eax
    5:	c3                   	ret
+
+0000000000000006 <main>:
+   6:	31 c0                	xor    %eax,%eax
+   8:	c3                   	ret

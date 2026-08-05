@@ -1,0 +1,4 @@
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/b4_addr_and_call.clang.O0.o: in function `call':
+b4_addr_and_call.c:(.text+0x1d): undefined reference to `f'
+/usr/bin/ld: /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/logs/b4_addr_and_call.clang.O0.o:(.data+0x0): undefined reference to `f'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

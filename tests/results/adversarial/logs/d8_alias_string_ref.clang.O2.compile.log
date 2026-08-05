@@ -10,38 +10,38 @@ Stack dump:
 1.	<eof> parser at end of file
 2.	Optimizer
 3.	Running pass "verify" on module "/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/d8_alias_string_ref.c"
- #0 0x00005d3645749bb2 llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x2a0cbb2)
- #1 0x00005d36457468af llvm::sys::RunSignalHandlers() (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x2a098af)
- #2 0x00005d364568425a llvm::CrashRecoveryContext::HandleExit(int) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x294725a)
- #3 0x00005d3645740152 llvm::sys::Process::Exit(int, bool) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x2a03152)
- #4 0x00005d3643a06733 LLVMErrorHandler(void*, char const*, bool) cc1_main.cpp:0:0
- #5 0x00005d364568ef90 llvm::report_fatal_error(llvm::Twine const&, bool) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x2951f90)
- #6 0x00005d364568f115 (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x2952115)
- #7 0x00005d36451ef901 llvm::VerifierPass::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x24b2901)
- #8 0x00005d36459dea75 llvm::detail::PassModel<llvm::Module, llvm::VerifierPass, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x2ca1a75)
- #9 0x00005d36451babdd llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x247dbdd)
-#10 0x00005d36459ece14 (anonymous namespace)::EmitAssemblyHelper::RunOptimizationPipeline(clang::BackendAction, std::unique_ptr<llvm::raw_pwrite_stream, std::default_delete<llvm::raw_pwrite_stream>>&, std::unique_ptr<llvm::ToolOutputFile, std::default_delete<llvm::ToolOutputFile>>&, clang::BackendConsumer*) BackendUtil.cpp:0:0
-#11 0x00005d36459f04e9 (anonymous namespace)::EmitAssemblyHelper::emitAssembly(clang::BackendAction, std::unique_ptr<llvm::raw_pwrite_stream, std::default_delete<llvm::raw_pwrite_stream>>, clang::BackendConsumer*) BackendUtil.cpp:0:0
-#12 0x00005d36459f152c clang::emitBackendOutput(clang::CompilerInstance&, clang::CodeGenOptions&, llvm::StringRef, llvm::Module*, clang::BackendAction, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>, std::unique_ptr<llvm::raw_pwrite_stream, std::default_delete<llvm::raw_pwrite_stream>>, clang::BackendConsumer*) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x2cb452c)
-#13 0x00005d36460eaa9e clang::BackendConsumer::HandleTranslationUnit(clang::ASTContext&) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x33ada9e)
-#14 0x00005d3647cca3cc clang::ParseAST(clang::Sema&, bool, bool) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x4f8d3cc)
-#15 0x00005d3646431e47 clang::FrontendAction::Execute() (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x36f4e47)
-#16 0x00005d36463b239d clang::CompilerInstance::ExecuteAction(clang::FrontendAction&) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x367539d)
-#17 0x00005d36465214eb clang::ExecuteCompilerInvocation(clang::CompilerInstance*) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x37e44eb)
-#18 0x00005d3643a0a79f cc1_main(llvm::ArrayRef<char const*>, char const*, void*) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0xccd79f)
-#19 0x00005d36439ffef7 ExecuteCC1Tool(llvm::SmallVectorImpl<char const*>&, llvm::ToolContext const&) driver.cpp:0:0
-#20 0x00005d364615820d void llvm::function_ref<void ()>::callback_fn<clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const::'lambda'()>(long) Job.cpp:0:0
-#21 0x00005d364568418e llvm::CrashRecoveryContext::RunSafely(llvm::function_ref<void ()>) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x294718e)
-#22 0x00005d3646159308 clang::driver::CC1Command::Execute(llvm::ArrayRef<std::optional<llvm::StringRef>>, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, bool*) const (.part.0) Job.cpp:0:0
-#23 0x00005d364611624a clang::driver::Compilation::ExecuteCommand(clang::driver::Command const&, clang::driver::Command const*&, bool) const (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x33d924a)
-#24 0x00005d36461173b2 clang::driver::Compilation::ExecuteJobs(clang::driver::JobList const&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&, bool) const (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x33da3b2)
-#25 0x00005d3646124844 clang::driver::Driver::ExecuteCompilation(clang::driver::Compilation&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0x33e7844)
-#26 0x00005d3643a0575e clang_main(int, char**, llvm::ToolContext const&) (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0xcc875e)
-#27 0x00005d36438eaa1a main (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0xbada1a)
-#28 0x00007d6caa22a1ca __libc_start_call_main ./csu/../sysdeps/nptl/libc_start_call_main.h:74:3
-#29 0x00007d6caa22a28b call_init ./csu/../csu/libc-start.c:128:20
-#30 0x00007d6caa22a28b __libc_start_main ./csu/../csu/libc-start.c:347:5
-#31 0x00005d36439ff475 _start (/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang+0xcc2475)
+Stack dump without symbol names (ensure you have llvm-symbolizer in your PATH or set the environment var `LLVM_SYMBOLIZER_PATH` to point to it):
+0  clang     0x0000569bb619dbe2 llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) + 66
+1  clang     0x0000569bb619a8df llvm::sys::RunSignalHandlers() + 47
+2  clang     0x0000569bb60d828a llvm::CrashRecoveryContext::HandleExit(int) + 122
+3  clang     0x0000569bb6194182 llvm::sys::Process::Exit(int, bool) + 34
+4  clang     0x0000569bb445a763
+5  clang     0x0000569bb60e2fc0 llvm::report_fatal_error(llvm::Twine const&, bool) + 112
+6  clang     0x0000569bb60e3145
+7  clang     0x0000569bb5c43931 llvm::VerifierPass::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) + 321
+8  clang     0x0000569bb6432ab5
+9  clang     0x0000569bb5c0ec0d llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) + 413
+10 clang     0x0000569bb6440e54
+11 clang     0x0000569bb6444529
+12 clang     0x0000569bb644556c clang::emitBackendOutput(clang::CompilerInstance&, clang::CodeGenOptions&, llvm::StringRef, llvm::Module*, clang::BackendAction, llvm::IntrusiveRefCntPtr<llvm::vfs::FileSystem>, std::unique_ptr<llvm::raw_pwrite_stream, std::default_delete<llvm::raw_pwrite_stream>>, clang::BackendConsumer*) + 444
+13 clang     0x0000569bb6b61c3e clang::BackendConsumer::HandleTranslationUnit(clang::ASTContext&) + 2014
+14 clang     0x0000569bb874153c clang::ParseAST(clang::Sema&, bool, bool) + 1196
+15 clang     0x0000569bb6ea8fe7 clang::FrontendAction::Execute() + 55
+16 clang     0x0000569bb6e2953d clang::CompilerInstance::ExecuteAction(clang::FrontendAction&) + 2077
+17 clang     0x0000569bb6f9868b clang::ExecuteCompilerInvocation(clang::CompilerInstance*) + 651
+18 clang     0x0000569bb445e7cf cc1_main(llvm::ArrayRef<char const*>, char const*, void*) + 9599
+19 clang     0x0000569bb4453f27
+20 clang     0x0000569bb6bcf3ad
+21 clang     0x0000569bb60d81be llvm::CrashRecoveryContext::RunSafely(llvm::function_ref<void ()>) + 158
+22 clang     0x0000569bb6bd04a8
+23 clang     0x0000569bb6b8d3ea clang::driver::Compilation::ExecuteCommand(clang::driver::Command const&, clang::driver::Command const*&, bool) const + 170
+24 clang     0x0000569bb6b8e552 clang::driver::Compilation::ExecuteJobs(clang::driver::JobList const&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&, bool) const + 178
+25 clang     0x0000569bb6b9b9e4 clang::driver::Driver::ExecuteCompilation(clang::driver::Compilation&, llvm::SmallVectorImpl<std::pair<int, clang::driver::Command const*>>&) + 404
+26 clang     0x0000569bb445978e clang_main(int, char**, llvm::ToolContext const&) + 7854
+27 clang     0x0000569bb433ea1a main + 106
+28 libc.so.6 0x00007bf65962a1ca
+29 libc.so.6 0x00007bf65962a28b __libc_start_main + 139
+30 clang     0x0000569bb44534a5 _start + 37
 clang: error: clang frontend command failed with exit code 70 (use -v to see invocation)
 clang version 21.1.1 (git://review.tizen.org/git/platform/upstream/llvm 157ff194b1acebec5a9ca7bb3af66c3c45d11847)
 Target: x86_64-unknown-linux-gnu
@@ -53,8 +53,8 @@ clang: note: diagnostic msg:
 
 PLEASE ATTACH THE FOLLOWING FILES TO THE BUG REPORT:
 Preprocessed source(s) and associated run script(s) are located at:
-clang: note: diagnostic msg: /tmp/d8_alias_string_ref-1de4f3.c
-clang: note: diagnostic msg: /tmp/d8_alias_string_ref-1de4f3.sh
+clang: note: diagnostic msg: /tmp/d8_alias_string_ref-7c53a3.c
+clang: note: diagnostic msg: /tmp/d8_alias_string_ref-7c53a3.sh
 clang: note: diagnostic msg: 
 
 ********************

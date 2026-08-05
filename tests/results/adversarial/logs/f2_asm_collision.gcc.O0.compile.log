@@ -1,6 +1,6 @@
 /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/results/adversarial/cases/f2_asm_collision.c:4:12: warning: emitting hidden COMDAT fallback definition for C99 inline function ‘f’ [-Wc99-inline-fallback]
     4 | inline int f(void) { return 21; }
       |            ^
-/tmp/ccp9SOAT.s: Assembler messages:
-/tmp/ccp9SOAT.s:24: Error: symbol `h.c99if' is already defined
-/tmp/ccp9SOAT.s: Error: .size expression for h.c99if does not evaluate to a constant
+/tmp/cc5MlTxn.s: Assembler messages:
+/tmp/cc5MlTxn.s:24: Error: symbol `h.c99if' is already defined
+/tmp/cc5MlTxn.s: Error: .size expression for h.c99if does not evaluate to a constant

@@ -1,3 +1,3 @@
-/usr/bin/ld: /tmp/cccMu93H.o: in function `call':
+/usr/bin/ld: /tmp/cctnr8kn.o: in function `call':
 j3_def_redecl_call.c:(.text+0x11): undefined reference to `f'
 collect2: error: ld returned 1 exit status
