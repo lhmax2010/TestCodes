@@ -1,0 +1,38 @@
+# Phase 4 Manifest
+generated: 2026-08-05T14:51:57+08:00
+
+## Baseline hashes
+LLVM HEAD: 157ff194b1acebec5a9ca7bb3af66c3c45d11847
+GCC HEAD:  c7b009d4bfb62e6d798f6c37165765668bf5a10c
+
+## Packaging files (this phase)
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/packaging/clang-c99-inline-fallback-phase123.patch
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/packaging/llvm.spec
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/packaging/gcc-c99-inline-fallback-phase123.patch
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/packaging/gcc-armv7l.spec
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/packaging/gcc-aarch64.spec
+
+## Code review records
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_4_review_result.md
+
+## Dev memory
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/dev_memory/phase_4_gbs.md
+
+## Test commands to reproduce Phase 4 exit criteria
+cd /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm && gbs -c ../gbs_llvm.conf build -A x86_64 --include-all --overwrite --export-only --spec llvm.spec -B /tmp/gbs-test/llvm-root
+cd /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc && gbs -c ../gbs.conf build -A x86_64 --include-all --overwrite --export-only --spec gcc-armv7l.spec -B /tmp/gbs-test/gcc-armv7l-root
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/wrappers/gcc.sh --help=c | grep c99-inline
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/clang --help | grep c99-inline
+
+## [ENV_BLOCKED]
+GBS full build (requires sudo for chroot creation)
+R6 resident assertions on RPM compilers (requires full build first)
+
+## SHA-256 of all manifest-listed files
+b1e06efb4d918c3c698adbf02a013bcfc097fe9e0705d6bda272412a6c0e6829  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/packaging/clang-c99-inline-fallback-phase123.patch
+73a83e34be51f308090d1947ff0a9eb51b5569238fe5a21c9eab42549c7f4b5b  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/packaging/llvm.spec
+1245fe79e5a98869e14edeed4db3f515c7b352e741c9868b2794660f645d0fca  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/packaging/gcc-c99-inline-fallback-phase123.patch
+fe5eb2e40742a7f27acfa80b22af3683d7388ef05a3f2485ad046551ef189144  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/packaging/gcc-armv7l.spec
+cc7cbca6e9f4a8b41eeea50c29e50eb9a4f976c74bc630c794b95979c582c39d  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/packaging/gcc-aarch64.spec
+71e5fab490318e327d985834ea4b8477ab51494b7bc5b5536be8bfdc63ff0bd3  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_4_review_result.md
+d832b02733fb41904d43de6bff2045e82c71249a877708c93c4d9b87f116c3b1  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/dev_memory/phase_4_gbs.md

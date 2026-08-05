@@ -1,0 +1,40 @@
+diff --git a/packaging/gcc-aarch64.spec b/packaging/gcc-aarch64.spec
+index a5a63701033..dc8b915b29c 100755
+--- a/packaging/gcc-aarch64.spec
++++ b/packaging/gcc-aarch64.spec
+@@ -110,6 +110,7 @@ Source11:      mpfr-4.1.0.tar.bz2
+ Source12:      mpc-1.2.1.tar.gz
+ Source13:      isl-0.24.tar.bz2
+ Source20:      gcc.manifest
++Patch0:        gcc-c99-inline-fallback-phase123.patch
+ Group:         Development/Building
+ Summary:       The GNU C Compiler and Support Files
+ License:       GPL-3.0+
+@@ -335,6 +336,7 @@ rm -rf %{_builddir}/%{name}-%{version}
+ 
+ %prep
+ %setup -q -n gcc-%{version}
++%patch0 -p1
+ cp %{SOURCE20} .
+ 
+ tar xf %{SOURCE10}
+diff --git a/packaging/gcc-armv7l.spec b/packaging/gcc-armv7l.spec
+index f4a7516dff4..693205ccf36 100755
+--- a/packaging/gcc-armv7l.spec
++++ b/packaging/gcc-armv7l.spec
+@@ -110,6 +110,7 @@ Source11:      mpfr-4.1.0.tar.bz2
+ Source12:      mpc-1.2.1.tar.gz
+ Source13:      isl-0.24.tar.bz2
+ Source20:      gcc.manifest
++Patch0:        gcc-c99-inline-fallback-phase123.patch
+ Group:         Development/Building
+ Summary:       The GNU C Compiler and Support Files
+ License:       GPL-3.0+
+@@ -335,6 +336,7 @@ rm -rf %{_builddir}/%{name}-%{version}
+ 
+ %prep
+ %setup -q -n gcc-%{version}
++%patch0 -p1
+ cp %{SOURCE20} .
+ 
+ tar xf %{SOURCE10}

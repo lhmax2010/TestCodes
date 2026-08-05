@@ -1,0 +1,20 @@
+diff --git a/packaging/llvm.spec b/packaging/llvm.spec
+index 3491e34cb11e..93939c267130 100644
+--- a/packaging/llvm.spec
++++ b/packaging/llvm.spec
+@@ -37,6 +37,7 @@ Group:     Development/Toolchain
+ License:   NCSA
+ Source0:   %{name}-%{version}.tar.gz
+ Source1001: llvm.manifest
++Patch0:    clang-c99-inline-fallback-phase123.patch
+ 
+ # Bundled MLGO AOT assets for the inliner and regalloc models.
+ # These override build-time AOT compilation, avoiding the need for TensorFlow
+@@ -154,6 +155,7 @@ Python bindings to parts of the Clang library
+ 
+ %prep
+ %setup -q
++%patch0 -p1
+ %if %{with mlgo}
+ mkdir -p mlgo_verify_assets
+ %ifarch armv7l
