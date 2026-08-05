@@ -1,0 +1,3 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/vm-sizeof-ledger.c:8:12: warning: not emitting C99 inline fallback for ‘f’ (excluded: address-taken) [-Wc99-inline-fallback]
+    8 | inline int f(void) { return 1; }
+      |            ^

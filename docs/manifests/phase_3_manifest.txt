@@ -1,0 +1,67 @@
+# Phase 3 Manifest
+generated: 2026-08-05T14:11:59+08:00
+
+## Baseline hashes
+LLVM HEAD: 157ff194b1acebec5a9ca7bb3af66c3c45d11847
+GCC HEAD:  c7b009d4bfb62e6d798f6c37165765668bf5a10c
+
+## Test files (this phase)
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/address-identity.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/basic-fallback.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/c23-mode.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/cpp-noop.cpp
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/exclusion-reasons.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/fortify-source.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/lto-smoke.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/o2-fno-inline.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/pch-error.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/unevaluated-contexts.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/vla-typeof.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/vm-sizeof-ledger.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/warn-c99-inline-static.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/werror-c99-inline-static.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/basic-fallback.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/c99-inline-fallback.exp
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/pch-error.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/vm-sizeof-ledger.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/warn-c99-inline-static.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/werror-c99-inline-static.c
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_gcc_dejagnu_c99_inline_fallback.sh
+
+## Code review records
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_3_review_result.md
+
+## Dev memory
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/dev_memory/phase_3_lit_tests.md
+
+## Test commands to reproduce Phase 3 exit criteria
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/build/llvm-r6/bin/llvm-lit -v /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/
+bash /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_gcc_dejagnu_c99_inline_fallback.sh
+bash /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_phase2_additions.sh
+bash /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_phase1_additions.sh
+bash /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_r7_r5_resident_regressions.sh
+
+## SHA-256 of all manifest-listed files
+c0bfcbe330de21c72e1169aa48ea20eedcf72407db22804dfc010651b5e1d1f9  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/address-identity.c
+ddf3c9e7bb1dca9f28db6231a7d601abf2131bc31693ee6781e7e53d5854d5d7  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/basic-fallback.c
+aac1cefa324c16a82cf83a49beab1a3822db77879476985121ff7b7bc1204eae  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/c23-mode.c
+3dcc02957d93958f71b423c5f63e75efc1fdea4d3f51fe94b1e1b47225937692  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/cpp-noop.cpp
+cc8756c8a0b0793219c80e4b0ae2178da28d93605e4e9a6e4b1a7df39ea0840e  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/exclusion-reasons.c
+1e3ba1d8c69032cf5f9a7daa2cea58b79ba7b61107c620dd295134056a7e62a5  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/fortify-source.c
+533ff1667e12bd8e44354732cd2f799c04fc1e9f64b62e4bef0c9ac241e19a13  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/lto-smoke.c
+e9cb34dc78d555c57d653688418746f2a4e815a7bfebe46f2bf3124d014dcb52  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/o2-fno-inline.c
+a6156fc895de1441be788770b1e0435d321f4ed465e19029a56fe3311effc86e  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/pch-error.c
+3e6045e957d2588e730bbe16ddebe7fca008dba9a3a39df3a9a13d7170ae8952  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/unevaluated-contexts.c
+9ffdfc1dcea71324994e4d7e5d241a6a7e117057b135543079277abfef470c9b  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/vla-typeof.c
+d6433e88ed902414cb9683be4494e182324266f6059b0b6ae3402383b5163f60  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/vm-sizeof-ledger.c
+ff86925edab2066342fc4335332e7702edf6e660cffd4bc86d6c840cc104f2b2  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/warn-c99-inline-static.c
+4f6d918ee3f89647b14f9e4c38d14671c88151174e2bea09e2336ae998e31803  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/llvm/clang/test/CodeGen/c99-inline-fallback/werror-c99-inline-static.c
+e2ed21530e7c77ece572d71ee6f82aff694abdfa343aa5cc004ded3e08c862ff  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/basic-fallback.c
+3c895839225116830d72034cd1bf0ef6c780bd8623c56ec470ebd42829cea491  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/c99-inline-fallback.exp
+50f8ba9a0c0416f735ce9c1a03628fd7cfcf6fdbb75407f8b1fa1d42bea11fe5  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/pch-error.c
+dde29b3b0fdc788d2083cb63d39cbcad16cbe5b508de8728b0c5636d3853ac0c  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/vm-sizeof-ledger.c
+46c78babcf5c40fb3f4c06fba6552645b3cfc79c04dde48fec7f6c05b6389ebb  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/warn-c99-inline-static.c
+4afb67c89a5b4bed0a57ecf95988fd94e61efc503f8df51dceabac74ef6e3ca1  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/werror-c99-inline-static.c
+75c0cf6706a1799562664056d18f75e43638983277888fa569b7aa3c9d15aa39  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/tests/runners/run_gcc_dejagnu_c99_inline_fallback.sh
+c7b5ef9f762f0929aa384ba9a9959d5f18f5d70c4545aa0ff2373f2c6fea992b  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/review/phase_3_review_result.md
+68f4699f18a2e184c92ea66a9378e4abd2b7617f4c39fd6b5de4971ea24d55c5  /home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/docs/dev_memory/phase_3_lit_tests.md

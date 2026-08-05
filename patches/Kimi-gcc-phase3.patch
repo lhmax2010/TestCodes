@@ -1,0 +1,102 @@
+diff --git a/gcc/testsuite/gcc.dg/c99-inline-fallback/basic-fallback.c b/gcc/testsuite/gcc.dg/c99-inline-fallback/basic-fallback.c
+new file mode 100644
+index 00000000000..c316c3b4992
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/c99-inline-fallback/basic-fallback.c
+@@ -0,0 +1,12 @@
++/* { dg-do compile } */
++/* { dg-options "-std=gnu11 -O0 -fno-inline -fc99-inline-fallback" } */
++
++/* Basic fallback emission: an eligible C99 inline function with only direct
++   calls must be renamed to .c99if with one_only comdat + hidden visibility.  */
++
++inline int f(int x) { return x + 1; }
++int call(int x) { return f(x); }
++
++/* { dg-final { scan-assembler "\.weak\\s+f\\.c99if" } } */
++/* { dg-final { scan-assembler "\.hidden\\s+f\\.c99if" } } */
++/* { dg-final { scan-assembler-not "\\.globl\\s+f\\n" } } */
+diff --git a/gcc/testsuite/gcc.dg/c99-inline-fallback/c99-inline-fallback.exp b/gcc/testsuite/gcc.dg/c99-inline-fallback/c99-inline-fallback.exp
+new file mode 100644
+index 00000000000..783cba9436f
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/c99-inline-fallback/c99-inline-fallback.exp
+@@ -0,0 +1,9 @@
++# DejaGnu test driver for c99-inline-fallback tests.
++# This file is required for the tests in this directory to be picked up
++# by runtest/make check.
++
++load_lib gcc-dg.exp
++
++dg-init
++dg-runtest [lsort [glob -nocomplain $srcdir/$subdir/*.c]] "" ""
++dg-finish
+diff --git a/gcc/testsuite/gcc.dg/c99-inline-fallback/pch-error.c b/gcc/testsuite/gcc.dg/c99-inline-fallback/pch-error.c
+new file mode 100644
+index 00000000000..8dce735d141
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/c99-inline-fallback/pch-error.c
+@@ -0,0 +1,8 @@
++/* { dg-do compile } */
++/* { dg-options "-std=gnu11 -O0 -fno-inline -fc99-inline-fallback -x c-header" } */
++
++/* PCH creation with -fc99-inline-fallback must produce a loud error.  */
++
++inline int f(void) { return 1; }
++
++/* { dg-error "precompiled headers cannot be used with -fc99-inline-fallback" "" { target *-*-* } 0 } */
+diff --git a/gcc/testsuite/gcc.dg/c99-inline-fallback/vm-sizeof-ledger.c b/gcc/testsuite/gcc.dg/c99-inline-fallback/vm-sizeof-ledger.c
+new file mode 100644
+index 00000000000..a83bc675251
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/c99-inline-fallback/vm-sizeof-ledger.c
+@@ -0,0 +1,11 @@
++/* { dg-do compile } */
++/* { dg-options "-std=gnu11 -O0 -fno-inline -fc99-inline-fallback -Wc99-inline-fallback" } */
++
++/* VM-sizeof ledger: a function reference in a VLA size expression is evaluated
++   at runtime and must be recorded as address-taken (excluded).  */
++
++extern int n;
++inline int f(void) { return 1; }
++int g(void) { int a[(f, n)]; return sizeof(a); }
++
++/* { dg-warning "not emitting C99 inline fallback for 'f' \\(excluded: address-taken\\)" "" { target *-*-* } 0 } */
+diff --git a/gcc/testsuite/gcc.dg/c99-inline-fallback/warn-c99-inline-static.c b/gcc/testsuite/gcc.dg/c99-inline-fallback/warn-c99-inline-static.c
+new file mode 100644
+index 00000000000..664c7a2456c
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/c99-inline-fallback/warn-c99-inline-static.c
+@@ -0,0 +1,17 @@
++/* { dg-do compile } */
++/* { dg-options "-std=gnu11 -O0 -fno-inline -Wc99-inline-static" } */
++
++/* -Wc99-inline-static: mutable static/thread_local references in C99 inline
++   candidates must warn; const static must not.  */
++
++static int s;
++static _Thread_local int t;
++static const int c = 1;
++
++inline int f_static(void) { return s++; }
++/* { dg-warning "references static object 's'" "" { target *-*-* } .-1 } */
++inline int f_tls(void) { return t; }
++/* { dg-warning "references thread_local object 't'" "" { target *-*-* } .-1 } */
++inline int f_const(void) { return c; }
++/* { dg-bogus "references static object 'c'" "" { target *-*-* } .-1 } */
++int g(void) { return f_static() + f_tls() + f_const(); }
+diff --git a/gcc/testsuite/gcc.dg/c99-inline-fallback/werror-c99-inline-static.c b/gcc/testsuite/gcc.dg/c99-inline-fallback/werror-c99-inline-static.c
+new file mode 100644
+index 00000000000..cd6fd6f887a
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/c99-inline-fallback/werror-c99-inline-static.c
+@@ -0,0 +1,9 @@
++/* { dg-do compile } */
++/* { dg-options "-std=gnu11 -O0 -fno-inline -Werror=c99-inline-static" } */
++
++/* -Werror=c99-inline-static must upgrade the warning to an error.  */
++
++static int s;
++inline int f(void) { return s++; }
++/* { dg-error "references static object 's'" "" { target *-*-* } .-1 } */
++int g(void) { return f(); }

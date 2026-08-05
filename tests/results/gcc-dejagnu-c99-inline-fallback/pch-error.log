@@ -1,0 +1,4 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/pch-error.c:6:1: fatal error: precompiled headers cannot be used with -fc99-inline-fallback
+    6 | inline int f(void) { return 1; }
+      | ^~~~~~
+compilation terminated.

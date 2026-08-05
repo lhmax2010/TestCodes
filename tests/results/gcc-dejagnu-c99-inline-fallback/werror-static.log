@@ -1,0 +1,5 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/werror-c99-inline-static.c:7:29: error: inline function ‘f’ references static object ‘s’; each translation unit may get a distinct copy [-Werror=c99-inline-static]
+    7 | inline int f(void) { return s++; }
+      |                             ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/werror-c99-inline-static.c:7:29: warning: ‘s’ is static but used in inline function ‘f’ which is not static
+cc1: some warnings being treated as errors

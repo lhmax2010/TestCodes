@@ -1,0 +1,275 @@
+diff --git a/clang/test/CodeGen/c99-inline-fallback/address-identity.c b/clang/test/CodeGen/c99-inline-fallback/address-identity.c
+new file mode 100644
+index 000000000000..1d5828bcf556
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/address-identity.c
+@@ -0,0 +1,16 @@
++// RUN: %clang_cc1 -std=gnu11 -O0 -fno-inline -fc99-inline-fallback -emit-llvm -o - %s | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// Address identity (P0): cross-TU &f must bind to the same external symbol.
++// The fallback definition is local to this TU; callers still reference the
++// original external name.
++
++inline int f(int x) { return x + 1; }
++int call(int x) { return f(x); }
++void *addr(void) { return (void *)&f; }
++
++// The function must NOT be rewritten because its address is taken.
++// CHECK: define available_externally i32 @f(
++// CHECK: ret ptr @f
++// CHECK-NOT: define linkonce_odr hidden i32 @f.c99if
+diff --git a/clang/test/CodeGen/c99-inline-fallback/basic-fallback.c b/clang/test/CodeGen/c99-inline-fallback/basic-fallback.c
+new file mode 100644
+index 000000000000..9d2a770f8e36
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/basic-fallback.c
+@@ -0,0 +1,13 @@
++// RUN: %clang_cc1 -std=gnu11 -O0 -fno-inline -fc99-inline-fallback -emit-llvm -o - %s | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// Basic fallback emission: an eligible C99 inline function with only direct
++// calls must be renamed to .c99if with linkonce_odr + hidden + comdat.
++
++inline int f(int x) { return x + 1; }
++int call(int x) { return f(x); }
++
++// CHECK: call i32 @f.c99if
++// CHECK: define linkonce_odr hidden i32 @f.c99if(i32 {{.*}}) #[[ATTR:[0-9]+]] comdat
++// CHECK-NOT: define available_externally i32 @f(
+diff --git a/clang/test/CodeGen/c99-inline-fallback/c23-mode.c b/clang/test/CodeGen/c99-inline-fallback/c23-mode.c
+new file mode 100644
+index 000000000000..95e6c255e9ba
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/c23-mode.c
+@@ -0,0 +1,10 @@
++// RUN: %clang_cc1 -std=c23 -O0 -fno-inline -fc99-inline-fallback -emit-llvm -o - %s | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// C23 mode: the fallback must still apply (C23 keeps C99 inline semantics).
++
++inline int f(int x) { return x + 1; }
++int call(int x) { return f(x); }
++
++// CHECK: define linkonce_odr hidden i32 @f.c99if
+diff --git a/clang/test/CodeGen/c99-inline-fallback/cpp-noop.cpp b/clang/test/CodeGen/c99-inline-fallback/cpp-noop.cpp
+new file mode 100644
+index 000000000000..d4273be383be
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/cpp-noop.cpp
+@@ -0,0 +1,15 @@
++// RUN: %clang_cc1 -std=c++17 -O0 -fno-inline -fc99-inline-fallback -Wc99-inline-fallback -Wc99-inline-static -emit-llvm -o - %s 2>&1 | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// C++ mode: all three options must be silent no-ops (no diagnostics, no rewrite).
++
++static int s;
++inline int f(void) { return s++; }
++int g(void) { return f(); }
++
++// The IR should be generated normally (not empty, no fallback rewrite).
++// CHECK: define
++// CHECK-NOT: c99-inline
++// CHECK-NOT: C99 inline
++// CHECK-NOT: f.c99if
+diff --git a/clang/test/CodeGen/c99-inline-fallback/exclusion-reasons.c b/clang/test/CodeGen/c99-inline-fallback/exclusion-reasons.c
+new file mode 100644
+index 000000000000..05185f7df6dc
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/exclusion-reasons.c
+@@ -0,0 +1,17 @@
++// RUN: %clang_cc1 -std=gnu11 -O0 -fno-inline -fc99-inline-fallback -Wc99-inline-fallback -emit-llvm -o /dev/null %s 2>&1 | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// Exclusion warnings: attribute-based exits must be reported with the fixed
++// reason order (weak,visibility,alias,ifunc,used,constructor,section).
++
++__attribute__((weak)) inline int f_weak(int x) { return x + 1; }
++__attribute__((visibility("hidden"))) inline int f_vis(int x) { return x + 1; }
++__attribute__((used)) inline int f_used(int x) { return x + 1; }
++int call_weak(int x) { return f_weak(x); }
++int call_vis(int x) { return f_vis(x); }
++int call_used(int x) { return f_used(x); }
++
++// CHECK: warning: not emitting C99 inline fallback for 'f_weak' (excluded: weak)
++// CHECK: warning: not emitting C99 inline fallback for 'f_vis' (excluded: visibility)
++// CHECK: warning: not emitting C99 inline fallback for 'f_used' (excluded: used)
+diff --git a/clang/test/CodeGen/c99-inline-fallback/fortify-source.c b/clang/test/CodeGen/c99-inline-fallback/fortify-source.c
+new file mode 100644
+index 000000000000..28497ddff1bf
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/fortify-source.c
+@@ -0,0 +1,11 @@
++// RUN: %clang_cc1 -std=gnu11 -O0 -fno-inline -fc99-inline-fallback -D_FORTIFY_SOURCE=2 -emit-llvm -o - %s | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// _FORTIFY_SOURCE integration: fortify wrappers are typically always_inline
++// or gnu_inline, so they must not interfere with the fallback.
++
++inline int f(int x) { return x + 1; }
++int call(int x) { return f(x); }
++
++// CHECK: define linkonce_odr hidden i32 @f.c99if
+diff --git a/clang/test/CodeGen/c99-inline-fallback/lto-smoke.c b/clang/test/CodeGen/c99-inline-fallback/lto-smoke.c
+new file mode 100644
+index 000000000000..e085be819ffe
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/lto-smoke.c
+@@ -0,0 +1,11 @@
++// RUN: %clang_cc1 -std=gnu11 -O0 -fno-inline -fc99-inline-fallback -flto -emit-llvm-bc -o %t.bc %s
++// RUN: llvm-dis %t.bc -o - | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// LTO smoke test: fallback emission must work with -flto.
++
++inline int f(int x) { return x + 1; }
++int call(int x) { return f(x); }
++
++// CHECK: define linkonce_odr hidden i32 @f.c99if
+diff --git a/clang/test/CodeGen/c99-inline-fallback/o2-fno-inline.c b/clang/test/CodeGen/c99-inline-fallback/o2-fno-inline.c
+new file mode 100644
+index 000000000000..eb90f5f4b86b
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/o2-fno-inline.c
+@@ -0,0 +1,10 @@
++// RUN: %clang_cc1 -std=gnu11 -O2 -fno-inline -fc99-inline-fallback -emit-llvm -o - %s | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// O2 with -fno-inline: the fallback must still apply.
++
++inline int f(int x) { return x + 1; }
++int call(int x) { return f(x); }
++
++// CHECK: define linkonce_odr hidden i32 @f.c99if
+diff --git a/clang/test/CodeGen/c99-inline-fallback/pch-error.c b/clang/test/CodeGen/c99-inline-fallback/pch-error.c
+new file mode 100644
+index 000000000000..a0093a804f36
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/pch-error.c
+@@ -0,0 +1,9 @@
++// RUN: not %clang_cc1 -std=gnu11 -O0 -fno-inline -fc99-inline-fallback -x c-header -emit-pch -o %t.pch %s 2>&1 | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// PCH creation with -fc99-inline-fallback must produce a loud error.
++
++inline int f(void) { return 1; }
++
++// CHECK: error: precompiled headers cannot be used with -fc99-inline-fallback
+diff --git a/clang/test/CodeGen/c99-inline-fallback/unevaluated-contexts.c b/clang/test/CodeGen/c99-inline-fallback/unevaluated-contexts.c
+new file mode 100644
+index 000000000000..224f3dfce482
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/unevaluated-contexts.c
+@@ -0,0 +1,21 @@
++// RUN: %clang_cc1 -std=gnu11 -O0 -fno-inline -fc99-inline-fallback -Wc99-inline-fallback -emit-llvm -o - %s 2>&1 | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// Unevaluated contexts: references in non-VM sizeof, alignof, unselected
++// _Generic branches, and constant-false ?: branches must NOT trigger
++// address-taken exclusion. The function should still be rewritten.
++
++inline int f(int x) { return x + 1; }
++int metadata(void) { return sizeof(&f); }
++int align_test(void) { return _Alignof(f); }
++int generic_unselected(int x) {
++  return _Generic(x, int: f(x), default: (int)(long)&f);
++}
++int cond_false(void) { return 0 ? (int)(long)&f : 0; }
++int call(int x) { return f(x); }
++
++// The fallback should be emitted (no address-taken exclusion).
++// CHECK: warning: C99 inline function 'f' emitted a renamed fallback external definition
++// CHECK: define linkonce_odr hidden i32 @f.c99if
++// CHECK-NOT: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken)
+diff --git a/clang/test/CodeGen/c99-inline-fallback/vla-typeof.c b/clang/test/CodeGen/c99-inline-fallback/vla-typeof.c
+new file mode 100644
+index 000000000000..e974c65d4596
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/vla-typeof.c
+@@ -0,0 +1,16 @@
++// RUN: %clang_cc1 -std=gnu11 -O0 -fno-inline -fc99-inline-fallback -Wc99-inline-fallback -emit-llvm -o - %s 2>&1 | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// VLA typeof with VM type is evaluated and must count as a reference.
++
++inline int f(void) { return 1; }
++int g(int n) {
++  typedef int vla_t[f()];
++  return (int)sizeof(vla_t);
++}
++
++// typeof with VM type evaluates the size expression, so f() is a direct call.
++// This should not be address-taken, but also should not rewrite because
++// there are no direct calls in the IR (the sizeof is folded).
++// CHECK-NOT: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken)
+diff --git a/clang/test/CodeGen/c99-inline-fallback/vm-sizeof-ledger.c b/clang/test/CodeGen/c99-inline-fallback/vm-sizeof-ledger.c
+new file mode 100644
+index 000000000000..f64c7a267c24
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/vm-sizeof-ledger.c
+@@ -0,0 +1,12 @@
++// RUN: %clang_cc1 -std=gnu11 -O0 -fno-inline -fc99-inline-fallback -Wc99-inline-fallback -emit-llvm -o /dev/null %s 2>&1 | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// VM-sizeof ledger: a function reference in a VLA size expression is evaluated
++// at runtime and must be recorded as address-taken (excluded).
++
++extern int n;
++inline int f(void) { return 1; }
++int g(void) { int a[(f, n)]; return sizeof(a); }
++
++// CHECK: warning: not emitting C99 inline fallback for 'f' (excluded: address-taken)
+diff --git a/clang/test/CodeGen/c99-inline-fallback/warn-c99-inline-static.c b/clang/test/CodeGen/c99-inline-fallback/warn-c99-inline-static.c
+new file mode 100644
+index 000000000000..4788dd8b9f32
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/warn-c99-inline-static.c
+@@ -0,0 +1,19 @@
++// RUN: %clang_cc1 -std=gnu11 -O0 -fno-inline -Wc99-inline-static -emit-llvm -o /dev/null %s 2>&1 | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// -Wc99-inline-static: mutable static/thread_local references in C99 inline
++// candidates must warn; const static must not.
++
++static int s;
++static _Thread_local int t;
++static const int c = 1;
++
++inline int f_static(void) { return s++; }
++inline int f_tls(void) { return t; }
++inline int f_const(void) { return c; }
++int g(void) { return f_static() + f_tls() + f_const(); }
++
++// CHECK: warning: inline function 'f_static' references static object 's'; each translation unit may get a distinct copy [-Wc99-inline-static]
++// CHECK: warning: inline function 'f_tls' references thread_local object 't'; each translation unit may get a distinct copy [-Wc99-inline-static]
++// CHECK-NOT: warning: inline function 'f_const' references
+diff --git a/clang/test/CodeGen/c99-inline-fallback/werror-c99-inline-static.c b/clang/test/CodeGen/c99-inline-fallback/werror-c99-inline-static.c
+new file mode 100644
+index 000000000000..c69a746af649
+--- /dev/null
++++ b/clang/test/CodeGen/c99-inline-fallback/werror-c99-inline-static.c
+@@ -0,0 +1,11 @@
++// RUN: not %clang_cc1 -std=gnu11 -O0 -fno-inline -Werror=c99-inline-static -emit-llvm -o /dev/null %s 2>&1 | FileCheck %s
++
++// REQUIRES: x86-registered-target
++
++// -Werror=c99-inline-static must upgrade the warning to an error.
++
++static int s;
++inline int f(void) { return s++; }
++int g(void) { return f(); }
++
++// CHECK: error: inline function 'f' references static object 's'; each translation unit may get a distinct copy [-Werror,-Wc99-inline-static]

@@ -1,0 +1,11 @@
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/warn-c99-inline-static.c:15:35: warning: ‘c’ is static but used in inline function ‘f_const’ which is not static
+   15 | inline int f_const(void) { return c; }
+      |                                   ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/warn-c99-inline-static.c:13:33: warning: inline function ‘f_tls’ references thread_local object ‘t’; each translation unit may get a distinct copy [-Wc99-inline-static]
+   13 | inline int f_tls(void) { return t; }
+      |                                 ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/warn-c99-inline-static.c:13:33: warning: ‘t’ is static but used in inline function ‘f_tls’ which is not static
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/warn-c99-inline-static.c:11:36: warning: inline function ‘f_static’ references static object ‘s’; each translation unit may get a distinct copy [-Wc99-inline-static]
+   11 | inline int f_static(void) { return s++; }
+      |                                    ^
+/home/toolchain/development/AI_Comparision/Kimi_Code_Workspace/gcc/gcc/testsuite/gcc.dg/c99-inline-fallback/warn-c99-inline-static.c:11:36: warning: ‘s’ is static but used in inline function ‘f_static’ which is not static
